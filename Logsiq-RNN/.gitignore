@@ -7,8 +7,12 @@ build/
 dist/
 
 # data and experiment artefacts (re-creatable with the scripts)
-data/
-outputs/
+# anchored with "/" so that the source package src/logsig_rnn/data/ is NOT ignored
+/data/
+/outputs/*
+# provenance of the seminar report (recovery scripts + logs, ~240 KB)
+!/outputs/seminar_recovery/
+!/outputs/seminar_recovery/**
 *.pt
 *.npz
 *.npy
