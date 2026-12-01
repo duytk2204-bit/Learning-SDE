@@ -16,6 +16,7 @@
 *.nav
 *.snm
 *.vrb
+*.xdv
 
 # Python
 __pycache__/
