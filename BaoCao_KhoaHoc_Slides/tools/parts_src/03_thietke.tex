@@ -1,0 +1,39 @@
+% ======================= 3. Thiết kế thực nghiệm =======================
+\section{Mô hình và thiết kế thực nghiệm}
+
+\begin{frame}{Năm mô hình so sánh}
+\tabcap{Bảng \rref{tab:five-models}: năm mô hình (lưới 1k, $T=1$); số tham số đếm theo PyTorch.\par}
+\begin{adjustbox}{max width=\linewidth}
+\small
+%%FIVEMODELS%%
+\end{adjustbox}
+\medskip
+\small
+\begin{itemize}
+\item Bài báo gốc cho \rnnz{} đọc toàn bộ $1.000$ bước. Báo cáo chọn mặc định $K=50$ (khoảng $16$ điểm trong một hằng số thời gian $1/\pi$)
+  để mô hình chuỗi thô có cơ hội cạnh tranh, và quét đầy đủ $K\in[10;1.000]$ ở Mục \rref{sec:q13}.
+\item Mô hình chuỗi thô đọc cả kênh thời gian $t$ để thấy được tác hại của các phép điền ghi đè trục thời gian.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dữ liệu, giao thức huấn luyện và thiết kế thống kê}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}\small
+\begin{itemize}
+\item \textbf{$D_{\text{main}}$}: $2.000$ quỹ đạo Brown trên $[0,1]$, Milstein $50.000$ bước rồi giữ một điểm trong $50$ (lưới 1k, $\delta=10^{-3}$),
+  seed $2019$; $1.600$ huấn luyện, $400$ kiểm tra; nhãn (S) và (I) từ cùng quỹ đạo.
+\item \textbf{Huấn luyện} đúng giao thức của bài báo: Adam ($10^{-3}$), lô $64$, dừng khi MSE của một lô $<2\times10^{-6}$ hoặc sau $25.000$ bước.
+\item \textbf{Seed}: $5$ seed $\{0,1,2,3,4\}$ cho mỗi mạng ($3$ seed cho hai mô hình chuỗi thô trong bốn thí nghiệm phụ); \sigolr{} tất định.
+\item \textbf{Kiểm định}: $t$ bắt cặp, hiệu chỉnh Holm; $^{*}$: $p<0{,}05$, $^{**}$: $p_{\text{Holm}}<0{,}05$.
+\item \textbf{Đơn vị}: mọi MSE ghi theo $10^{-6}$; $\Var Y_1\approx12.700\times10^{-6}$ nên MSE cỡ $10$ ứng với $R^2>99{,}9\%$.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\tabcap{Bảng \rref{tab:baselines}: bộ dự báo đơn giản trên $D_{\text{main}}$ (MSE kiểm tra, $\times10^{-6}$).\par}
+\fittable[0.36]{baselines}
+\medskip
+\small Hồi quy theo riêng $W_T$ đã giảm MSE xuống chưa tới một nửa mức dự báo hằng số mà không dùng thông tin nào về lịch sử quỹ
+đạo: sai số $Y_T$ nhỏ chỉ là kết luận ở mức ``dự báo một số'', không phải ``đã học được phương trình''.
+\end{column}
+\end{columns}
+\end{frame}

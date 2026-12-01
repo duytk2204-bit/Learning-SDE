@@ -1,0 +1,5 @@
+RNN_0 trained on all 7661 training gestures, 40 epochs; 287 validation recordings, 3362 gestures -> train acc 0.916, test acc 0.698 (best over epochs 0.711)
+every validation label moved by (frames; positive: later) -> test accuracy:
+  -12: 0.598  -8: 0.659  -4: 0.688  +0: 0.698  +4: 0.709  +8: 0.705  +12: 0.687
+every validation label widened on both sides by (frames; negative: narrowed) -> test accuracy:
+  -8: 0.698  -4: 0.703  +0: 0.698  +4: 0.691  +8: 0.678  +12: 0.653  +20: 0.576

@@ -1,0 +1,74 @@
+% ======================= 7. Nhiễu đo =======================
+\section{Nhiễu đo}
+
+\begin{frame}{Ước lượng mù mức nhiễu và làm trơn Kalman--RTS}
+\small
+Hai kịch bản: \textbf{A}: sai số điền tại các vị trí khuyết đã biết ($r=20\%$); \textbf{B}: nhiễu đo trắng tại mọi điểm, kể cả điểm cuối.
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{block}{Mệnh đề \rref{prop:blind} (Ước lượng mù)}\small
+(a) Nhiễu trắng tại mọi điểm, $d_k=\widehat W_{k+1}-\widehat W_k$: $\E d_k^2=q+2s^2$, $\E d_kd_{k+1}=-s^2$, nên
+$\hat s^2=-\overline{d_kd_{k+1}}$, $\hat q=\overline{d_k^2}-2\hat s^2$ không chệch.\\
+(b) Nhiễu tại điểm điền đã biết vị trí: phần dư quanh dây cung thỏa $\E\rho_k^2=q\,ab/(a+b)+s^2$.
+\end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{block}{Mệnh đề \rref{prop:kalman-end} (Giới hạn ở điểm cuối)}\small
+Phương sai hậu nghiệm của bộ lọc hội tụ về $P_\infty=\tfrac12\big(\sqrt{q^2+4qR}-q\big)\approx\sqrt{qR}$. Lượt làm trơn không cải thiện được điểm cuối,
+nên sai số dự báo tăng thêm xấp xỉ $\E[Y_T^2]\,P_\infty$; đo lặp điểm cuối $m$ lần thay $R$ bằng $R/m$.
+\end{block}
+\end{column}
+\end{columns}
+\medskip
+Khi đã có $(\hat q,\hat s)$: mô hình không gian trạng thái tuyến tính Gauss $W_{k+1}=W_k+\eta_k$, $\widehat W_k=W_k+\nu_k$; lọc Kalman tiến
+và làm trơn Rauch--Tung--Striebel lùi cho đúng $\E[W_k\mid\text{mọi quan sát}]$.
+\end{frame}
+
+\begin{frame}{Kết quả khử nhiễu: kịch bản A và B}
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{denoise.pdf}}\par
+{\scriptsize\color{softgray}MSE kiểm tra (thang log, trung bình $5$ seed) của ba mô hình signature theo $s$. Trái: kịch bản A, không lọc (liền) và sau Kalman--RTS (đứt).
+Phải: kịch bản B, thêm Kalman--RTS khi điểm cuối được đo lặp $10$ lần (chấm).\par}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\textbf{Ước lượng mù} chính xác: $\hat s=0{,}0300$; $0{,}1001$; $0{,}3003$; $1{,}0009$ (A); $\hat q/\delta=1{,}000$--$1{,}012$ (B).
+\textbf{A}: không lọc thì vô hại tới $s=0{,}3$; ở $s=1$ sai số tăng $2{,}7$--$5{,}3$ lần. Kalman--RTS đưa cả ba về đúng mức của nội suy tuyến tính
+($7{,}2$; $7{,}7$; $10{,}7$) ở mọi $s$; Hampel gần bằng Kalman; trung bình trượt gây hại ở mọi mức.
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{B}: không lọc, sai số tăng nhanh theo $s$ ($12{,}7$; $72$; $455$ với \sigolr{}); Kalman--RTS giảm $1{,}6$--$3{,}8$ lần ở $s\ge0{,}03$;
+đo lặp điểm cuối $10$ lần đưa sai số về gần mức sạch khi $s\le0{,}03$ ($7{,}5$ và $11{,}2$), còn $37{,}5$ ở $s=0{,}1$.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Kịch bản B: phần sai số còn lại nằm ở điểm cuối}
+\tabcap{Bảng \rref{tab:denoise-b}: nhiễu đo trắng tại mọi điểm; MSE kiểm tra ($\times10^{-6}$, $5$ seed); $\hat s$, $\hat q/\delta$: ước lượng mù.\par}
+\fittable[0.5]{denoise_b}
+\small
+\begin{itemize}
+\item Công thức $\E[Y_T^2]\,P_\infty$ (với $\E[Y_T^2]=0{,}0508$) dự báo mức tăng $4{,}7$; $29$; $137$ ở $s=0{,}01$; $0{,}03$; $0{,}1$; đo được với \sigolr{}: $5{,}3$; $36{,}6$; $124$.
+\item Đo lặp điểm cuối $10$ lần: dự báo $0{,}5$; $4{,}3$; $40$, đo được $0{,}4$; $4{,}1$; $30$.
+\item[$\Rightarrow$] Lọc nhiễu bên trong quỹ đạo là cần nhưng không đủ; khoản lời lớn nhất đến từ việc đo chính xác điểm cuối.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cấu trúc đa thức của sai số đặc trưng theo mức nhiễu}
+\begin{block}{Định lý \rref{thm:polynomial} (Cấu trúc đa thức theo mức nhiễu)}\small
+Với $X^s=(t,\,W+sE)$ và từ $w$ có $|w|_W$ chữ $W$: (a) $S^w(X^s)$ là đa thức theo $s$ bậc không quá $|w|_W$; (b) mọi tọa độ log-signature ứng với từ Lyndon
+$w$ cũng vậy; (c) khi $s\to0$ độ dốc log--log của độ lệch là $1$, khi $s$ lớn độ dốc tiến tới bậc thực sự của đa thức.
+\end{block}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\tabcap{Bảng \rref{tab:wcounts}: số tọa độ theo số chữ $W$ của từ ($d=2$, bậc $4$).\par}
+\fittable[0.2]{wcounts}
+\end{column}
+\begin{column}{0.5\textwidth}\small
+\begin{itemize}
+\item Sai phân hữu hạn cấp $k+1$ triệt tiêu tới $10^{-15}$--$10^{-12}$; độ dốc ở $s$ nhỏ $1{,}00$--$1{,}02$, ở $s$ lớn $1{,}0$; $2{,}0$; $2{,}3$; $3{,}5$ với $|w|_W=1,2,3,4$.
+\item Đặc trưng theo đoạn nhạy hơn toàn cục ($108\%$ so với $1{,}9\%$ ở $s=2$).
+\item Log-signature không tuyến tính hóa sai số; nó bỏ các tọa độ dư thừa, nên tỷ lệ tọa độ đúng tuyến tính cao hơn.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

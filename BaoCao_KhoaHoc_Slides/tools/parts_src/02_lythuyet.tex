@@ -1,0 +1,95 @@
+% ======================= 2. Cơ sở lý thuyết =======================
+\section{Cơ sở lý thuyết}
+
+\begin{frame}{Signature: định nghĩa và hệ thức Chen}
+\begin{block}{Định nghĩa \rref{def:signature} (Signature)}\small
+Cho $X:[0,T]\to\R^d$ liên tục, có biến phân bị chặn. Với từ $w=(i_1\dots i_m)$,
+\[S^{w}(X)=\idotsint\limits_{0<u_1<\cdots<u_m<T}\dd X^{i_1}_{u_1}\cdots\dd X^{i_m}_{u_m}.\]
+Signature cắt bậc $M$: $S^{(\le M)}(X)=\big(1,S^{(1)}(X),\dots,S^{(M)}(X)\big)\in T^{(M)}(\R^d)$, $S^{(m)}(X)=\sum_{|w|=m}S^w(X)\,e_w$.
+\end{block}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Mệnh đề \rref{prop:segment} (Một đoạn thẳng)}\small
+Nếu $X$ là đoạn thẳng với độ tăng $v=X_T-X_0$ thì $S(X)=\exp_\tens(v)$, tức $S^{i_1\dots i_m}(X)=v^{i_1}\cdots v^{i_m}/m!$.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Định lý \rref{thm:chen} (Hệ thức Chen)}\small
+$S(X*X')=S(X)\tens S(X')$; theo tọa độ $S^{w}(X*X')=\sum_{w=w'w''}S^{w'}(X)\,S^{w''}(X')$.
+\end{block}
+\end{column}
+\end{columns}
+\medskip
+\small Hệ quả: signature của đường gấp khúc được tính \emph{chính xác} bằng tích tensor các $\exp_\tens$ của từng đoạn.
+\end{frame}
+
+\begin{frame}{Các tính chất nền tảng và hạng của ma trận đặc trưng}
+\small
+\begin{itemize}
+\item \textbf{Bất biến với phép tái tham số hóa} (Mệnh đề \rref{prop:reparam}): $S(X\circ\psi)=S(X)$ với $\psi$ tăng, toàn ánh.
+\item \textbf{Tích xáo trộn} (Mệnh đề \rref{prop:shuffle}): $S^u(X)\,S^v(X)=\sum_{w\in u\shuffle v}S^w(X)$; chẳng hạn $S^1S^2=S^{12}+S^{21}$, $(S^2)^2=2S^{22}$.
+\item \textbf{Suy giảm giai thừa} (Mệnh đề \rref{prop:factorial}): $\big\|S^{(m)}(X)\big\|_{\ell^1}\le\|X\|_{1\text{-var}}^m/m!$.
+\item \textbf{Duy nhất khi có kênh thời gian} (Mệnh đề \rref{prop:unique}): với $X_t=(t,W_t)$, các tọa độ $S^{1\cdots12}(X)=\int_0^T\frac{t^k}{k!}\dd W_t$
+  và $W_0$ xác định duy nhất $W$.
+\item \textbf{Xấp xỉ phổ quát tuyến tính} (Định lý \rref{thm:universal}): hàm liên tục trên tập compact các đường $(t,W_t)$ được xấp xỉ đều bởi một
+  hàm tuyến tính của $S^{(\le M)}$.
+\end{itemize}
+\begin{alertblock}{Mệnh đề \rref{prop:rank} (Hạng của ma trận thiết kế \sigolr{})}\small
+Các ràng buộc $\sum_{w\in1\shuffle u}S^w=T\,S^u$ ($|u|\le m-1$) do kênh thời gian sinh ra độc lập tuyến tính, nên các tọa độ bậc $\le m$ cùng hằng số
+sinh không gian chiều không quá $2^m$, thay vì $2^{m+1}-1$ cột của ma trận thiết kế.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Log-signature, cơ sở Lyndon và công thức Witt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.45\textwidth}\small
+\begin{block}{Định nghĩa (Log-signature)}
+Với $S(X)=1+\tilde S(X)$, cắt ở bậc $M$:
+\[\log_\tens S(X)=\tilde S-\tfrac12\tilde S^{\tens2}+\tfrac13\tilde S^{\tens3}-\cdots\]
+\end{block}
+\begin{itemize}
+\item Định lý \rref{thm:chen-lie}: $\log_\tens S(X)$ là phần tử Lie; $S=\exp_\tens(\log_\tens S)$, không mất thông tin.
+\item Định lý \rref{thm:witt} (Witt): số chiều bậc $m$ là số từ Lyndon độ dài $m$,
+  \(\ell_d(m)=\frac1m\sum_{k\mid m}\mu(k)\,d^{m/k}.\)
+\item Hàm \emph{tuyến tính} của log-signature không xấp xỉ được các tích: Logsig-RNN cần một bộ đọc phi tuyến.
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\tabcap{Bảng \rref{tab:dims}: số chiều của signature và log-signature theo bậc $M$ và số chiều đường $d$.\par}
+\fittable[0.6]{dims}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tích phân lặp, nghiệm và tính phổ quát của Logsig-RNN}
+\begin{block}{Mệnh đề \rref{prop:taylor} (Khai triển Taylor theo signature)}\small
+\[f(Y_T)=\sum_{|w|\le M}\big(V_wf\big)(Y_0)\,S^{w}(X)+R_M,\qquad |R_M|\le C_M\,\frac{\|X\|_{1\text{-var}}^{M+1}}{(M+1)!}.\]
+\end{block}
+\begin{block}{Định lý \rref{thm:logsig-rnn} (Tính phổ quát của Logsig-RNN, Định lý 4.1 của bài báo gốc)}\small
+Với tập compact $K$ các đường thô hình học và ánh xạ nghiệm $I_f$ có trường vector đủ trơn, với mọi $\varepsilon>0$ tồn tại phân hoạch
+$\{u_k\}_{k=0}^N$, bậc $M$ và một RNN $\mathcal R_\sigma$ sao cho
+\(\sup_{X\in K}\big|I_f(X)-\mathcal R_\sigma\big((\log_\tens S(X|_{[u_{k-1},u_k]}))_{k=1}^N\big)\big|<\varepsilon .\)
+\end{block}
+\begin{alertblock}{Đây là một định lý tồn tại}\small
+Định lý không cho biết $N$, $M$, số nơ-ron, số mẫu hay số bước huấn luyện. Giữa ``có một RNN xấp xỉ tốt'' và ``thuật toán học tìm ra nó
+từ $1.600$ mẫu'' còn ba khoảng cách: sai số \emph{xấp xỉ}, sai số \emph{ước lượng} và sai số \emph{tối ưu}; thực nghiệm đo cả ba.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Itô hay Stratonovich: hai quy ước nhãn}
+\begin{block}{Mệnh đề \rref{prop:ito-strat} (Chuyển đổi Itô -- Stratonovich)}\small
+Phương trình Stratonovich $\dd Y=a(t,Y)\dd t+b(t,Y)\circ\dd W$ tương đương với phương trình Itô
+\(\dd Y_t=\big(a+\tfrac12\,b\,\partial_yb\big)\dd t+b\dd W_t .\)
+\end{block}
+\small
+\begin{itemize}
+\item Với~\eqref{eq:sde}, $b(t,y)=y$: dạng Itô tương đương là $\dd Y=\big((-\pi+\tfrac12)Y+\sin\pi t\big)\dd t+Y\dd W$.
+\item Mã nguồn công khai của tác giả dùng sơ đồ Itô nhưng giữ nguyên hệ số trôi $-\pi Y+\sin\pi t$, tức giải
+  \emph{một phương trình khác} (hệ số kéo $-\pi-\tfrac12$ trong dạng Stratonovich).
+\item Báo cáo phân biệt hai bộ nhãn trên cùng các đường $W$:
+  \textbf{nhãn (S)} theo văn bản bài báo (mặc định) và \textbf{nhãn (I)} theo mã nguồn của tác giả.
+\item Hai bộ nhãn lệch nhau với bình phương trung bình cỡ $1.946\times10^{-6}$ tại $T=1$, lớn hơn hàng trăm lần sai số của các mô hình.
+\item Kiểm tra bộ mô phỏng: \input{tables/simcheck}.
+\item Tương quan giữa hai bộ nhãn trên mẫu lớn: \input{tables/labels_note}
+\end{itemize}
+\end{frame}

@@ -1,0 +1,13 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrr}
+\toprule
+Mô hình & MSE sạch & $c_f$ ($\times10^{-6}$) & $s^*$ dự báo & $s$ vượt $10\%$ (nội suy) & $s^*$ (vượt $10\%$ và $2$ SE) \\
+\midrule
+\rnnz{} & 76,89 & 3.158 & 0,22 & 0,22 & 0,45 \\
+\lstmz{} & 8,39 & 1.595 & 0,10 & 0,09 & 0,20 \\
+\sigolr{} & 7,14 & 32,4 & 0,66 & 0,34 & 0,45 \\
+\sigrnn{} & 6,79 & 165 & 0,29 & 0,25 & 0,45 \\
+\logsigrnn{} & 10,48 & 408 & 0,23 & 0,22 & 0,45 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

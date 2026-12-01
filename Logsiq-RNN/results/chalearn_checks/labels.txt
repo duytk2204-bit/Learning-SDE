@@ -1,0 +1,13 @@
+393 sessions, 7754 labels, 7661 gestures kept; unknown names: {}
+frames: 496143, tracked 98.6%; labels outside the recording or with End < Begin: 0
+gestures kept per class: min 369, max 386
+label length (frames): min 4, 5% 27, median 44, 95% 80, max 123
+most frequent label lengths (length, count): [(60, 1259), (80, 1212), (40, 1172), (35, 187), (34, 178), (30, 176), (33, 176), (32, 166)]
+labels of length exactly 40, 60 or 80: 3643 of 7754
+gap between consecutive labels: share == 0: 53.7%, median 0, 95% 51, max 109
+sessions whose labels are all back to back: 148 of 393
+share of tracked frames inside a label: mean 98.6%, labels with < 50% tracked: 98, fully untracked: 91
+sessions by share of labels of length exactly 40/60/80: == 1.0: 4, >= 0.8: 161, 0.2-0.8: 56, <= 0.2: 176, == 0: 83
+sessions by share of back-to-back labels: == 1.0: 148, >= 0.8: 204, <= 0.2: 175
+precise sessions: 175, slot-like sessions: 204, other: 14
+saved outputs/chalearn_checks/gestures.npz

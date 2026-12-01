@@ -1,0 +1,304 @@
+[07:39:37] target pendigits | device cuda | {'python': '3.13.16', 'torch': '2.14.1+cu130', 'numpy': '2.4.6', 'cuda': True, 'gpu': 'Tesla T4'}
+[07:39:37] downloading the UCI pen-digit files from https://archive.ics.uci.edu/ml/machine-learning-databases/pendigits/
+[07:39:40] pen-digits: 7494 training / 3498 test trajectories, length 9..185; 8-point test set (3498, 8, 2)
+[07:39:40]   check n_train: 7494
+[07:39:40]   check n_test: 3498
+[07:39:40]   check counts_match_uci: True
+[07:39:40]   check labels_of_8pt_test_match: True
+[07:39:40]   check lengths: {0: 78, 1: 39, 10: 53}
+[07:39:40]   check lengths_match_notebook: True
+[07:39:40]   check sig3_sample47_max_abs_diff_vs_notebook: 4.989811230871055e-09
+[07:39:40]   check sig3_sample47_matches_notebook: True
+[07:39:41] Logsig-RNN  N=2 M=2  (input dim 5), seed 0
+[07:39:46]     epoch   20/60  loss 0.0333  acc 0.9912  test_acc 0.9691  lr 1.00e-03  [3s]
+[07:39:49]     epoch   40/60  loss 0.0212  acc 0.9941  test_acc 0.9691  lr 1.00e-03  [6s]
+[07:39:51]     epoch   60/60  loss 0.0116  acc 0.9967  test_acc 0.9717  lr 1.00e-03  [8s]
+[07:39:51]   -> test acc 97.17%  missing {0.1: 96.89, 0.2: 96.45, 0.3: 95.52}  down-sampled 88.39%  train time 8.3s
+[07:39:51] Logsig-RNN  N=2 M=2  (input dim 5), seed 1
+[07:39:54]     epoch   20/60  loss 0.0330  acc 0.9900  test_acc 0.9703  lr 1.00e-03  [2s]
+[07:39:57]     epoch   40/60  loss 0.0192  acc 0.9947  test_acc 0.9711  lr 1.00e-03  [6s]
+[07:39:59]     epoch   60/60  loss 0.0112  acc 0.9968  test_acc 0.9703  lr 1.00e-03  [8s]
+[07:39:59]   -> test acc 97.03%  missing {0.1: 96.62, 0.2: 96.38, 0.3: 95.32}  down-sampled 88.42%  train time 8.2s
+[07:39:59] Logsig-RNN  N=2 M=2  (input dim 5), seed 2
+[07:40:02]     epoch   20/60  loss 0.0316  acc 0.9907  test_acc 0.9717  lr 1.00e-03  [3s]
+[07:40:04]     epoch   40/60  loss 0.0158  acc 0.9955  test_acc 0.9691  lr 1.00e-03  [5s]
+[07:40:07]     epoch   60/60  loss 0.0139  acc 0.9956  test_acc 0.9768  lr 1.00e-03  [8s]
+[07:40:07]   -> test acc 97.68%  missing {0.1: 97.47, 0.2: 96.98, 0.3: 96.01}  down-sampled 88.19%  train time 7.6s
+[07:40:08] Logsig-RNN  N=2 M=3  (input dim 7), seed 0
+[07:40:11]     epoch   20/60  loss 0.0306  acc 0.9913  test_acc 0.9723  lr 1.00e-03  [3s]
+[07:40:14]     epoch   40/60  loss 0.0151  acc 0.9955  test_acc 0.9774  lr 1.00e-03  [5s]
+[07:40:16]     epoch   60/60  loss 0.0093  acc 0.9976  test_acc 0.9700  lr 1.00e-03  [8s]
+[07:40:16]   -> test acc 97.00%  missing {0.1: 96.62, 0.2: 96.33, 0.3: 95.58}  down-sampled 89.34%  train time 7.9s
+[07:40:16] Logsig-RNN  N=2 M=3  (input dim 7), seed 1
+[07:40:19]     epoch   20/60  loss 0.0290  acc 0.9927  test_acc 0.9694  lr 1.00e-03  [2s]
+[07:40:22]     epoch   40/60  loss 0.0134  acc 0.9969  test_acc 0.9708  lr 1.00e-03  [6s]
+[07:40:25]     epoch   60/60  loss 0.0106  acc 0.9969  test_acc 0.9763  lr 1.00e-03  [8s]
+[07:40:25]   -> test acc 97.63%  missing {0.1: 97.40, 0.2: 97.10, 0.3: 96.42}  down-sampled 87.56%  train time 8.2s
+[07:40:25] Logsig-RNN  N=2 M=3  (input dim 7), seed 2
+[07:40:27]     epoch   20/60  loss 0.0310  acc 0.9917  test_acc 0.9694  lr 1.00e-03  [3s]
+[07:40:30]     epoch   40/60  loss 0.0135  acc 0.9961  test_acc 0.9746  lr 1.00e-03  [5s]
+[07:40:32]     epoch   60/60  loss 0.0128  acc 0.9964  test_acc 0.9777  lr 1.00e-03  [8s]
+[07:40:33]   -> test acc 97.77%  missing {0.1: 97.53, 0.2: 97.10, 0.3: 96.42}  down-sampled 89.31%  train time 7.7s
+[07:40:34] Logsig-RNN  N=2 M=4  (input dim 10), seed 0
+[07:40:37]     epoch   20/60  loss 0.0284  acc 0.9923  test_acc 0.9677  lr 1.00e-03  [3s]
+[07:40:39]     epoch   40/60  loss 0.0150  acc 0.9952  test_acc 0.9734  lr 1.00e-03  [5s]
+[07:40:42]     epoch   60/60  loss 0.0120  acc 0.9961  test_acc 0.9754  lr 1.00e-03  [8s]
+[07:40:42]   -> test acc 97.54%  missing {0.1: 97.15, 0.2: 96.95, 0.3: 95.94}  down-sampled 89.48%  train time 7.8s
+[07:40:42] Logsig-RNN  N=2 M=4  (input dim 10), seed 1
+[07:40:45]     epoch   20/60  loss 0.0264  acc 0.9923  test_acc 0.9683  lr 1.00e-03  [3s]
+[07:40:48]     epoch   40/60  loss 0.0159  acc 0.9952  test_acc 0.9714  lr 1.00e-03  [6s]
+[07:40:50]     epoch   60/60  loss 0.0069  acc 0.9983  test_acc 0.9751  lr 1.00e-03  [8s]
+[07:40:50]   -> test acc 97.51%  missing {0.1: 97.23, 0.2: 96.77, 0.3: 95.70}  down-sampled 91.02%  train time 8.2s
+[07:40:50] Logsig-RNN  N=2 M=4  (input dim 10), seed 2
+[07:40:53]     epoch   20/60  loss 0.0249  acc 0.9927  test_acc 0.9683  lr 1.00e-03  [3s]
+[07:40:56]     epoch   40/60  loss 0.0116  acc 0.9964  test_acc 0.9726  lr 1.00e-03  [5s]
+[07:40:58]     epoch   60/60  loss 0.0082  acc 0.9971  test_acc 0.9768  lr 1.00e-03  [8s]
+[07:40:58]   -> test acc 97.68%  missing {0.1: 97.44, 0.2: 97.01, 0.3: 96.23}  down-sampled 90.08%  train time 7.9s
+[07:41:00] Logsig-RNN  N=2 M=5  (input dim 16), seed 0
+[07:41:03]     epoch   20/60  loss 0.0265  acc 0.9931  test_acc 0.9700  lr 1.00e-03  [3s]
+[07:41:06]     epoch   40/60  loss 0.0138  acc 0.9955  test_acc 0.9791  lr 1.00e-03  [5s]
+[07:41:08]     epoch   60/60  loss 0.0086  acc 0.9979  test_acc 0.9726  lr 1.00e-03  [8s]
+[07:41:08]   -> test acc 97.26%  missing {0.1: 97.00, 0.2: 96.61, 0.3: 95.75}  down-sampled 91.60%  train time 7.8s
+[07:41:08] Logsig-RNN  N=2 M=5  (input dim 16), seed 1
+[07:41:11]     epoch   20/60  loss 0.0247  acc 0.9925  test_acc 0.9737  lr 1.00e-03  [3s]
+[07:41:14]     epoch   40/60  loss 0.0109  acc 0.9965  test_acc 0.9743  lr 1.00e-03  [6s]
+[07:41:16]     epoch   60/60  loss 0.0106  acc 0.9968  test_acc 0.9728  lr 1.00e-03  [8s]
+[07:41:17]   -> test acc 97.28%  missing {0.1: 97.02, 0.2: 96.69, 0.3: 95.72}  down-sampled 89.51%  train time 8.2s
+[07:41:17] Logsig-RNN  N=2 M=5  (input dim 16), seed 2
+[07:41:19]     epoch   20/60  loss 0.0268  acc 0.9919  test_acc 0.9700  lr 1.00e-03  [2s]
+[07:41:22]     epoch   40/60  loss 0.0124  acc 0.9965  test_acc 0.9720  lr 1.00e-03  [5s]
+[07:41:25]     epoch   60/60  loss 0.0079  acc 0.9981  test_acc 0.9803  lr 1.00e-03  [8s]
+[07:41:25]   -> test acc 98.03%  missing {0.1: 97.55, 0.2: 97.17, 0.3: 96.35}  down-sampled 90.74%  train time 8.0s
+[07:41:26] Logsig-RNN  N=2 M=6  (input dim 25), seed 0
+[07:41:29]     epoch   20/60  loss 0.0260  acc 0.9929  test_acc 0.9726  lr 1.00e-03  [3s]
+[07:41:31]     epoch   40/60  loss 0.0117  acc 0.9967  test_acc 0.9786  lr 1.00e-03  [5s]
+[07:41:34]     epoch   60/60  loss 0.0077  acc 0.9972  test_acc 0.9768  lr 1.00e-03  [7s]
+[07:41:34]   -> test acc 97.68%  missing {0.1: 97.52, 0.2: 97.25, 0.3: 96.35}  down-sampled 90.14%  train time 7.5s
+[07:41:34] Logsig-RNN  N=2 M=6  (input dim 25), seed 1
+[07:41:37]     epoch   20/60  loss 0.0256  acc 0.9927  test_acc 0.9723  lr 1.00e-03  [3s]
+[07:41:40]     epoch   40/60  loss 0.0130  acc 0.9956  test_acc 0.9694  lr 1.00e-03  [6s]
+[07:41:42]     epoch   60/60  loss 0.0084  acc 0.9977  test_acc 0.9780  lr 1.00e-03  [8s]
+[07:41:42]   -> test acc 97.80%  missing {0.1: 97.54, 0.2: 97.09, 0.3: 96.26}  down-sampled 89.11%  train time 8.1s
+[07:41:42] Logsig-RNN  N=2 M=6  (input dim 25), seed 2
+[07:41:45]     epoch   20/60  loss 0.0256  acc 0.9921  test_acc 0.9694  lr 1.00e-03  [2s]
+[07:41:47]     epoch   40/60  loss 0.0120  acc 0.9964  test_acc 0.9797  lr 1.00e-03  [5s]
+[07:41:50]     epoch   60/60  loss 0.0070  acc 0.9984  test_acc 0.9788  lr 1.00e-03  [8s]
+[07:41:50]   -> test acc 97.88%  missing {0.1: 97.58, 0.2: 97.19, 0.3: 96.50}  down-sampled 90.31%  train time 8.2s
+[07:41:51] Logsig-RNN  N=4 M=2  (input dim 5), seed 0
+[07:41:54]     epoch   20/60  loss 0.0159  acc 0.9948  test_acc 0.9728  lr 1.00e-03  [3s]
+[07:41:57]     epoch   40/60  loss 0.0065  acc 0.9979  test_acc 0.9828  lr 1.00e-03  [5s]
+[07:41:59]     epoch   60/60  loss 0.0039  acc 0.9989  test_acc 0.9843  lr 1.00e-03  [8s]
+[07:41:59]   -> test acc 98.43%  missing {0.1: 98.15, 0.2: 97.63, 0.3: 97.24}  down-sampled 90.37%  train time 7.7s
+[07:41:59] Logsig-RNN  N=4 M=2  (input dim 5), seed 1
+[07:42:03]     epoch   20/60  loss 0.0206  acc 0.9941  test_acc 0.9708  lr 1.00e-03  [3s]
+[07:42:05]     epoch   40/60  loss 0.0075  acc 0.9979  test_acc 0.9806  lr 1.00e-03  [6s]
+[07:42:08]     epoch   60/60  loss 0.0027  acc 0.9997  test_acc 0.9889  lr 1.00e-03  [8s]
+[07:42:08]   -> test acc 98.89%  missing {0.1: 98.49, 0.2: 97.97, 0.3: 97.60}  down-sampled 91.85%  train time 8.4s
+[07:42:08] Logsig-RNN  N=4 M=2  (input dim 5), seed 2
+[07:42:11]     epoch   20/60  loss 0.0144  acc 0.9967  test_acc 0.9788  lr 1.00e-03  [3s]
+[07:42:13]     epoch   40/60  loss 0.0082  acc 0.9976  test_acc 0.9757  lr 1.00e-03  [5s]
+[07:42:16]     epoch   60/60  loss 0.0040  acc 0.9988  test_acc 0.9843  lr 1.00e-03  [8s]
+[07:42:16]   -> test acc 98.43%  missing {0.1: 98.20, 0.2: 97.75, 0.3: 97.58}  down-sampled 90.31%  train time 8.4s
+[07:42:18] Logsig-RNN  N=4 M=3  (input dim 7), seed 0
+[07:42:20]     epoch   20/60  loss 0.0178  acc 0.9937  test_acc 0.9723  lr 1.00e-03  [3s]
+[07:42:23]     epoch   40/60  loss 0.0041  acc 0.9992  test_acc 0.9791  lr 1.00e-03  [5s]
+[07:42:26]     epoch   60/60  loss 0.0054  acc 0.9987  test_acc 0.9723  lr 1.00e-03  [8s]
+[07:42:26]   -> test acc 97.23%  missing {0.1: 96.81, 0.2: 96.44, 0.3: 96.10}  down-sampled 90.08%  train time 8.0s
+[07:42:26] Logsig-RNN  N=4 M=3  (input dim 7), seed 1
+[07:42:29]     epoch   20/60  loss 0.0175  acc 0.9940  test_acc 0.9774  lr 1.00e-03  [3s]
+[07:42:32]     epoch   40/60  loss 0.0112  acc 0.9967  test_acc 0.9797  lr 1.00e-03  [6s]
+[07:42:34]     epoch   60/60  loss 0.0032  acc 0.9996  test_acc 0.9840  lr 1.00e-03  [8s]
+[07:42:34]   -> test acc 98.40%  missing {0.1: 98.30, 0.2: 97.97, 0.3: 97.48}  down-sampled 91.54%  train time 8.3s
+[07:42:34] Logsig-RNN  N=4 M=3  (input dim 7), seed 2
+[07:42:37]     epoch   20/60  loss 0.0174  acc 0.9937  test_acc 0.9768  lr 1.00e-03  [3s]
+[07:42:40]     epoch   40/60  loss 0.0074  acc 0.9981  test_acc 0.9783  lr 1.00e-03  [6s]
+[07:42:43]     epoch   60/60  loss 0.0033  acc 0.9993  test_acc 0.9831  lr 1.00e-03  [9s]
+[07:42:43]   -> test acc 98.31%  missing {0.1: 98.01, 0.2: 97.71, 0.3: 97.43}  down-sampled 91.82%  train time 8.5s
+[07:42:44] Logsig-RNN  N=4 M=4  (input dim 10), seed 0
+[07:42:47]     epoch   20/60  loss 0.0160  acc 0.9951  test_acc 0.9708  lr 1.00e-03  [3s]
+[07:42:50]     epoch   40/60  loss 0.0070  acc 0.9980  test_acc 0.9774  lr 1.00e-03  [5s]
+[07:42:53]     epoch   60/60  loss 0.0101  acc 0.9963  test_acc 0.9686  lr 1.00e-03  [9s]
+[07:42:53]   -> test acc 96.86%  missing {0.1: 96.52, 0.2: 95.51, 0.3: 95.14}  down-sampled 89.45%  train time 8.6s
+[07:42:53] Logsig-RNN  N=4 M=4  (input dim 10), seed 1
+[07:42:56]     epoch   20/60  loss 0.0152  acc 0.9952  test_acc 0.9763  lr 1.00e-03  [3s]
+[07:42:59]     epoch   40/60  loss 0.0057  acc 0.9985  test_acc 0.9811  lr 1.00e-03  [5s]
+[07:43:01]     epoch   60/60  loss 0.0071  acc 0.9983  test_acc 0.9823  lr 1.00e-03  [8s]
+[07:43:01]   -> test acc 98.23%  missing {0.1: 97.80, 0.2: 97.38, 0.3: 97.05}  down-sampled 91.77%  train time 8.1s
+[07:43:01] Logsig-RNN  N=4 M=4  (input dim 10), seed 2
+[07:43:04]     epoch   20/60  loss 0.0145  acc 0.9959  test_acc 0.9768  lr 1.00e-03  [3s]
+[07:43:08]     epoch   40/60  loss 0.0080  acc 0.9972  test_acc 0.9683  lr 1.00e-03  [6s]
+[07:43:10]     epoch   60/60  loss 0.0099  acc 0.9968  test_acc 0.9823  lr 1.00e-03  [9s]
+[07:43:10]   -> test acc 98.23%  missing {0.1: 97.83, 0.2: 97.45, 0.3: 97.05}  down-sampled 92.42%  train time 9.0s
+[07:43:12] Logsig-RNN  N=4 M=5  (input dim 16), seed 0
+[07:43:15]     epoch   20/60  loss 0.0153  acc 0.9952  test_acc 0.9737  lr 1.00e-03  [3s]
+[07:43:18]     epoch   40/60  loss 0.0057  acc 0.9985  test_acc 0.9826  lr 1.00e-03  [6s]
+[07:43:21]     epoch   60/60  loss 0.0026  acc 0.9996  test_acc 0.9846  lr 1.00e-03  [9s]
+[07:43:21]   -> test acc 98.46%  missing {0.1: 98.35, 0.2: 98.08, 0.3: 97.57}  down-sampled 93.20%  train time 8.8s
+[07:43:21] Logsig-RNN  N=4 M=5  (input dim 16), seed 1
+[07:43:24]     epoch   20/60  loss 0.0176  acc 0.9937  test_acc 0.9671  lr 1.00e-03  [3s]
+[07:43:26]     epoch   40/60  loss 0.0071  acc 0.9981  test_acc 0.9683  lr 1.00e-03  [5s]
+[07:43:29]     epoch   60/60  loss 0.0037  acc 0.9993  test_acc 0.9843  lr 1.00e-03  [8s]
+[07:43:29]   -> test acc 98.43%  missing {0.1: 98.23, 0.2: 97.87, 0.3: 97.38}  down-sampled 90.34%  train time 8.0s
+[07:43:29] Logsig-RNN  N=4 M=5  (input dim 16), seed 2
+[07:43:32]     epoch   20/60  loss 0.0145  acc 0.9961  test_acc 0.9808  lr 1.00e-03  [3s]
+[07:43:35]     epoch   40/60  loss 0.0069  acc 0.9981  test_acc 0.9783  lr 1.00e-03  [6s]
+[07:43:37]     epoch   60/60  loss 0.0033  acc 0.9993  test_acc 0.9846  lr 1.00e-03  [8s]
+[07:43:38]   -> test acc 98.46%  missing {0.1: 98.00, 0.2: 97.78, 0.3: 97.39}  down-sampled 91.74%  train time 8.1s
+[07:43:39] Logsig-RNN  N=4 M=6  (input dim 25), seed 0
+[07:43:42]     epoch   20/60  loss 0.0172  acc 0.9941  test_acc 0.9688  lr 1.00e-03  [3s]
+[07:43:45]     epoch   40/60  loss 0.0082  acc 0.9972  test_acc 0.9748  lr 1.00e-03  [6s]
+[07:43:48]     epoch   60/60  loss 0.0038  acc 0.9988  test_acc 0.9854  lr 1.00e-03  [8s]
+[07:43:48]   -> test acc 98.54%  missing {0.1: 98.33, 0.2: 97.95, 0.3: 97.57}  down-sampled 90.94%  train time 8.5s
+[07:43:48] Logsig-RNN  N=4 M=6  (input dim 25), seed 1
+[07:43:51]     epoch   20/60  loss 0.0155  acc 0.9944  test_acc 0.9768  lr 1.00e-03  [3s]
+[07:43:53]     epoch   40/60  loss 0.0096  acc 0.9972  test_acc 0.9780  lr 1.00e-03  [5s]
+[07:43:56]     epoch   60/60  loss 0.0028  acc 0.9993  test_acc 0.9823  lr 1.00e-03  [9s]
+[07:43:57]   -> test acc 98.23%  missing {0.1: 98.03, 0.2: 97.55, 0.3: 97.13}  down-sampled 91.62%  train time 8.5s
+[07:43:57] Logsig-RNN  N=4 M=6  (input dim 25), seed 2
+[07:43:59]     epoch   20/60  loss 0.0131  acc 0.9964  test_acc 0.9746  lr 1.00e-03  [3s]
+[07:44:02]     epoch   40/60  loss 0.0058  acc 0.9983  test_acc 0.9743  lr 1.00e-03  [5s]
+[07:44:04]     epoch   60/60  loss 0.0126  acc 0.9960  test_acc 0.9820  lr 1.00e-03  [8s]
+[07:44:04]   -> test acc 98.20%  missing {0.1: 97.83, 0.2: 97.67, 0.3: 97.38}  down-sampled 91.14%  train time 7.8s
+[07:44:06] Logsig-RNN  N=8 M=2  (input dim 5), seed 0
+[07:44:09]     epoch   20/60  loss 0.0208  acc 0.9939  test_acc 0.9766  lr 1.00e-03  [3s]
+[07:44:12]     epoch   40/60  loss 0.0041  acc 0.9989  test_acc 0.9843  lr 1.00e-03  [6s]
+[07:44:15]     epoch   60/60  loss 0.0041  acc 0.9989  test_acc 0.9814  lr 1.00e-03  [9s]
+[07:44:15]   -> test acc 98.14%  missing {0.1: 97.83, 0.2: 97.47, 0.3: 96.92}  down-sampled 90.77%  train time 9.1s
+[07:44:15] Logsig-RNN  N=8 M=2  (input dim 5), seed 1
+[07:44:18]     epoch   20/60  loss 0.0222  acc 0.9939  test_acc 0.9794  lr 1.00e-03  [3s]
+[07:44:21]     epoch   40/60  loss 0.0098  acc 0.9973  test_acc 0.9826  lr 1.00e-03  [6s]
+[07:44:24]     epoch   60/60  loss 0.0041  acc 0.9991  test_acc 0.9794  lr 1.00e-03  [9s]
+[07:44:24]   -> test acc 97.94%  missing {0.1: 97.75, 0.2: 97.27, 0.3: 96.72}  down-sampled 91.60%  train time 9.0s
+[07:44:24] Logsig-RNN  N=8 M=2  (input dim 5), seed 2
+[07:44:27]     epoch   20/60  loss 0.0281  acc 0.9920  test_acc 0.9686  lr 1.00e-03  [3s]
+[07:44:30]     epoch   40/60  loss 0.0059  acc 0.9985  test_acc 0.9837  lr 1.00e-03  [6s]
+[07:44:33]     epoch   60/60  loss 0.0042  acc 0.9991  test_acc 0.9828  lr 1.00e-03  [9s]
+[07:44:34]   -> test acc 98.28%  missing {0.1: 98.16, 0.2: 97.50, 0.3: 96.89}  down-sampled 90.57%  train time 9.1s
+[07:44:35] Logsig-RNN  N=8 M=3  (input dim 7), seed 0
+[07:44:38]     epoch   20/60  loss 0.0237  acc 0.9924  test_acc 0.9768  lr 1.00e-03  [3s]
+[07:44:41]     epoch   40/60  loss 0.0099  acc 0.9965  test_acc 0.9808  lr 1.00e-03  [6s]
+[07:44:43]     epoch   60/60  loss 0.0032  acc 0.9992  test_acc 0.9883  lr 1.00e-03  [9s]
+[07:44:44]   -> test acc 98.83%  missing {0.1: 98.47, 0.2: 98.06, 0.3: 97.76}  down-sampled 91.91%  train time 8.5s
+[07:44:44] Logsig-RNN  N=8 M=3  (input dim 7), seed 1
+[07:44:47]     epoch   20/60  loss 0.0204  acc 0.9936  test_acc 0.9837  lr 1.00e-03  [3s]
+[07:44:50]     epoch   40/60  loss 0.0137  acc 0.9957  test_acc 0.9834  lr 1.00e-03  [6s]
+[07:44:53]     epoch   60/60  loss 0.0026  acc 0.9995  test_acc 0.9831  lr 1.00e-03  [9s]
+[07:44:53]   -> test acc 98.31%  missing {0.1: 98.15, 0.2: 97.71, 0.3: 97.48}  down-sampled 90.62%  train time 9.0s
+[07:44:53] Logsig-RNN  N=8 M=3  (input dim 7), seed 2
+[07:44:56]     epoch   20/60  loss 0.0206  acc 0.9927  test_acc 0.9720  lr 1.00e-03  [3s]
+[07:44:59]     epoch   40/60  loss 0.0087  acc 0.9976  test_acc 0.9834  lr 1.00e-03  [6s]
+[07:45:02]     epoch   60/60  loss 0.0047  acc 0.9988  test_acc 0.9837  lr 1.00e-03  [9s]
+[07:45:02]   -> test acc 98.37%  missing {0.1: 98.31, 0.2: 97.81, 0.3: 97.20}  down-sampled 90.45%  train time 9.1s
+[07:45:04] Logsig-RNN  N=8 M=4  (input dim 10), seed 0
+[07:45:07]     epoch   20/60  loss 0.0183  acc 0.9937  test_acc 0.9768  lr 1.00e-03  [3s]
+[07:45:10]     epoch   40/60  loss 0.0045  acc 0.9987  test_acc 0.9783  lr 1.00e-03  [6s]
+[07:45:13]     epoch   60/60  loss 0.0043  acc 0.9985  test_acc 0.9803  lr 1.00e-03  [9s]
+[07:45:13]   -> test acc 98.03%  missing {0.1: 97.85, 0.2: 97.13, 0.3: 96.63}  down-sampled 88.79%  train time 9.2s
+[07:45:13] Logsig-RNN  N=8 M=4  (input dim 10), seed 1
+[07:45:16]     epoch   20/60  loss 0.0325  acc 0.9901  test_acc 0.9643  lr 1.00e-03  [3s]
+[07:45:19]     epoch   40/60  loss 0.0048  acc 0.9984  test_acc 0.9811  lr 1.00e-03  [6s]
+[07:45:22]     epoch   60/60  loss 0.0033  acc 0.9992  test_acc 0.9788  lr 1.00e-03  [9s]
+[07:45:22]   -> test acc 97.88%  missing {0.1: 97.67, 0.2: 97.03, 0.3: 96.63}  down-sampled 87.11%  train time 8.8s
+[07:45:22] Logsig-RNN  N=8 M=4  (input dim 10), seed 2
+[07:45:25]     epoch   20/60  loss 0.0177  acc 0.9948  test_acc 0.9680  lr 1.00e-03  [3s]
+[07:45:28]     epoch   40/60  loss 0.0123  acc 0.9963  test_acc 0.9880  lr 1.00e-03  [6s]
+[07:45:31]     epoch   60/60  loss 0.0066  acc 0.9980  test_acc 0.9823  lr 1.00e-03  [9s]
+[07:45:31]   -> test acc 98.23%  missing {0.1: 98.12, 0.2: 97.72, 0.3: 97.47}  down-sampled 92.40%  train time 8.7s
+[07:45:33] Logsig-RNN  N=8 M=5  (input dim 16), seed 0
+[07:45:36]     epoch   20/60  loss 0.0192  acc 0.9928  test_acc 0.9780  lr 1.00e-03  [4s]
+[07:45:39]     epoch   40/60  loss 0.0131  acc 0.9968  test_acc 0.9751  lr 1.00e-03  [6s]
+[07:45:42]     epoch   60/60  loss 0.0145  acc 0.9957  test_acc 0.9700  lr 1.00e-03  [9s]
+[07:45:42]   -> test acc 97.00%  missing {0.1: 96.63, 0.2: 95.91, 0.3: 95.23}  down-sampled 88.11%  train time 9.3s
+[07:45:42] Logsig-RNN  N=8 M=5  (input dim 16), seed 1
+[07:45:45]     epoch   20/60  loss 0.0228  acc 0.9937  test_acc 0.9848  lr 1.00e-03  [3s]
+[07:45:48]     epoch   40/60  loss 0.0056  acc 0.9981  test_acc 0.9820  lr 1.00e-03  [6s]
+[07:45:51]     epoch   60/60  loss 0.0051  acc 0.9987  test_acc 0.9826  lr 1.00e-03  [9s]
+[07:45:51]   -> test acc 98.26%  missing {0.1: 98.08, 0.2: 97.65, 0.3: 97.29}  down-sampled 88.48%  train time 9.0s
+[07:45:51] Logsig-RNN  N=8 M=5  (input dim 16), seed 2
+[07:45:54]     epoch   20/60  loss 0.0163  acc 0.9951  test_acc 0.9637  lr 1.00e-03  [3s]
+[07:45:57]     epoch   40/60  loss 0.0070  acc 0.9979  test_acc 0.9848  lr 1.00e-03  [6s]
+[07:46:01]     epoch   60/60  loss 0.0038  acc 0.9991  test_acc 0.9840  lr 1.00e-03  [9s]
+[07:46:01]   -> test acc 98.40%  missing {0.1: 98.08, 0.2: 97.62, 0.3: 97.06}  down-sampled 92.11%  train time 9.3s
+[07:46:02] Logsig-RNN  N=8 M=6  (input dim 25), seed 0
+[07:46:05]     epoch   20/60  loss 0.0287  acc 0.9913  test_acc 0.9746  lr 1.00e-03  [3s]
+[07:46:08]     epoch   40/60  loss 0.0043  acc 0.9992  test_acc 0.9823  lr 1.00e-03  [6s]
+[07:46:11]     epoch   60/60  loss 0.0021  acc 0.9997  test_acc 0.9837  lr 1.00e-03  [9s]
+[07:46:12]   -> test acc 98.37%  missing {0.1: 98.25, 0.2: 97.78, 0.3: 97.26}  down-sampled 90.94%  train time 8.9s
+[07:46:12] Logsig-RNN  N=8 M=6  (input dim 25), seed 1
+[07:46:15]     epoch   20/60  loss 0.0219  acc 0.9928  test_acc 0.9768  lr 1.00e-03  [3s]
+[07:46:18]     epoch   40/60  loss 0.0085  acc 0.9968  test_acc 0.9797  lr 1.00e-03  [6s]
+[07:46:21]     epoch   60/60  loss 0.0041  acc 0.9989  test_acc 0.9866  lr 1.00e-03  [9s]
+[07:46:21]   -> test acc 98.66%  missing {0.1: 98.61, 0.2: 98.18, 0.3: 97.75}  down-sampled 87.08%  train time 9.2s
+[07:46:21] Logsig-RNN  N=8 M=6  (input dim 25), seed 2
+[07:46:24]     epoch   20/60  loss 0.0183  acc 0.9940  test_acc 0.9657  lr 1.00e-03  [3s]
+[07:46:28]     epoch   40/60  loss 0.0111  acc 0.9963  test_acc 0.9834  lr 1.00e-03  [7s]
+[07:46:31]     epoch   60/60  loss 0.0034  acc 0.9991  test_acc 0.9877  lr 1.00e-03  [9s]
+[07:46:31]   -> test acc 98.77%  missing {0.1: 98.48, 0.2: 98.27, 0.3: 97.69}  down-sampled 91.37%  train time 9.5s
+[07:46:31] rnn0 on raw data (input (231, 2)), seed 0
+[07:47:35]     epoch   20/60  loss 0.1058  acc 0.9676  test_acc 0.9085  lr 1.00e-03  [64s]
+[07:48:39]     epoch   40/60  loss 0.0354  acc 0.9913  test_acc 0.9248  lr 1.00e-03  [128s]
+[07:49:43]     epoch   60/60  loss 0.0312  acc 0.9907  test_acc 0.9400  lr 1.00e-03  [193s]
+[07:49:48]   -> test acc 94.00%  missing {0.1: 92.23, 0.2: 88.68, 0.3: 82.67}  down-sampled 13.38%  train time 192.6s
+[07:49:48] rnn0 on raw data (input (231, 2)), seed 1
+[07:50:52]     epoch   20/60  loss 0.0866  acc 0.9749  test_acc 0.8985  lr 1.00e-03  [64s]
+[07:51:56]     epoch   40/60  loss 0.0182  acc 0.9955  test_acc 0.9354  lr 1.00e-03  [128s]
+[07:53:00]     epoch   60/60  loss 0.0306  acc 0.9913  test_acc 0.9242  lr 1.00e-03  [192s]
+[07:53:04]   -> test acc 92.42%  missing {0.1: 90.49, 0.2: 85.35, 0.3: 77.36}  down-sampled 10.41%  train time 192.4s
+[07:53:04] rnn0 on raw data (input (231, 2)), seed 2
+[07:54:09]     epoch   20/60  loss 0.0887  acc 0.9744  test_acc 0.9054  lr 1.00e-03  [64s]
+[07:55:14]     epoch   40/60  loss 0.0221  acc 0.9940  test_acc 0.9445  lr 1.00e-03  [129s]
+[07:56:19]     epoch   60/60  loss 0.0237  acc 0.9935  test_acc 0.9360  lr 1.00e-03  [194s]
+[07:56:23]   -> test acc 93.60%  missing {0.1: 91.80, 0.2: 88.55, 0.3: 82.69}  down-sampled 13.78%  train time 194.3s
+[07:56:23] rnn_d on raw data (input (4, 116)), seed 0
+[07:56:26]     epoch   20/60  loss 0.0128  acc 0.9968  test_acc 0.8788  lr 1.00e-03  [3s]
+[07:56:29]     epoch   40/60  loss 0.0268  acc 0.9917  test_acc 0.8834  lr 1.00e-03  [6s]
+[07:56:31]     epoch   60/60  loss 0.0007  acc 0.9999  test_acc 0.8862  lr 1.00e-03  [9s]
+[07:56:32]   -> test acc 88.62%  missing {0.1: 86.13, 0.2: 81.10, 0.3: 72.27}  down-sampled 9.63%  train time 8.5s
+[07:56:32] rnn_d on raw data (input (4, 116)), seed 1
+[07:56:34]     epoch   20/60  loss 0.0143  acc 0.9959  test_acc 0.8765  lr 1.00e-03  [3s]
+[07:56:37]     epoch   40/60  loss 0.0008  acc 1.0000  test_acc 0.8854  lr 1.00e-03  [6s]
+[07:56:40]     epoch   60/60  loss 0.0377  acc 0.9889  test_acc 0.8662  lr 1.00e-03  [9s]
+[07:56:40]   -> test acc 86.62%  missing {0.1: 84.17, 0.2: 79.41, 0.3: 70.70}  down-sampled 10.98%  train time 8.7s
+[07:56:40] rnn_d on raw data (input (4, 116)), seed 2
+[07:56:43]     epoch   20/60  loss 0.0151  acc 0.9956  test_acc 0.8719  lr 1.00e-03  [3s]
+[07:56:46]     epoch   40/60  loss 0.0045  acc 0.9989  test_acc 0.8794  lr 1.00e-03  [5s]
+[07:56:48]     epoch   60/60  loss 0.0028  acc 0.9995  test_acc 0.8848  lr 1.00e-03  [8s]
+[07:56:49]   -> test acc 88.48%  missing {0.1: 86.34, 0.2: 79.85, 0.3: 71.54}  down-sampled 10.18%  train time 7.9s
+[07:56:49] 
+Accuracies in % (mean over 3 seed(s)); paper values in brackets.
+
+**Figure 8 -- test accuracy of Logsig-RNN vs degree M and number of segments N**
+
+| # Seg (N) | M=2 | M=3 | M=4 | M=5 | M=6 |
+|---|---|---|---|---|---|
+| 2 | 97.29 [96.80] | 97.47 [96.45] | 97.58 [96.65] | 97.52 [96.65] | 97.79 [96.50] |
+| 4 | 98.58 [97.83] | 97.98 [97.83] | 97.77 [97.88] | 98.45 [97.40] | 98.32 [97.68] |
+| 8 | 98.12 [96.53] | 98.50 [96.20] | 98.05 [97.33] | 97.88 [96.53] | 98.60 [96.50] |
+| RNN_0 | 93.34 [95.80] | | | | |
+
+**Table 6 -- accuracy on the test set with missing data, N = 4**
+
+| r | M=2 | M=3 | M=4 | M=5 | M=6 | RNN_0 |
+|---|---|---|---|---|---|---|
+| 0% | 98.58 [97.83] | 97.98 [97.83] | 97.77 [97.88] | 98.45 [97.40] | 98.32 [97.68] | 93.34 [95.80] |
+| 10% | 98.28 [97.63] | 97.71 [97.77] | 97.38 [97.14] | 98.19 [96.88] | 98.06 [97.60] | 91.51 [40.91] |
+| 20% | 97.78 [96.74] | 97.37 [97.06] | 96.78 [96.68] | 97.91 [95.85] | 97.72 [97.06] | 87.53 [37.28] |
+| 30% | 97.47 [95.99] | 97.00 [95.40] | 96.41 [95.17] | 97.45 [95.03] | 97.36 [95.77] | 80.91 [32.65] |
+
+**Figure 9 -- accuracy of the trained models on the test set down-sampled to 8 points**
+
+| # Seg (N) | M=2 | M=3 | M=4 | M=5 | M=6 |
+|---|---|---|---|---|---|
+| 2 | 88.34 [~58] | 88.74 [~57] | 90.19 [~52] | 90.61 [~58] | 89.85 [~54] |
+| 4 | 90.84 [~86] | 91.15 [~86] | 91.21 [~85] | 91.76 [~86] | 91.23 [~87] |
+| 8 | 90.98 [~36] | 90.99 [~30] | 89.43 [~30] | 89.57 [~32] | 89.79 [~36] |
+| RNN_0 | 12.52 [<13.5] | | | | |
+
+**Training time (60 epochs)**
+
+| Model | time (s) | Logsig-RNN time / model time | Paper |
+|---|---|---|---|
+| Logsig-RNN (N4_M4) | 8.6 | 100% | |
+| RNN_D | 8.3 | 103% | 30% |
+| RNN0 | 193.1 | 4% | 3% |
+

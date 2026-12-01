@@ -1,0 +1,114 @@
+% =======================================================================================
+\section{Ba hạn chế cốt lõi của thực nghiệm ban đầu và cách khắc phục}
+\label{sec:limitations}
+% =======================================================================================
+
+Thực nghiệm ban đầu (một seed, mô hình thô chỉ đọc $50$ bước, điền khuyết bằng $0$) có ba hạn chế. Mục này phân tích
+nguyên nhân toán học của từng hạn chế và nêu thiết kế thay thế được dùng trong toàn bộ Phần II--III.
+
+\subsection{Độ tin cậy thống kê khi chỉ có một seed}
+\label{sec:lim-seed}
+
+Một lần chạy cho một mẫu từ phân phối của MSE kiểm tra, mà phân phối này rộng vì hai lý do: đuôi nặng của sai số
+(Mệnh đề~\ref{prop:mse-se}) và tính ngẫu nhiên của quá trình tối ưu (khởi tạo, thứ tự lô, thời điểm chạm ngưỡng
+dừng). Muốn phân biệt hai cấu hình có hiệu trung bình $\Delta$ với độ lệch chuẩn của hiệu theo seed là $\sigma_d$,
+kiểm định $t$ bắt cặp mức $\alpha$ với lực $1-\beta$ cần xấp xỉ
+\[
+  n\;\ge\;\Big(\frac{(z_{1-\alpha/2}+z_{1-\beta})\,\sigma_d}{\Delta}\Big)^2
+\]
+seed. Ghép cặp (mọi cấu hình dùng cùng dữ liệu và cùng các seed) làm $\sigma_d$ nhỏ hơn nhiều so với độ lệch của
+từng cấu hình, vì phần dao động do bộ dữ liệu bị triệt tiêu trong hiệu.
+
+\paragraph{Thiết kế được dùng.} (i) Mỗi cấu hình mạng chạy $5$ seed $\{0,\dots,4\}$ (riêng \rnnz{}, \lstmz{} ở bốn thí nghiệm phụ: $3$ seed, xem Mục~\ref{sec:five-models}); \sigolr{} tất định chạy một lần.
+(ii) Mọi biến thể dữ liệu được sinh tất định từ mô tả của biến thể (mặt nạ khuyết, nhiễu điền), nên mọi mô hình và
+mọi seed thấy đúng cùng dữ liệu. (iii) So sánh với cấu hình gốc bằng kiểm định $t$ bắt cặp hai phía, hiệu chỉnh
+Holm cho họ các so sánh của cùng một mô hình; trong bảng, $^{*}$ là $p<0{,}05$ trước hiệu chỉnh, $^{**}$ là
+$p_{\text{Holm}}<0{,}05$. (iv) Sự dao động do chính bộ dữ liệu được đo riêng trên $400$ bộ dữ liệu độc lập
+(Mục~\ref{sec:yc3-floor}).
+
+\subsection{Mô hình chuỗi thô chỉ đọc $50$ bước}
+\label{sec:lim-steps}
+
+Lấy thưa $1.000$ bước xuống $50$ bỏ $95\%$ số điểm, nhưng không bỏ $95\%$ \emph{thông tin về $Y_T$}: theo tính Markov,
+phần quỹ đạo giữa hai điểm được giữ là một cầu Brown độc lập với phần còn lại, và $Y_T$ chỉ phụ thuộc vào các
+cầu này qua tích phân $\int e^{\pi s-W_s}\sin(\pi s)\dd s$ --- một đại lượng trung bình hóa theo thời gian. Câu hỏi
+thật sự vì vậy là \emph{mô hình thô học được bao nhiêu} chứ không phải \emph{dữ liệu còn bao nhiêu thông tin}. Hai
+mặt của câu hỏi được tách bằng hai thí nghiệm: quét số bước đọc $K\in\{10,\dots,1.000\}$ cho \rnnz{} và \lstmz{}
+(Mục~\ref{sec:q13}), và cho cả hai mô hình đọc trọn $1.000$ bước trên dữ liệu đầy đủ lẫn dữ liệu khuyết
+(Mục~\ref{sec:q9}, \ref{sec:q12}). Chuỗi đầu vào luôn gồm cả kênh thời gian $t$ để các phép điền có ghi đè trục
+thời gian (gán $0$ cho cả $(t,W)$) thể hiện được tác hại của chúng.
+
+\paragraph{Sàn thông tin của dữ liệu.} Mặt ``dữ liệu còn bao nhiêu thông tin'' đo được trực tiếp, không cần huấn luyện mô hình
+nào. Với một tập quan sát $\mathcal O$ (chẳng hạn $K+1$ điểm cách đều), đặt
+\[
+  R(\mathcal O)=\E\big(Y_T-\E[Y_T\mid\mathcal O]\big)^2=\E\big[\Var(Y_T\mid\mathcal O)\big].
+\]
+Vì kỳ vọng có điều kiện là phép chiếu trực giao trong $L^2$, $R(\mathcal O)$ là MSE nhỏ nhất mà \emph{mọi} bộ dự báo chỉ dùng
+$\mathcal O$ đạt được --- rủi ro Bayes, hay sàn thông tin. Theo tính Markov và Mệnh đề~\ref{prop:bridge}, phân phối của quỹ đạo khi
+biết $\mathcal O$ là dãy cầu Brown độc lập giữa các điểm quan sát (và chuyển động Brown tự do sau quan sát cuối nếu điểm cuối bị
+mất), nên $R(\mathcal O)$ ước lượng được bằng Monte Carlo lồng nhau: $1.000$ quỹ đạo ngoài trên lưới mịn ($10$ bước con cho mỗi
+bước của lưới 1k), với mỗi quỹ đạo ngoài $16$ quỹ đạo trong được lấy mẫu lại có điều kiện, nhãn tính bằng nghiệm
+đóng~\eqref{eq:closed-form}, và $R$ là trung bình của phương sai mẫu giữa các quỹ đạo trong (tệp \texttt{seminar/experiments\_extra.py}).
+
+\begin{table}[H]
+\centering\small
+\caption{Sàn thông tin $R$ ($\times10^{-6}$, $\pm$ sai số chuẩn Monte Carlo) khi chỉ quan sát $K+1$ điểm cách đều của quỹ đạo trên $[0,1]$,
+cạnh MSE kiểm tra thực tế của hai mô hình chuỗi thô đọc đúng các điểm đó (Mục~\ref{sec:q13}).}
+\label{tab:bayes-k}
+\input{tables/bayes_k}
+\end{table}
+
+\begin{proposition}[Sàn thông tin của lấy mẫu thưa]\label{prop:bayes-k}
+Quan sát $W$ tại $K+1$ điểm cách đều bước $\Delta=T/K$ (kể cả hai đầu mút). Khi $\Delta\to0$,
+\[
+  R(K)\;\approx\;\frac{\Delta^2}{12}\int_0^Te^{(2-2\pi)(T-s)}\sin^2(\pi s)\dd s ,
+\]
+tức sàn thông tin giảm theo $K^{-2}$; với $T=1$ hằng số là $0{,}0786/12$, cho $R(K)\approx6{.}550/K^2$ (đơn vị $10^{-6}$).
+\end{proposition}
+\begin{proof}[Phác thảo]
+Viết $W_s=L_s+B_s$, với $L$ là nội suy tuyến tính qua các điểm quan sát và $B$ là các cầu Brown độc lập trên từng ô, độc lập
+với dữ liệu quan sát. Khai triển nghiệm đóng theo $B$: $Y_T=\int_0^Th(s)(1-B_s+O(B_s^2))\dd s$ với
+$h(s)=e^{-\pi(T-s)+W_T-L_s}\sin(\pi s)$ đã biết khi biết dữ liệu. Phương sai có điều kiện của số hạng bậc nhất là
+$\sum_j\Var\big(\int_{I_j}hB\,\dd s\big)\approx\sum_jh(s_j)^2\Var\big(\int_{I_j}B\,\dd s\big)=\sum_jh(s_j)^2\Delta^3/12\approx\frac{\Delta^2}{12}\int_0^Th^2\dd s$,
+vì tích phân của một cầu Brown độ dài $\Delta$ có phương sai $\Delta^3/12$. Lấy kỳ vọng, thay $L$ bằng $W$ ở bậc chính và dùng
+$\E e^{2(W_T-W_s)}=e^{2(T-s)}$ được công thức. Với $T=1$, $\int_0^1e^{-(2\pi-2)u}\sin^2(\pi u)\dd u=\frac{1-e^{-a}}{2a}-\frac{a(1-e^{-a})}{2(a^2+4\pi^2)}
+\approx0{,}0786$, $a=2\pi-2$.
+\end{proof}
+
+Monte Carlo (Bảng~\ref{tab:bayes-k}) khớp công thức ở mọi $K$: chẳng hạn $R(50)\approx2{,}66$ so với $6.550/2.500=2{,}62$, và $R(1.000)\approx0{,}0065$.
+Cùng lập luận cho một khoảng trống $n$ bước bên trong quỹ đạo thay $\Delta^3$ bằng $(n\delta)^3$ trên khoảng đó, nên phần thông tin mất do khuyết
+\emph{bên trong} tỷ lệ với $\delta^3\sum_gn_g(n_g^2-1)/12$ --- cùng cấu trúc với sai lệch diện tích Lévy (Mệnh đề~\ref{prop:mechanism}). Hệ quả
+quan trọng cho Phần II--III: (i) lưới 1k gần như chứa trọn thông tin về $Y_1$ (sàn $0{,}0065\times10^{-6}$, nhỏ hơn sai số của mọi mô hình hàng
+nghìn lần), nên sàn sai số của \sigolr{} là giới hạn của \emph{mô hình}, không phải của dữ liệu; (ii) ở $T=10$ trên cùng lưới 1k, sàn thông tin cũng
+chỉ khoảng $0{,}63\times10^{-6}$ (Bảng~\ref{tab:bayes-t10}), nên sai số lớn ở $T=10$ cũng là giới hạn của mô hình; (iii) khuyết MCAR bên trong
+quỹ đạo gần như không làm mất thông tin, kể cả ở $50\%$ (Bảng~\ref{tab:bayes-missing}), trong khi mất \emph{một} bước cuối đã tốn khoảng
+$51\times10^{-6}$ (Bảng~\ref{tab:bayes-end}).
+
+\begin{table}[H]
+\centering\small
+\caption{Sàn thông tin trên lưới 1k và lưới thưa $K=50$ ở hai chân trời ($\times10^{-6}$).}
+\label{tab:bayes-t10}
+\input{tables/bayes_t10}
+\end{table}
+
+Bảng~\ref{tab:bayes-k} đặt sàn thông tin cạnh sai số thực của hai mô hình chuỗi thô đọc đúng các điểm đó. Với $K\le25$, sàn chiếm phần lớn sai số
+của \lstmz{} ($67$ so với $91$ ở $K=10$; $10$ so với $24$ ở $K=25$): ở vùng này lấy mẫu thưa thực sự làm mất thông tin. Từ $K=50$, sàn (không quá $2{,}7$)
+chỉ còn là một phần nhỏ của sai số ($8$--$18$ với \lstmz{}, từ $77$ tới $6.569$ với \rnnz{}); phần còn lại là sai số ước lượng và tối ưu của mô hình, và
+đọc thêm điểm không giúp gì. Khoảng cách giữa sàn và sai số thực vì thế đo đúng ``phần do mô hình'': với \rnnz{} đọc $1.000$ bước, phần đó là gần như
+toàn bộ ($6.569$ so với sàn $0{,}0065$).
+
+\subsection{Điền khuyết bằng hằng số $0$}
+\label{sec:lim-zero}
+
+Gán $(t_k,W_k)\mapsto(0,0)$ tại điểm khuyết phá hai tính chất cùng lúc. Trên kênh thời gian, quỹ đạo nhảy từ
+$t_{k-1}$ về $0$ rồi lên lại $t_{k+1}$: trục thời gian mất tính đơn điệu, số gia $\Delta t$ lớn gấp $t_k/\delta$ lần
+bước lưới (tới $1.000$ lần ở cuối quỹ đạo). Trên kênh giá trị, sai số điền $e_k=-W_k$ có độ lớn cỡ $\sqrt{t_k}$ trong khi
+một bước Brown chỉ cỡ $\sqrt\delta\approx0{,}032$; theo Mệnh đề~\ref{prop:spikes}, mỗi điểm điền sai sinh một cặp xung
+ngược dấu cỡ $|e_k|$ trên chuỗi số gia. Vì vậy sai số của mô hình dưới phép gán $0$ phản ánh chủ yếu \emph{cách điền},
+không phải \emph{năng lực mô hình}.
+
+\paragraph{Thiết kế được dùng.} Mười một cách điền được cài đặt và dùng chung cho cả năm mô hình: gán $0$ cho cả
+$(t,W)$, gán $0$ chỉ cho $W$ (giữ trục thời gian), trung bình và trung vị của quỹ đạo, LOCF, điểm gần nhất, tuyến
+tính, đa thức bậc 2 và bậc 3 (Lagrange cục bộ), PCHIP~\cite{fritsch1980} và spline bậc ba. Các điểm khuyết nằm sau quan sát cuối cùng
+(chỉ xảy ra khi điểm cuối có thể mất) được điền bằng giá trị quan sát cuối, trừ hai phép gán $0$. Kết quả ở
+Mục~\ref{sec:yc1} (sáu cách điền chính) và Mục~\ref{sec:q4} (chín cách điền, tới $50\%$ khuyết).

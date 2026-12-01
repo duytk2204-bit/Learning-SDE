@@ -1,0 +1,132 @@
+% =======================================================================================
+\section{YC5: Ví dụ phản chứng, điểm nối và điều kiện biên}
+\label{sec:yc5}
+% =======================================================================================
+
+\subsection{Cơ chế phân biệt quỹ đạo tăng sớm và tăng muộn}
+\label{sec:yc5-bracket}
+
+Xét trên $[0,10]$ hai đường có cùng điểm đầu và điểm cuối: $w_A$ đứng yên rồi tăng tuyến tính từ $0$ lên $1$ trong
+$[9{,}9;10]$ (tăng muộn), $w_B$ tăng từ $0$ lên $1$ trong $[0;0{,}1]$ rồi đứng yên (tăng sớm). Hai đường có cùng số gia
+$(\Delta t,\Delta w)=(10,1)$, tức cùng Signature bậc 1, nhưng nghiệm của~\eqref{eq:sde} (với $Y_0=0$) khác hẳn nhau
+(Bảng~\ref{tab:ablation}): $Y_{10}(w_A)\approx e\cdot Y_{10}(w_B)$, vì bước tăng muộn nhân trạng thái đã tích lũy với $e^{\Delta w}$
+còn bước tăng sớm tác động lúc trạng thái còn bằng $0$.
+
+Viết phương trình dưới dạng điều khiển bởi đường $X=(t,w)$ với trạng thái mở rộng $(t,y)$:
+\[
+  \dd(t,y)=V_0(t,y)\dd t+V_1(t,y)\circ\dd w,\qquad V_0=\partial_t+\big(-\pi y+\sin(\pi t)\big)\partial_y,\quad V_1=y\,\partial_y .
+\]
+
+\begin{proposition}[Hoán tử và sự phụ thuộc vào thứ tự]\label{prop:bracket}
+(a) $[V_0,V_1]=\sin(\pi t)\,\partial_y$, với quy ước $[V,U]f=V(Uf)-U(Vf)$.
+(b) Nếu $[V_0,V_1]\equiv0$ thì nghiệm tại $T$ chỉ phụ thuộc vào số gia $X_T-X_0$, không phụ thuộc vào hình dạng đường.
+\end{proposition}
+\begin{proof}
+(a) Với $b(t,y)=-\pi y+\sin(\pi t)$: $V_0(V_1f)=yf_{ty}+b\,(f_y+yf_{yy})$ và $V_1(V_0f)=y\,(f_{ty}+b_yf_y+bf_{yy})$, nên
+$[V_0,V_1]f=(b-yb_y)f_y=(-\pi y+\sin\pi t+\pi y)f_y=\sin(\pi t)f_y$.
+(b) Hai trường vector giao hoán thì các luồng của chúng giao hoán: $e^{sV_0}e^{rV_1}=e^{rV_1}e^{sV_0}$. Xấp xỉ đường điều khiển
+bằng đường gấp khúc, nghiệm là tích các luồng $e^{\Delta t_jV_0+\Delta w_jV_1}=e^{\Delta t_jV_0}e^{\Delta w_jV_1}$; sắp xếp lại tích được
+$e^{(\sum\Delta t_j)V_0}e^{(\sum\Delta w_j)V_1}$, chỉ phụ thuộc vào tổng số gia; chuyển qua giới hạn theo tính liên tục của
+nghiệm theo đường điều khiển.
+\end{proof}
+
+Theo khai triển Log-ODE (Mục~\ref{sec:analysis}), sau các số hạng bậc 1 $\Delta t\,V_0+\Delta w\,V_1$, số hạng tiếp theo là
+$A_{12}[V_0,V_1]$ với $A_{12}$ là diện tích Lévy của đường $(t,w)$: $A_{12}(w_A)=4{,}95$, $A_{12}(w_B)=-4{,}95$. Diện tích Lévy là đại lượng
+bậc thấp nhất phân biệt được hai đường, và nó chỉ có tác dụng khi hoán tử khác $0$. Bảng~\ref{tab:ablation} kiểm chứng điều này
+bằng cách tắt từng thành phần. Bỏ nguồn $f$ làm hoán tử triệt tiêu ($b-yb_y=-ay+ay=0$) và nghiệm chỉ còn $Y_0e^{-aT+\Delta w}$: với $Y_0=1$,
+$a=0$ hai đường cho đúng cùng giá trị $e\approx2{,}71828$ (với $a=\pi$ cả hai bằng $Y_0e^{-10\pi+1}\approx10^{-13}$, trùng nhau một cách
+tầm thường). Bỏ lực kéo hồi phục ($a=0$) hay thay nguồn bằng hằng số đều giữ hoán tử khác $0$ ($\sin\pi t$ và $1$) và hai nghiệm vẫn khác
+nhau ($0{,}0112$ so với $0{,}0068$; $0{,}776$ so với $0{,}318$). Bỏ nhiễu điều khiển thì đương nhiên hai đường cho cùng nghiệm. Sơ đồ Heun
+độc lập cho đúng hai giá trị của nghiệm đóng.
+
+\begin{table}[H]
+\centering\small
+\caption{Phản ví dụ và các biến thể của phương trình: $Y_{10}$ tính bằng nghiệm đóng trên lưới $200.001$ điểm.}
+\label{tab:ablation}
+\input{tables/ablation}
+\end{table}
+
+\subsection{Độ nhạy của nghiệm theo điểm nối và điều kiện biên}
+\label{sec:yc5-ramps}
+
+\begin{formexp}
+\baitoan{Khảo sát độ nhạy của $Y_T$ khi dời thời điểm bắt đầu tăng $\tau$ dọc $[0;10]$ và khi đổi điều kiện biên $c=w(T)$; đo mức
+mà Signature toàn cục và Signature theo đoạn giải thích được $Y_{10}(\tau)$.}
+\thietlap{Họ $199$ đường dốc $w_\tau$: bằng $0$ trước $\tau$, tăng tuyến tính lên $1$ trong $0{,}1$ đơn vị thời gian, $\tau\in[0;9{,}9]$;
+$Y_{10}(\tau)$ từ nghiệm đóng. Hồi quy tuyến tính $Y_{10}(\tau)$ trên Signature toàn cục ($N=1$, $m=1,\dots,5$) và trên chuỗi Signature
+của $N=10$ đoạn ($m=1,2,3$), trên lưới $10.001$ điểm (mọi điểm gãy rơi đúng nút lưới); chỉ giữ các tọa độ thật sự thay đổi theo
+$\tau$; $R^2$ trong mẫu và $R^2$ kiểm định chéo $5$ phần. Điều kiện biên: cặp sớm/muộn với $c\in\{1,-1,2\}$, thời gian tăng $2{,}5$,
+$T=1$, và đường khứ hồi $c=0$; ghi bậc Signature nhỏ nhất phân biệt được cặp.}
+\ketqua{Bảng~\ref{tab:ramp-regression}, Bảng~\ref{tab:boundary}. $Y_{10}(\tau)$ gần như không đổi ($\approx-0{,}16$) khi bước tăng xảy ra
+sớm và chỉ đổi mạnh khi $\tau$ tiến về cuối (tới $-0{,}42$ ở $\tau=9{,}9$). Signature toàn cục: bậc 1 không có tọa độ nào thay đổi theo $\tau$
+($R^2=0$), bậc 2 chỉ đạt $R^2=0{,}12$, bậc 5 đạt $0{,}68$ ($0{,}62$ kiểm định chéo). Chia $N=10$ đoạn: bậc 1 đạt $0{,}43$, bậc 2 đạt $0{,}96$
+($0{,}93$), bậc 3 đạt $0{,}998$. Hiệu sớm -- muộn đổi dấu theo $c$ ($-0{,}264$ với $c=1$, $+0{,}098$ với $c=-1$, $-0{,}975$ với $c=2$); với đường
+khứ hồi hiệu chỉ còn $0{,}005$ ($T=10$) và bậc nhỏ nhất phân biệt được là $3$.}
+\phantich{(1) $Y_T$ chỉ nhạy với phần quỹ đạo trong cửa sổ nhớ $\sim1/\pi$ trước $T$. Tọa độ Signature toàn cục của họ đường dốc là các đa
+thức theo $\tau$ (ví dụ $S^{1\cdots12}\approx\tau^j/j!$), nên muốn xấp xỉ một hàm phẳng rồi đổi đột ngột ở cuối phải dùng đa thức bậc cao: đó là
+lý do bậc 5 vẫn chỉ đạt $R^2\approx0{,}68$. (2) Chia đoạn biến bài toán toàn cục thành các bài toán cục bộ: số gia của từng đoạn cho biết đoạn
+nào chứa bước tăng, diện tích Lévy của đoạn cho biết bước tăng nằm sớm hay muộn trong đoạn --- bậc 2 cục bộ đã giải thích $96\%$ phương sai.
+Đây là lập luận định lượng cho kiến trúc của \logsigrnn{}. (3) Độ lớn hiệu ứng theo $c$ khớp hệ số nhân $e^{c}$ của bước tăng muộn:
+$(e^{c}-1)\,Y^{\text{sớm}}$ cho $-0{,}27$, $+0{,}10$, $-1{,}02$ với $c=1,-1,2$, sát các giá trị đo. Hiệu ứng là \emph{hàm mũ} theo $c$, trong khi
+diện tích Lévy chỉ tuyến tính theo $c$ ($A_{12}=\pm4{,}95c$): với $|c|$ lớn phải cần các bậc cao hơn, phù hợp khai triển
+$e^{c}=\sum_kc^k/k!$. (4) Với đường khứ hồi, hệ số nhân chỉ tác động trong lúc xung diễn ra nên hiệu rất nhỏ nhưng khác $0$, và chỉ Signature từ
+bậc 3 phân biệt được, đúng Định lý~\ref{thm:closed}.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{Hồi quy $Y_{10}(\tau)$ của họ $199$ đường dốc trên Signature toàn cục và theo đoạn.}
+\label{tab:ramp-regression}
+\input{tables/ramp_regression}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Cặp đường tăng sớm/muộn dưới các điều kiện biên khác nhau.}
+\label{tab:boundary}
+\input{tables/boundary}
+\end{table}
+
+\subsection{Điều kiện bậc $m\ge3$ cho họ quỹ đạo khứ hồi}
+\label{sec:yc5-closed}
+
+\begin{theorem}[Quỹ đạo khứ hồi]\label{thm:closed}
+Cho xung $\varphi$ liên tục, có biến phân bị chặn, giá trong $[0,L]$, $\varphi(0)=\varphi(L)=0$, và họ dời thời gian
+$w_\tau(t)=\varphi(t-\tau)$, $0\le\tau\le T-L$, trên $[0,T]$. Đặt $\mu_i=\int_0^Lv^i\varphi(v)\dd v$. Với đường $X_\tau=(t,w_\tau)$
+(chữ $1$ là $t$, chữ $2$ là $w$):
+\begin{enumerate}[label=(\alph*)]
+\item mọi tọa độ Signature bậc $1$ và bậc $2$ của $X_\tau$ không phụ thuộc $\tau$; cụ thể $S^{1}=T$, $S^2=0$, $S^{11}=T^2/2$, $S^{22}=0$,
+  $S^{21}=\mu_0$, $S^{12}=-\mu_0$ và diện tích Lévy $A_{12}=-\mu_0$;
+\item ở bậc 3, $S^{112}=-\int_0^Tt\,w_\tau(t)\dd t=-(\mu_0\tau+\mu_1)$, nên nếu $\mu_0\ne0$ (chẳng hạn xung không âm, không đồng nhất
+  bằng $0$) thì Signature bậc $3$ phân biệt mọi giá trị $\tau$, với $S^{112}$ affine theo $\tau$, độ dốc $-\mu_0$;
+\item nếu chia $[0,T]$ thành $N\ge2$ đoạn, Signature bậc $2$ của các đoạn xác định được đoạn chứa xung (và phân biệt các
+  xung nằm vắt qua mốc chia), tức định vị $\tau$ tới độ phân giải $T/N$ ngay ở bậc $2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $S^1=\int\dd t=T$, $S^2=w_\tau(T)-w_\tau(0)=0$; $S^{11}=T^2/2$, $S^{22}=\tfrac12(S^2)^2=0$. $S^{21}=\int_0^T(w_\tau(t)-w_\tau(0))\dd t=\int\varphi=\mu_0$.
+Theo tích phân từng phần, $S^{12}=\int_0^Tt\dd w_\tau=Tw_\tau(T)-\int_0^Tw_\tau\dd t=-\mu_0$, và $A_{12}=\tfrac12(S^{12}-S^{21})=-\mu_0$. Không đại
+lượng nào phụ thuộc $\tau$.
+(b) $S^{112}=\int_0^T\tfrac{t^2}2\dd w_\tau=\big[\tfrac{t^2}{2}w_\tau\big]_0^T-\int_0^Ttw_\tau\dd t=-\int_\tau^{\tau+L}t\varphi(t-\tau)\dd t=-(\tau\mu_0+\mu_1)$.
+(c) Trên một đoạn $[u_j,u_{j+1}]$ chứa trọn xung, $S^{21}_{[u_j,u_{j+1}]}=\mu_0$, còn trên các đoạn không giao với giá của xung thì
+$S^{21}=0$; nếu xung vắt qua mốc $u_j$ thì số gia $w(u_j)-w(u_{j-1})=\varphi(u_j-\tau)$ khác $0$ ngay ở bậc $1$.
+\end{proof}
+
+Hai nhận xét. Thứ nhất, câu hỏi 10.3 viết rằng diện tích quét bậc 2 của quỹ đạo khứ hồi ``triệt tiêu''; chính xác hơn, $A_{12}=-\mu_0$
+nói chung \emph{khác $0$} (diện tích dưới xung), nhưng \emph{không đổi theo $\tau$} --- và chính tính bất biến này, chứ không phải sự
+triệt tiêu, làm bậc 1--2 ``mù'' với thời điểm xảy ra xung. Thứ hai, nếu $\mu_0=0$ (xung có phần dương và phần âm cân bằng), bậc 3 cũng
+không đủ: tổng quát, tọa độ phụ thuộc $\tau$ đầu tiên xuất hiện ở bậc $3+i_0$ với $i_0=\min\{i:\mu_i\ne0\}$, vì các tọa độ bậc $k$ chỉ
+chứa các mô men $\int t^jw_\tau\dd t$ với $j\le k-2$ và $\int t^j\varphi(t-\tau)\dd t=\sum_i\binom ji\tau^{j-i}\mu_i$.
+
+\begin{table}[H]
+\centering\small
+\caption{$18$ xung khứ hồi (tam giác cao $1$, rộng $1$) đặt tại $\tau\in[0{,}5;9]$ trên $[0,10]$: độ lệch chuẩn lớn nhất theo $\tau$ của các tọa
+độ Signature toàn cục ở từng bậc.}
+\label{tab:closed-spread}
+\input{tables/closed_spread}
+\end{table}
+
+Bảng~\ref{tab:closed-spread} khớp Định lý~\ref{thm:closed}: bậc 1 và 2 không đổi theo $\tau$ (tới sai số làm tròn), bậc 3 thay đổi; hồi quy
+cho \input{tables/closed_s112}, đúng dạng $-(\mu_0\tau+\mu_1)$ với xung tam giác cao $1$, rộng $1$ ($\mu_0=0{,}5$, $\mu_1=0{,}25$). Diện tích Lévy
+của cặp đường khứ hồi ở Bảng~\ref{tab:boundary} bằng $-0{,}05$ cho cả xung sớm lẫn xung muộn: khác $0$ nhưng không đổi, đúng phần (a). Chia
+$N=2$ đoạn thì chỉ riêng Signature bậc 2 của các đoạn đã thay đổi theo $\tau$, đúng phần (c).

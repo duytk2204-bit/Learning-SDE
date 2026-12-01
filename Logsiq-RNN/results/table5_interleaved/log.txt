@@ -1,0 +1,88 @@
+[04:05:44] target table5 | device cuda | {'python': '3.13.16', 'torch': '2.14.1+cu130', 'numpy': '2.4.6', 'cuda': True, 'gpu': 'Tesla T4'}
+[04:05:44] === Table 5: M2 ===
+[04:05:44]   cached result found in outputs/runs/chalearn2013/pt_logsig_rnn_187e4011/seed0
+[04:05:44]   cached result found in outputs/runs/chalearn2013/pt_logsig_rnn_187e4011/seed1
+[04:05:44]   cached result found in outputs/runs/chalearn2013/pt_logsig_rnn_187e4011/seed2
+[04:05:44] === Table 5: M3 ===
+[04:05:45] dataset chalearn2013: train (5128, 39, 20, 3), test (2533, 39, 20, 3), 20 classes
+[04:05:45]   training pt_logsig_rnn (5,457,826 parameters), seed 0, augmentation: False
+[04:06:40]     epoch   25/500  loss 0.4182  acc 0.8586  lr 1.00e-03  [54s]
+[04:07:33]     epoch   50/500  loss 0.2329  acc 0.9243  test_acc 0.7841  lr 1.00e-03  [107s]
+[04:08:26]     epoch   75/500  loss 0.1614  acc 0.9479  lr 1.00e-03  [160s]
+[04:09:19]     epoch  100/500  loss 0.1506  acc 0.9479  test_acc 0.8433  lr 1.00e-03  [213s]
+[04:10:12]     epoch  125/500  loss 0.1139  acc 0.9626  lr 1.00e-03  [266s]
+[04:11:05]     epoch  150/500  loss 0.1245  acc 0.9592  test_acc 0.8413  lr 1.00e-03  [319s]
+[04:11:58]     epoch  175/500  loss 0.1310  acc 0.9587  lr 1.00e-03  [372s]
+[04:12:51]     epoch  200/500  loss 0.1196  acc 0.9579  test_acc 0.8251  lr 1.00e-03  [425s]
+[04:13:44]     epoch  225/500  loss 0.0948  acc 0.9684  lr 1.00e-03  [478s]
+[04:14:38]     epoch  250/500  loss 0.1331  acc 0.9532  test_acc 0.8338  lr 1.00e-03  [531s]
+[04:15:30]     epoch  275/500  loss 0.0864  acc 0.9721  lr 8.00e-04  [584s]
+[04:16:24]     epoch  300/500  loss 0.0515  acc 0.9844  test_acc 0.8437  lr 8.00e-04  [637s]
+[04:17:16]     epoch  325/500  loss 0.0755  acc 0.9743  lr 8.00e-04  [690s]
+[04:18:10]     epoch  350/500  loss 0.0682  acc 0.9776  test_acc 0.8512  lr 8.00e-04  [743s]
+[04:19:03]     epoch  375/500  loss 0.0504  acc 0.9823  lr 8.00e-04  [796s]
+[04:19:56]     epoch  400/500  loss 0.0467  acc 0.9848  test_acc 0.8397  lr 6.40e-04  [850s]
+[04:20:49]     epoch  425/500  loss 0.0381  acc 0.9865  lr 6.40e-04  [902s]
+[04:21:42]     epoch  450/500  loss 0.0420  acc 0.9856  test_acc 0.8520  lr 6.40e-04  [956s]
+[04:22:35]     epoch  475/500  loss 0.0328  acc 0.9875  lr 5.12e-04  [1008s]
+[04:23:28]     epoch  500/500  loss 0.0245  acc 0.9934  test_acc 0.8484  lr 5.12e-04  [1062s]
+[04:23:36]   -> test accuracy 84.84% after 500 epochs (17.7 min); missing frames: 0%: 84.84, 10%: 82.63, 20%: 79.22, 30%: 73.98, 50%: 60.02
+[04:23:36]   training pt_logsig_rnn (5,457,826 parameters), seed 1, augmentation: False
+[04:24:29]     epoch   25/500  loss 0.2260  acc 0.9275  lr 1.00e-03  [53s]
+[04:25:22]     epoch   50/500  loss 0.0882  acc 0.9729  test_acc 0.8291  lr 1.00e-03  [106s]
+[04:26:15]     epoch   75/500  loss 0.0854  acc 0.9733  lr 1.00e-03  [159s]
+[04:27:08]     epoch  100/500  loss 0.0686  acc 0.9780  test_acc 0.8121  lr 1.00e-03  [212s]
+[04:28:01]     epoch  125/500  loss 0.0502  acc 0.9838  lr 1.00e-03  [265s]
+[04:28:54]     epoch  150/500  loss 0.0346  acc 0.9883  test_acc 0.8381  lr 1.00e-03  [318s]
+[04:29:47]     epoch  175/500  loss 0.0575  acc 0.9813  lr 1.00e-03  [371s]
+[04:30:40]     epoch  200/500  loss 0.0468  acc 0.9846  test_acc 0.7604  lr 1.00e-03  [424s]
+[04:31:33]     epoch  225/500  loss 0.0330  acc 0.9891  lr 1.00e-03  [477s]
+[04:32:26]     epoch  250/500  loss 0.0385  acc 0.9865  test_acc 0.8172  lr 1.00e-03  [530s]
+[04:33:19]     epoch  275/500  loss 0.0165  acc 0.9941  lr 1.00e-03  [583s]
+[04:34:12]     epoch  300/500  loss 0.0465  acc 0.9860  test_acc 0.8429  lr 1.00e-03  [637s]
+[04:35:05]     epoch  325/500  loss 0.0218  acc 0.9930  lr 1.00e-03  [689s]
+[04:35:58]     epoch  350/500  loss 0.0423  acc 0.9858  test_acc 0.8452  lr 1.00e-03  [743s]
+[04:36:51]     epoch  375/500  loss 0.0228  acc 0.9904  lr 1.00e-03  [795s]
+[04:37:44]     epoch  400/500  loss 0.0130  acc 0.9961  test_acc 0.8579  lr 8.00e-04  [849s]
+[04:38:37]     epoch  425/500  loss 0.0256  acc 0.9910  lr 8.00e-04  [902s]
+[04:39:31]     epoch  450/500  loss 0.0185  acc 0.9938  test_acc 0.8547  lr 8.00e-04  [955s]
+[04:40:24]     epoch  475/500  loss 0.0185  acc 0.9932  lr 8.00e-04  [1008s]
+[04:41:17]     epoch  500/500  loss 0.0029  acc 0.9996  test_acc 0.8622  lr 6.40e-04  [1061s]
+[04:41:25]   -> test accuracy 86.22% after 500 epochs (17.7 min); missing frames: 0%: 86.22, 10%: 84.01, 20%: 80.77, 30%: 75.74, 50%: 57.54
+[04:41:25]   training pt_logsig_rnn (5,457,826 parameters), seed 2, augmentation: False
+[04:42:18]     epoch   25/500  loss 0.4549  acc 0.8446  lr 1.00e-03  [53s]
+[04:43:11]     epoch   50/500  loss 0.2552  acc 0.9169  test_acc 0.8306  lr 1.00e-03  [106s]
+[04:44:04]     epoch   75/500  loss 0.1990  acc 0.9341  lr 1.00e-03  [159s]
+[04:44:57]     epoch  100/500  loss 0.1874  acc 0.9339  test_acc 0.8322  lr 1.00e-03  [212s]
+[04:45:50]     epoch  125/500  loss 0.1572  acc 0.9458  lr 1.00e-03  [265s]
+[04:46:43]     epoch  150/500  loss 0.1380  acc 0.9524  test_acc 0.8445  lr 1.00e-03  [319s]
+[04:47:36]     epoch  175/500  loss 0.1226  acc 0.9567  lr 1.00e-03  [371s]
+[04:48:29]     epoch  200/500  loss 0.1058  acc 0.9633  test_acc 0.8338  lr 1.00e-03  [425s]
+[04:49:22]     epoch  225/500  loss 0.1108  acc 0.9624  lr 1.00e-03  [477s]
+[04:50:15]     epoch  250/500  loss 0.0879  acc 0.9735  test_acc 0.8516  lr 1.00e-03  [531s]
+[04:51:08]     epoch  275/500  loss 0.0923  acc 0.9707  lr 1.00e-03  [583s]
+[04:52:01]     epoch  300/500  loss 0.1017  acc 0.9628  test_acc 0.8527  lr 1.00e-03  [637s]
+[04:52:54]     epoch  325/500  loss 0.0855  acc 0.9696  lr 1.00e-03  [689s]
+[04:53:47]     epoch  350/500  loss 0.0757  acc 0.9739  test_acc 0.8579  lr 8.00e-04  [743s]
+[04:54:40]     epoch  375/500  loss 0.0633  acc 0.9776  lr 8.00e-04  [795s]
+[04:55:33]     epoch  400/500  loss 0.0582  acc 0.9809  test_acc 0.8539  lr 8.00e-04  [849s]
+[04:56:26]     epoch  425/500  loss 0.0570  acc 0.9797  lr 6.40e-04  [901s]
+[04:57:19]     epoch  450/500  loss 0.0564  acc 0.9789  test_acc 0.8484  lr 6.40e-04  [955s]
+[04:58:12]     epoch  475/500  loss 0.0418  acc 0.9863  lr 6.40e-04  [1008s]
+[04:59:05]     epoch  500/500  loss 0.0574  acc 0.9824  test_acc 0.8610  lr 6.40e-04  [1061s]
+[04:59:13]   -> test accuracy 86.10% after 500 epochs (17.7 min); missing frames: 0%: 86.10, 10%: 83.51, 20%: 79.87, 30%: 74.68, 50%: 59.04
+[04:59:13] === Table 5: rnn0 ===
+[04:59:13]   cached result found in outputs/runs/chalearn2013/rnn_bcb1d2b8/seed0
+[04:59:13]   cached result found in outputs/runs/chalearn2013/rnn_bcb1d2b8/seed1
+[04:59:13]   cached result found in outputs/runs/chalearn2013/rnn_bcb1d2b8/seed2
+[04:59:13] 
+Accuracy (%) of the trained models, paper values in brackets.
+
+| r | M = 2 | M = 3 | rnn0 |
+|---|---|---|---|
+| 0% | 86.30 [92.21] | 85.72 [89.66] | 85.27 [90.92] |
+| 10% | 84.70 [91.32] | 83.38 [88.58] | 82.71 [81.77] |
+| 20% | 82.32 [90.33] | 79.95 [86.60] | 78.00 [68.22] |
+| 30% | 78.97 [87.68] | 74.80 [81.74] | 70.29 [50.35] |
+| 50% | 64.74 [74.40] | 58.87 [57.13] | 48.72 [21.78] |
+

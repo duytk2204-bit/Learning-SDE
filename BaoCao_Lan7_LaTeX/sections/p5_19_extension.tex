@@ -1,0 +1,412 @@
+% =======================================================================================
+\section{Cùng bộ thí nghiệm trên các phương trình khác}
+\label{sec:ext}
+% =======================================================================================
+
+Bài báo chỉ thử nghiệm trên một phương trình, và nhiều kết luận của các phần trước gắn với bốn đặc điểm riêng của nó: (i) tuyến tính theo $Y$;
+(ii) nhiễu \emph{nhân tính} $\sigma(y)=y$, nên nghiệm chứa thừa số $e^{W_T}$ (Mục~\ref{sec:three-levels}); (iii) chỉ \emph{một} chuyển động Brown
+điều khiển; (iv) hằng số thời gian $1/\pi$. Chương này chạy lại bộ thí nghiệm cốt lõi trên tám phương trình khác, mỗi họ thay đổi đúng một hay hai
+đặc điểm đó, để tách kết luận nào là tính chất chung của phương pháp và kết luận nào chỉ đúng cho phương trình của bài báo.
+
+\subsection{Các phương trình và cách sinh dữ liệu}
+\label{sec:ext-equations}
+
+\begin{table}[H]
+\centering\small
+\caption{Chín phương trình của chương (kể cả phương trình gốc làm đối chứng). Mọi phương trình hiểu theo Stratonovich, $Y_0=0$, $T=1$; với hệ hai nhiễu,
+$A=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, $B=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$, $[A,B]\ne0$, nhãn là
+thành phần thứ nhất của $Y_1$. Cột cuối là $\E|\sigma(1,Y_1)|^2$, hệ số của Mệnh đề~\ref{prop:ext-endpoint}.}
+\label{tab:ext-equations}
+\input{tables/ext_equations}
+\end{table}
+
+\paragraph{Bốn họ phương trình.}
+\begin{itemize}
+\item \textbf{Phương trình gốc với $\lambda\in\{1,10,30\}$}: giữ nguyên cấu trúc, chỉ đổi hằng số thời gian $1/\lambda$ (trí nhớ dài, ngắn và rất ngắn).
+\item \textbf{Ornstein -- Uhlenbeck} $\lambda\in\{1,\pi,10\}$: nhiễu \emph{cộng tính}; $Y_1=c\int_0^1e^{-\lambda(1-s)}\dd W_s$ là một phiếm hàm tuyến tính của quỹ đạo,
+  không còn thừa số mũ của $W_1$.
+\item \textbf{Giếng đôi}: drift phi tuyến, nhiễu cộng tính, xuất phát tại điểm cân bằng không ổn định $0$; các số gia \emph{đầu} quỹ đạo được khuếch đại theo
+  $e^{1-s}$ trước khi bị bão hòa ở hai giếng $\pm c$ --- trí nhớ ngược hẳn với phương trình gốc.
+\item \textbf{Hệ hai nhiễu không giao hoán}: cùng dạng với phương trình gốc nhưng nhiễu hai chiều với hai trường vector không giao hoán; nghiệm phụ thuộc diện
+  tích Lévy giữa $W^1$ và $W^2$, đại lượng không có trong mọi phương trình một nhiễu.
+\end{itemize}
+
+\paragraph{Cách sinh dữ liệu.} Như $D_{\text{main}}$: $2.000$ quỹ đạo, lưới mịn $50.000$ bước, quan sát trên lưới 1k, chia $1.600/400$; với các phương trình một
+nhiễu, quỹ đạo Brown \emph{trùng} với $D_{\text{main}}$ (cùng dòng số ngẫu nhiên), nên các phương trình được so sánh trên cùng dữ liệu đầu vào. Trên mỗi bước mịn,
+đường điều khiển là tuyến tính nên phương trình trở thành một phương trình vi phân thường hệ số hằng, được giải đúng (phần thuần nhất, kể cả lũy thừa ma trận
+$2\times2$) hoặc tới bậc hai (phần cưỡng bức, Heun cho drift phi tuyến) --- tức nghiệm Wong -- Zakai, hội tụ về nghiệm Stratonovich. Với $\lambda=\pi$, nhãn tính
+cách này lệch nhãn Milstein của $D_{\text{main}}$ chỉ $6\times10^{-11}$ (bình phương trung bình). Hệ số $c$ của mỗi phương trình được chọn để $\Var Y_1\approx0{,}0127$
+như phương trình gốc: ngưỡng dừng tuyệt đối $2\times10^{-6}$ của giao thức huấn luyện vì thế mang cùng ý nghĩa, và mọi MSE trong chương so sánh trực tiếp được với nhau
+(bộ dự báo hằng số có MSE khoảng $12.700\times10^{-6}$ ở mọi phương trình). Mã nằm trong \texttt{seminar/equations.py} và \texttt{seminar/experiments\_ext.py}.
+
+\subsection{Ba kết quả lý thuyết tổng quát hóa}
+\label{sec:ext-theory}
+
+\begin{proposition}[Mất điểm cuối, trường hợp tổng quát]\label{prop:ext-endpoint}
+Cho $\dd Y=b(t,Y)\dd t+\sum_i\sigma_i(t,Y)\circ\dd W^i$ với hệ số trơn và nhãn là $Y_T$ (hay một thành phần của nó). Nếu đoạn quỹ đạo cuối dài $h$ không được quan
+sát còn mọi điểm trước đó được quan sát, thì
+\[
+  \Var\big(Y_T\mid\mathcal F_{T-h}\big)=\sum_i\sigma_i(T-h,Y_{T-h})^2\,h+O(h^{3/2}),
+  \qquad
+  \Delta R\approx\E\big[|\sigma(T,Y_T)|^2\big]\,\delta\,\frac{r}{1-r}
+\]
+dưới cơ chế mất điểm của Mệnh đề~\ref{prop:endpoint}, với $|\sigma|^2=\sum_i\sigma_i^2$ (lấy thành phần của nhãn).
+\end{proposition}
+\begin{proof}
+Khai triển Stratonovich -- Taylor trên $[T-h,T]$ cho
+\[
+  Y_T=Y_{T-h}+\textstyle\sum_i\sigma_i(T-h,Y_{T-h})\,\Delta W^i+R,
+\]
+trong đó $\Delta W^i=W^i_T-W^i_{T-h}$ độc lập với $\mathcal F_{T-h}$, có phương sai $h$, và phần dư $R$ gồm $b\,h$ cùng các tích phân lặp bậc hai, có độ lớn $O(h)$ trong $L^2$. Phương sai có điều kiện của số hạng
+chính là $\sum_i\sigma_i^2h$; hiệp phương sai của nó với $R$ là $O(h^{3/2})$ và phương sai của $R$ là $O(h^2)$. Thay $\sigma_i(T-h,Y_{T-h})^2$ bằng
+$\sigma_i(T,Y_T)^2$ chỉ thêm $O(h^{3/2})$. Lấy kỳ vọng theo $G$ (độc lập với quỹ đạo dưới MCAR) như trong chứng minh Mệnh đề~\ref{prop:endpoint}.
+\end{proof}
+
+Với phương trình gốc $\sigma(y)=y$ nên $|\sigma|^2=Y_T^2$ (Mệnh đề~\ref{prop:endpoint}); với Ornstein -- Uhlenbeck và giếng đôi $\sigma$ là hằng số ($c$ và $0{,}5c$),
+nên mất điểm cuối tốn như nhau với mọi quỹ đạo; với hệ hai nhiễu $|\sigma|^2=\tfrac14\big((AY_T)_1^2+(BY_T)_1^2\big)$.
+
+\begin{proposition}[Thông tin mất trên một khoảng trống: một nhiễu và hai nhiễu]\label{prop:ext-gap}
+Xét một khoảng trống dài $\Delta$ bên trong quỹ đạo, hai đầu được quan sát.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Một nhiễu}, $\dd Y=b(t,Y)\dd t+\sigma(Y)\circ\dd W$ ($\sigma$ trơn): phần quỹ đạo bên trong khoảng trống chỉ ảnh hưởng tới $Y_T$ qua các tích phân theo
+  thời gian, và phương sai có điều kiện mà nó gây ra có bậc $\Delta^3$. Với $K+1$ điểm cách đều, $R(K)=O(K^{-2})$.
+\item \emph{Hai nhiễu với trường vector không giao hoán} (ví dụ $\dd Y=\ldots+AY\circ\dd W^1+BY\circ\dd W^2$, $[A,B]\ne0$): nghiệm phụ thuộc diện tích Lévy
+  $\mathcal A^{12}$ của đoạn trong khoảng trống, mà khi biết hai đầu mút có kỳ vọng $0$ và phương sai đúng bằng $\Delta^2/12$. Mỗi khoảng trống đóng góp bậc $\Delta^2$,
+  và $R(K)\asymp K^{-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Biểu diễn Doss -- Sussmann: đặt $\varphi(w,z)$ là nghiệm của $\partial_w\varphi=\sigma(\varphi)$, $\varphi(0,z)=z$; khi đó $Y_t=\varphi(W_t,Z_t)$ với $Z$ nghiệm của
+phương trình vi phân thường ngẫu nhiên $\dot Z_t=b(t,\varphi(W_t,Z_t))/\partial_z\varphi(W_t,Z_t)$. Như vậy, khi biết $W$ tại hai đầu khoảng trống, đoạn bên trong chỉ
+đi vào nghiệm qua $\int g(t,W_t,Z_t)\dd t$ trên khoảng trống. Viết $W=L+B$ với $L$ tuyến tính qua hai đầu mút và $B$ là cầu Brown; khai triển bậc nhất theo $B$ như
+chứng minh Mệnh đề~\ref{prop:bayes-k} cho phương sai có điều kiện $\approx\overline{(\partial_wg)^2}\,\Var\int_0^\Delta B_u\dd u=\overline{(\partial_wg)^2}\,\Delta^3/12$.
+$K$ khoảng trống dài $T/K$ cho tổng $O(K\cdot K^{-3})=O(K^{-2})$. (b) Theo hệ thức Chen và khai triển Magnus, luồng nghiệm trên khoảng trống là
+$\exp\big(A\Delta W^1+B\Delta W^2+\tfrac12[A,B]\,\mathcal A^{12}+\dots\big)$ (bỏ qua phần drift đã biết và các số hạng bậc cao), trong đó $\Delta W^i$ đã biết từ hai đầu mút còn $\mathcal A^{12}$ thì không.
+Với cầu Brown hai chiều độ dài $\Delta$, công thức Lévy cho $\E\big[e^{i\theta\mathcal A^{12}}\big]=\dfrac{\theta\Delta/2}{\sinh(\theta\Delta/2)}=1-\dfrac{\theta^2\Delta^2}{24}+\dots$,
+nên $\E\mathcal A^{12}=0$ và $\Var\mathcal A^{12}=\Delta^2/12$ (diện tích của cầu so với dây cung có cùng phân phối với trường hợp hai đầu mút bằng nhau). Vì $[A,B]\ne0$,
+số hạng này đi vào $Y_T$ ở bậc nhất, nên mỗi khoảng trống đóng góp $\asymp\Delta^2$ và $K$ khoảng trống cho $\asymp K\cdot K^{-2}=K^{-1}$.
+\end{proof}
+
+Hệ quả trực tiếp: kết luận ``khuyết bên trong gần như vô hại'' (Mục~\ref{sec:yc2-rate}) đúng cho \emph{mọi} phương trình một nhiễu có hệ số trơn, nhưng không còn đúng khi
+có từ hai nhiễu với trường vector không giao hoán --- khi đó mỗi điểm khuyết làm mất thông tin ở bậc nhất theo độ dài khoảng trống, và nội suy tuyến tính (đặt diện tích
+Lévy của khoảng trống bằng $0$, Mệnh đề~\ref{prop:drop-linear}) không thể khôi phục. Với một nhiễu và nhãn tuyến tính theo quỹ đạo, phép tính trong chứng minh (a)
+cho được cả hằng số:
+
+\begin{corollary}[Ornstein -- Uhlenbeck: sàn thông tin dạng đóng]\label{cor:ext-ou}
+Với $Y_T=\int_0^Tf(s)\dd W_s$, $f(s)=c\,e^{-\lambda(T-s)}$, quan sát tại $K+1$ điểm cách đều,
+\[
+  R(K)\approx\frac{(\lambda T)^2}{12K^2}\,\Var Y_T .
+\]
+Do đó muốn sàn tương đối $R(K)/\Var Y_T$ không vượt $\varepsilon$ thì cần $K\ge\lambda T/\sqrt{12\varepsilon}$: số điểm cần thiết tỷ lệ với số hằng số thời gian
+$\lambda T$ trong chân trời.
+\end{corollary}
+\begin{proof}
+Trên một khoảng trống $[a,a+\Delta]$, phần chưa biết của quỹ đạo là cầu Brown $B$, và tích phân từng phần ($B$ bằng $0$ ở hai đầu) cho
+$\int_a^{a+\Delta}f\dd B=-\int_a^{a+\Delta}f'(s)B_s\dd s$, nên phương sai có điều kiện là $f'(a)^2\Delta^3/12\,\big(1+O(\lambda\Delta)\big)$. Các khoảng trống độc
+lập; cộng lại được $\frac{\Delta^2}{12}\int_0^Tf'(s)^2\dd s$, và $f'=\lambda f$ cho $\int_0^Tf'^2\dd s=\lambda^2\int_0^Tf^2\dd s=\lambda^2\Var Y_T$. Thay $\Delta=T/K$.
+\end{proof}
+
+Với $\varepsilon\approx3\times10^{-4}$ --- cỡ sai số huấn luyện $4\times10^{-6}$ của các mô hình tốt ở các phần trước, so với $\Var Y_T\approx0{,}0127$ --- điều kiện
+trở thành $K\gtrsim16\lambda T$.
+
+\paragraph{Giả thuyết về thang thời gian.} Các quy tắc thực hành của Mục~\ref{sec:yc4-grid} và~\ref{sec:q13} được rút ra ở $\lambda=\pi$. Nếu chúng phản ánh hằng số thời gian
+$1/\lambda$ chứ không phải con số $\pi$, thì với $m=4$ cần $N\gtrsim\lambda T/2$ đoạn, và số bước đọc tốt nhất của mô hình thô là $K^*\approx16\lambda T$
+(khoảng $16$ điểm cho mỗi hằng số thời gian; $50$ ở $\lambda=\pi$; với OU, Hệ quả~\ref{cor:ext-ou} cho thấy đây cũng là số điểm để sàn thông tin xuống cỡ sai số
+huấn luyện). Với các phương trình khác đây chỉ là giả thuyết: phép đổi thang thời gian không biến phương trình có tốc độ $\lambda$ thành phương trình gốc một cách
+chính xác (thừa số $\sin\pi t$ và nhiễu nhân tính không co giãn theo cùng cách), nên cần kiểm chứng bằng thực nghiệm.
+
+\subsection{Thực nghiệm}
+\label{sec:ext-experiments}
+
+Mỗi phương trình chạy cùng giao thức của Phần II -- III (năm mô hình, Adam $10^{-3}$, lô $64$, dừng ở $2\times10^{-6}$ hoặc $25.000$ bước; $5$ seed cho các mạng trên
+Signature, $3$ seed cho hai mô hình chuỗi thô, \sigolr{} tất định). Ba phương trình đại diện cho ba cấu trúc mới --- Ornstein -- Uhlenbeck ở $\lambda=\pi$, giếng đôi và
+hệ hai nhiễu --- chạy toàn bộ bộ thí nghiệm rút gọn; năm phương trình còn lại (các mức $\lambda$ khác) chạy những thí nghiệm phụ thuộc hằng số thời gian. Tổng cộng
+$1.444$ lần huấn luyện; phương trình gốc ở $\lambda=\pi$ lấy từ các phần trước.
+
+\begin{formexp}
+\baitoan{So sánh năm mô hình trên dữ liệu sạch của chín phương trình: thứ hạng của Bảng 2 có giữ nguyên khi đổi phương trình không?}
+\thietlap{Như trên; dữ liệu sạch, MSE kiểm tra trên $400$ quỹ đạo giữ riêng.}
+\ketqua{Bảng~\ref{tab:ext-clean}. \emph{Trí nhớ dài} ($\lambda\le\pi$, kể cả giếng đôi và hệ hai nhiễu): ba mô hình trên Signature đều có sai số $0$--$13$, trừ
+\sigolr{} với giếng đôi ($40$); \sigolr{} gần như khớp hoàn hảo với OU ($0{,}00$ và $0{,}06$) và tốt nhất với hệ hai nhiễu ($5{,}4$) cũng như với phương trình gốc
+$\lambda=1$ ($4{,}8$). \emph{Trí nhớ ngắn} ($\lambda=10$): \sigolr{} hỏng ($64$ và $100$), \lstmz{} suy giảm ($28$ và $57$), chỉ \sigrnn{} và \logsigrnn{} giữ mức
+sàn ($9$--$21$). \emph{Trí nhớ rất ngắn} ($\lambda=30$): mọi mô hình với cấu hình mặc định đều hỏng ($79$--$794$), \logsigrnn{} ít hỏng nhất. \rnnz{} kém nhất hoặc
+gần kém nhất ở mọi phương trình ($9$--$545$), trừ giếng đôi, nơi cả bốn mạng đều đạt $4$--$5$.}
+\phantich{(1) Không có thứ hạng cố định: mô hình tốt nhất phụ thuộc hai đặc điểm của phương trình --- nhãn có gần tuyến tính theo Signature bậc thấp không, và trí
+nhớ dài hay ngắn so với chân trời. Nhãn của OU là phiếm hàm tuyến tính $\int_0^1f\dd W$ với nhân $f(s)=ce^{-\lambda(1-s)}$; Signature bậc $5$ của $(t,W)$ chứa các số
+hạng $\int_0^1 s^j\dd W_s$, $j\le4$, nên \sigolr{} gần như chính xác khi $f$ xấp xỉ tốt bằng đa thức bậc $4$ ($\lambda\le\pi$) và hỏng khi $f$ dốc ($\lambda=10$) ---
+cùng cơ chế làm nó hỏng khi $T$ lớn (Mục~\ref{sec:ext-followup}). Với giếng đôi, nhãn là một hàm bão hòa của quỹ đạo, nên mô hình tuyến tính kém mọi mạng.
+(2) Ưu thế của \logsigrnn{} chỉ xuất hiện khi trí nhớ ngắn so với chân trời ($\lambda T=10$: tốt nhất cùng \sigrnn{}; $\lambda T=30$: ít hỏng nhất); khi trí nhớ dài,
+nó ngang \sigrnn{} và có thể kém \sigolr{}. Điều này giống với phương trình gốc khi chân trời dài (Mục~\ref{sec:ext-followup}): lợi thế của mô hình phân đoạn chỉ lộ
+ra khi $\lambda T$ lớn, với điều kiện $N$ được chọn theo thang thời gian.
+(3) Ở $\lambda=30$, sự sụp đổ đồng loạt là do cấu hình chứ không do bản chất mô hình: $N=4$ cho $\lambda\Delta u=7{,}5$, còn $K=50$ cho sàn thông tin $78$
+(Bảng~\ref{tab:ext-bayes}) --- \lstmz{} không thể tốt hơn $78$ dù học hoàn hảo. Chọn lại theo thang thời gian ($N=16$: $12$, Bảng~\ref{tab:ext-grid}; $K=500$:
+$9{,}3$, Bảng~\ref{tab:ext-steps}) đưa sai số về mức sàn.
+(4) Hệ hai nhiễu là trường hợp duy nhất mà đặc trưng Signature không thể thay thế: \lstmz{} và \rnnz{} đọc $50$ điểm nên mất diện tích Lévy giữa các điểm (sàn
+$8{,}2$) và phải tự học các tích phân lặp từ số gia thô; sai số của chúng ($70$ và $545$) gấp $6$--$100$ lần ba mô hình Signature.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{Năm mô hình trên dữ liệu sạch của chín phương trình (MSE kiểm tra $\times10^{-6}$; $\Var Y_1\approx12.700$ ở mọi phương trình).}
+\label{tab:ext-clean}
+\input{tables/ext_clean}
+\end{table}
+
+\begin{formexp}
+\baitoan{Sáu cách điền và bốn cơ chế khuyết của Mục~\ref{sec:yc1-impute} và~\ref{sec:yc2-mechanism} trên ba cấu trúc mới.}
+\thietlap{Ornstein -- Uhlenbeck ($\lambda=\pi$), giếng đôi, hệ hai nhiễu; $r=20\%$; sáu cách điền với MCAR giữ điểm cuối; MAR, khối $20$ điểm, MNAR bão hòa với nội
+suy tuyến tính (với hệ hai nhiễu, cơ chế phụ thuộc giá trị dựa trên $W^1$). Tỷ số so với dữ liệu sạch, kiểm định $t$ bắt cặp, hiệu chỉnh Holm trên sáu cách điền.}
+\ketqua{Bảng~\ref{tab:ext-fills}, Bảng~\ref{tab:ext-mechanism}. \emph{Tuyến tính và LOCF}: mọi tỷ số của hai mạng trên Signature nằm trong
+$0{,}90$--$1{,}02$ ở cả ba phương trình (\sigolr{} với OU tăng tới $1{,}3$--$1{,}7\times$, nhưng chỉ từ $0{,}06$ lên khoảng $0{,}1$). \emph{Gán $0$ cho $(t,W)$}: hỏng
+nặng ở mọi phương trình --- hai mạng tăng $121$--$156\times$ với OU, $64$--$74\times$ với hệ hai nhiễu, $12\times$ với giếng đôi. \emph{Trung bình, trung vị,
+gán $0$ cho $W$}: hai mạng tăng $2$--$8\times$ với OU và hệ hai nhiễu, nhưng gần như không đổi với giếng đôi ($0{,}88$--$1{,}42\times$). \emph{Cơ chế}:
+MCAR và MAR không làm hai mạng suy giảm ở phương trình nào ($0{,}93$--$1{,}14\times$); khuyết theo khối chỉ ảnh hưởng tới \sigolr{} ($1{,}5\times$ với hệ hai
+nhiễu, từ $0{,}06$ lên $0{,}9$ với OU); MNAR bão hòa làm hai mạng tăng $95$--$97\times$ với OU, $51$--$65\times$ với hệ hai nhiễu nhưng chỉ $3{,}2$--$3{,}5\times$ với giếng đôi.}
+\phantich{(1) Hai quy tắc của Mục~\ref{sec:yc1-impute} và~\ref{sec:yc2-mechanism} không phụ thuộc phương trình: nội suy tuyến tính và LOCF an toàn, phép gán $0$
+cho cả $(t,W)$ là thảm họa, MCAR và MAR vô hại. Chúng đến từ hình học của phép điền và của cơ chế (Mệnh đề~\ref{prop:spikes}, \ref{prop:mechanism}), không từ
+động lực học.
+(2) Mức hại của các phép điền xấu và của MNAR thì phụ thuộc \emph{thông tin của nhãn nằm ở đâu trên quỹ đạo}. Với OU và hệ hai nhiễu, nhãn phụ thuộc đoạn cuối, nên
+MNAR --- vốn che các điểm $|W|$ lớn, thường ở cuối quỹ đạo --- và các phép điền làm méo đoạn cuối gây hại nặng. Với giếng đôi, nhãn được quyết định sớm (quỹ đạo rơi
+vào giếng nào), nên các điểm khuyết rải rác hay ở cuối quỹ đạo gần như không ảnh hưởng; chỉ phép gán $0$ cho cả $(t,W)$, vốn phá trục thời gian ở mọi vị trí, còn
+gây hại.
+(3) Với hệ hai nhiễu, khuyết MCAR bên trong vẫn vô hại trong thực tế dù Mệnh đề~\ref{prop:ext-gap}(b) nói nó làm mất thông tin ở bậc nhất: lượng thông tin mất
+ở $20\%$ ($0{,}16$, Bảng~\ref{tab:ext-bayes}) nhỏ hơn sai số của mô hình ($5$--$12$) hàng chục lần. Hiệu ứng bậc nhất chỉ lộ ra khi khoảng trống dài
+(khối $20$ điểm: \sigolr{} tăng $49\%$) hoặc khi mô hình tiến sát sàn thông tin.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Tỷ số MSE so với dữ liệu sạch dưới sáu cách điền ($r=20\%$). Ký hiệu sao như Bảng~\ref{tab:imputation6-ratio}.}
+\label{tab:ext-fills}
+\input{tables/ext_fills}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Tỷ số MSE so với dữ liệu sạch dưới bốn cơ chế khuyết ($r=20\%$, nội suy tuyến tính); $^{*}$: $p<0{,}05$.}
+\label{tab:ext-mechanism}
+\input{tables/ext_mechanism}
+\end{table}
+
+\begin{formexp}
+\baitoan{Kiểm chứng Mệnh đề~\ref{prop:ext-endpoint}: mức tăng sai số khi điểm cuối có thể mất có bằng $\E|\sigma(T,Y_T)|^2\,\delta\,r/(1-r)$ với mọi phương trình,
+và điểm cuối có còn giải thích gần hết mức suy giảm không?}
+\thietlap{$r\in\{20\%,50\%\}$, MCAR, nội suy tuyến tính; chế độ (a) giữ điểm cuối, (b) điểm cuối có thể mất; biến thể (c) như Mục~\ref{sec:endpoint} cho mô hình
+\sigolr{} sạch (đóng băng); $\E|\sigma|^2$ tính trên $2.000$ quỹ đạo của mỗi phương trình.}
+\ketqua{Bảng~\ref{tab:ext-rate}. Công thức dự báo đúng độ lớn của hiệu (b)$-$(a) trên một dải rộng: từ $2{,}0$ (giếng đôi, $r=20\%$) tới $303$ (gốc
+$\lambda=30$, $r=50\%$), gấp $150$ lần. Với \sigolr{}, tỷ số đo/công thức nằm trong $0{,}7$--$1{,}8$ ở cả $18$ ô, hẹp nhất với ba phương trình OU ($0{,}9$--$1{,}2$);
+với hai mạng, trong $0{,}5$--$1{,}5$, trừ hệ hai nhiễu ở $r=50\%$ ($2{,}0$ và $2{,}8$). Với mô hình \sigolr{} sạch đóng băng, phần suy giảm do riêng điểm cuối là
+$98$--$104\%$ ở mọi phương trình.}
+\phantich{(1) Mệnh đề~\ref{prop:ext-endpoint} là một định luật chung: ở cả chín phương trình, mất điểm cuối giải thích gần như toàn bộ mức suy giảm dưới MCAR, và hệ
+số $\E|\sigma(T,Y_T)|^2$ dự báo đúng độ lớn của nó. Kết luận của Mục~\ref{sec:endpoint} vì vậy không phải đặc thù của phương trình gốc.
+(2) Chi phí tăng theo tốc độ quên. Với OU, $\E|\sigma|^2=c^2=2\lambda\Var Y_1/(1-e^{-2\lambda})$: ở cùng phương sai nhãn, chi phí mất điểm cuối tăng gần tuyến tính
+theo $\lambda$ ($0{,}030$, $0{,}080$, $0{,}257$ với $\lambda=1,\pi,10$) --- trí nhớ càng ngắn, bước cuối càng mang nhiều thông tin mới về nhãn. Họ phương trình gốc
+theo cùng xu hướng ($0{,}047$ tới $0{,}31$), còn giếng đôi là cực ngược lại ($0{,}008$): nhãn được quyết định sớm.
+(3) Với nhiễu cộng tính, chi phí như nhau với mọi quỹ đạo, nên mức tăng đo được trên $400$ quỹ đạo kiểm tra ít dao động (tỷ số $0{,}9$--$1{,}2$ với OU); với nhiễu
+nhân tính, chi phí tỷ lệ với $Y_T^2$ và phụ thuộc quỹ đạo nào bị mất điểm cuối, nên dao động lớn hơn ($0{,}7$--$1{,}8$), như ở Bảng~\ref{tab:rate-delta}.
+(4) Ngoại lệ duy nhất là hai mạng với hệ hai nhiễu ở $r=50\%$: rủi ro Bayes vẫn khớp công thức (Bảng~\ref{tab:ext-bayes}: $56{,}2$ so với $55{,}9$ khi mất một
+bước), nên phần vượt là sai số học của mô hình chứ không phải thông tin bị mất.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mất điểm cuối trên chín phương trình ($\times10^{-6}$): MSE của \sigolr{} ở hai chế độ, hiệu (b)$-$(a) của ba mô hình Signature, công thức của
+Mệnh đề~\ref{prop:ext-endpoint}, và tỷ trọng mức suy giảm (mô hình \sigolr{} đóng băng) giải thích được chỉ bằng điểm cuối.}
+\label{tab:ext-rate}
+\input{tables/ext_rate}
+\end{table}
+
+\begin{formexp}
+\baitoan{Kiểm chứng giả thuyết thang thời gian cho mô hình chuỗi thô: số bước đọc tốt nhất có tăng theo $\lambda$ không?}
+\thietlap{\rnnz{}, \lstmz{} với $K\in\{10,25,50,100\}$ ở mọi phương trình, thêm $K\in\{200,500\}$ khi $\lambda\ge10$; $3$ seed.}
+\ketqua{Bảng~\ref{tab:ext-steps}, Hình~\ref{fig:ext-steps}. \lstmz{}: $K^*=50$ ở mọi phương trình có $\lambda\le\pi$ (kể cả giếng đôi và hệ hai nhiễu),
+$K^*=100$ với phương trình gốc $\lambda=10$, $500$ với OU $\lambda=10$ và với phương trình gốc $\lambda=30$ (dự báo $480$). Khi $K$ nhỏ hơn $16\lambda T$, sai số
+tăng nhanh ($\lambda=30$: $138$, $39$, $24$ ở $K=50$, $100$, $200$); khi $K$ lớn hơn, đường cong gần phẳng ($\lambda=10$: $12$--$25$ với $K=100$--$500$). \rnnz{}:
+$K^*$ chỉ trong khoảng $25$--$100$ ở mọi phương trình, và ở những phương trình có thử $K\ge200$, sai số tăng vọt ($227$--$8.521$).}
+\phantich{(1) Giả thuyết thang thời gian đúng như một cận dưới: số bước đọc phải đạt khoảng $16\lambda T$, vì dưới mức đó sàn thông tin của lưới thưa đã vượt sai số
+huấn luyện (Hệ quả~\ref{cor:ext-ou}; với $\lambda=30$, $K=50$ cho sàn $78$, còn \lstmz{} đạt $138$). Nó không đúng như một đẳng thức khi trí nhớ dài: với $\lambda=1$,
+$K^*$ vẫn là $50$ chứ không phải $16$, vì khi đó sai số bị chặn bởi việc học chứ không bởi thông tin, và đường cong gần phẳng trong $25$--$50$.
+(2) \lstmz{} đi theo quy tắc này tới $K=500$; \rnnz{} thì không: như Mục~\ref{sec:q13}, đạo hàm từ đầu chuỗi suy giảm theo cấp số nhân của độ dài
+(Mệnh đề~\ref{prop:vanishing}), nên nó không khai thác được chuỗi dài hơn khoảng $100$ bước. Với trí nhớ ngắn, nó bị kẹp giữa sàn thông tin (khi $K$ nhỏ) và lỗi
+huấn luyện (khi $K$ lớn), và không bao giờ xuống mức sàn ($93$ với OU $\lambda=10$, $105$ với gốc $\lambda=30$).
+(3) Quy tắc thực hành cho mô hình chuỗi thô: dùng LSTM và chọn $K\gtrsim\max(50,16\lambda T)$. Khi $\lambda T$ lớn, mô hình chuỗi thô cần chuỗi rất dài, còn
+\logsigrnn{} chỉ cần $N\gtrsim\lambda T/2$ đoạn --- mạng hồi quy của nó xử lý một chuỗi ngắn hơn khoảng $30$ lần.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mô hình chuỗi thô theo số bước đọc $K$ (MSE kiểm tra $\times10^{-6}$, $3$ seed; phương trình gốc ở $\lambda=\pi$: $5$ seed). $K^*$: số bước có MSE trung bình nhỏ
+nhất trong các mức đã thử; cột cuối: dự báo $16\lambda T$ của giả thuyết.}
+\label{tab:ext-steps}
+\input{tables/ext_steps}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ext_steps.pdf}
+\caption{MSE kiểm tra của \lstmz{} theo số bước đọc $K$: họ phương trình gốc (trái) và các phương trình khác (phải).}
+\label{fig:ext-steps}
+\end{figure}
+
+\begin{formexp}
+\baitoan{Kiểm chứng quy tắc chọn $(N,m)$ của Mục~\ref{sec:yc4-grid} trên các phương trình khác.}
+\thietlap{\logsigrnn{} với $N\in\{1,4,16,32\}$, $m\in\{2,3,4\}$, seed $\{0,1\}$, ở cả chín phương trình.}
+\ketqua{Bảng~\ref{tab:ext-grid}. Với một đoạn ($N=1$) và $m=2$, sai số lớn ở mọi phương trình ($17$--$8.193$, tệ nhất khi trí nhớ ngắn); $m=4$ với
+$N=1$ đủ cho các phương trình một nhiễu có $\lambda\le\pi$ ($3{,}6$--$11{,}8$, tức $\lambda\Delta u\le\pi$) nhưng hỏng khi $\lambda\ge10$ ($59$--$1.756$) và với hệ
+hai nhiễu ($36$). Với $N=4$ ($\lambda\Delta u=2{,}5$ khi $\lambda=10$), $m=3$--$4$ giữ được mức sàn ($9$--$19$) còn $m=2$ thì không ($30$--$413$); ở $\lambda=30$
+($\lambda\Delta u=7{,}5$) cả ba bậc đều hỏng ($79$--$1.674$). Từ $N=16$, mọi bậc đều đạt hoặc gần mức sàn ở mọi phương trình, trừ bậc $2$ của hệ hai nhiễu. Hệ hai
+nhiễu cần $m\ge3$ và $N\ge4$ ($7{,}8$--$12{,}5$); giếng đôi chấp nhận mọi ô có $m\ge3$ ($3{,}6$--$9{,}3$).}
+\phantich{(1) Quy tắc của Mục~\ref{sec:yc4-grid} chuyển được sang phương trình khác nếu viết theo $\lambda\Delta u$ --- số hằng số thời gian trong một đoạn ---
+chứ không theo $N$: các ô đạt mức sàn ở $\lambda=1$, $\pi$, $10$, $30$ đều thỏa $\lambda\Delta u\lesssim2$--$3$ với $m=4$ và $\lambda\Delta u\lesssim0{,}6$--$1$ với
+$m=2$.
+(2) Ở $\lambda=10$, cấu hình $(4,4)$ của bài báo nằm đúng ở mép vùng an toàn ($14$ với OU, $9$ với phương trình gốc) --- cùng $\lambda\Delta u=2{,}5$ với
+phương trình gốc ở $T\approx3$ của Mục~\ref{sec:ext-followup}, nơi sai số cũng mới chỉ tăng nhẹ.
+(3) Hệ hai nhiễu cần bậc $3$ trở lên ngay cả khi đoạn ngắn, vì thông tin cần thiết nằm trong diện tích Lévy giữa $W^1$ và $W^2$ (bậc $2$) và các tích của nó với
+thời gian (bậc $3$); với bậc $2$, sai số vẫn ở mức $14$--$33$ với mọi $N\ge4$, gần gấp đôi bậc $3$ ngay cả ở $N=32$.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\logsigrnn{} theo số đoạn $N$ và bậc $m$ (MSE kiểm tra $\times10^{-6}$, trung bình seed $0,1$).}
+\label{tab:ext-grid}
+\input{tables/ext_grid}
+\end{table}
+
+\begin{formexp}
+\baitoan{Kiểm chứng Mệnh đề~\ref{prop:ext-gap}: sàn thông tin của lấy mẫu thưa và của dữ liệu khuyết có giảm theo $K^{-2}$ với mọi phương trình một nhiễu và theo $K^{-1}$
+với hệ hai nhiễu không?}
+\thietlap{Monte Carlo lồng nhau như Mục~\ref{sec:lim-steps} ($1.000$ quỹ đạo ngoài, $16$ quỹ đạo trong, lưới mịn $10.000$ bước), cầu Brown nhiều chiều cho các
+khoảng trống, nghiệm tính lại bằng cùng bộ giải; $K\in\{10,25,50,100,1.000\}$, khuyết MCAR $20\%$ và $50\%$ (giữ điểm cuối), mất đúng một bước cuối.}
+\ketqua{Bảng~\ref{tab:ext-bayes}, Hình~\ref{fig:ext-bayes}. \emph{Tám phương trình một nhiễu}: độ dốc log -- log của $R(K)$ nằm trong khoảng
+$-1{,}97$ tới $-2{,}10$ ở mọi đoạn $K$. Với OU, giá trị đo khớp Hệ quả~\ref{cor:ext-ou} tới vài phần trăm ở mọi $K$ có $\lambda\Delta\le0{,}4$ (chẳng hạn $171{,}0$
+so với $171{,}1$ ở $\lambda=10$, $K=25$; $10{,}7$ so với $10{,}7$ ở $\lambda=1$, $K=10$), và chỉ lệch $8\%$ khi $\lambda\Delta=1$ ($980$ so với $1.070$).
+\emph{Hệ hai nhiễu}: độ dốc giảm dần $-1{,}54$ ($K=10\to25$), $-1{,}32$ ($25\to100$), $-1{,}12$ ($100\to1.000$); ở lưới 1k
+sàn của nó là $0{,}26$, trong khi của các phương trình một nhiễu chỉ $0{,}0009$--$0{,}19$; khuyết bên trong $20\%$ và $50\%$ làm sàn tăng $0{,}16$ và $0{,}63$, gấp
+$8$--$12$ lần phương trình gốc ($0{,}013$ và $0{,}078$). \emph{Mất đúng một bước cuối}: rủi ro Bayes khớp công thức $\E|\sigma(1,Y_1)|^2\delta$ ở cả chín phương trình
+(chẳng hạn $8{,}1$ so với $8{,}0$ với giếng đôi, $253{,}6$ so với $256{,}7$ với OU $\lambda=10$, $56{,}2$ so với $55{,}9$ với hệ hai nhiễu).}
+\phantich{(1) Mệnh đề~\ref{prop:ext-gap} được xác nhận bằng một ranh giới rất rõ: với một nhiễu, dù tuyến tính hay phi tuyến, nhiễu cộng hay nhân tính, trí nhớ
+dài hay ngắn, sàn thông tin luôn giảm theo $K^{-2}$; chỉ khi có hai nhiễu không giao hoán, tốc độ chậm lại về $K^{-1}$ vì diện tích Lévy trong mỗi khoảng
+trống là thông tin không khôi phục được từ hai đầu mút.
+(2) Hằng số của $K^{-2}$ thì phụ thuộc phương trình: trí nhớ càng ngắn, sàn càng cao ($R(10)$ từ $11$ với OU $\lambda=1$ lên $980$ với OU $\lambda=10$ và $2.114$ với
+phương trình gốc $\lambda=30$), vì nhãn chỉ phụ thuộc một đoạn cuối ngắn, nơi một lưới thưa có quá ít điểm. Giếng đôi có sàn thấp nhất ($R(10)=9{,}3$) dù phi tuyến:
+nhiễu cộng tính nhỏ ($0{,}5c$) và nhãn chủ yếu do giếng mà quỹ đạo rơi vào quyết định.
+(3) Công thức điểm cuối của Mệnh đề~\ref{prop:ext-endpoint} là một định luật bậc nhất chung: nó đúng cho nhiễu cộng tính (OU, giếng đôi), nhân tính (họ phương trình
+gốc) và nhiễu ma trận, với hệ số $\E|\sigma(1,Y_1)|^2$ trải từ $0{,}008$ (giếng đôi) tới $0{,}31$ (gốc, $\lambda=30$) --- gấp gần $40$ lần.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Sàn thông tin của chín phương trình ($\times10^{-6}$): theo số điểm quan sát $K$, độ dốc log -- log, mức tăng do khuyết bên trong (so với lưới 1k đầy đủ) và
+khi mất một bước cuối (trong ngoặc: $\E|\sigma(1,Y_1)|^2\delta$).}
+\label{tab:ext-bayes}
+\input{tables/ext_bayes}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/ext_bayes.pdf}
+\caption{Sàn thông tin $R(K)$ theo số điểm quan sát (thang log -- log); đường đứt: hệ hai nhiễu.}
+\label{fig:ext-bayes}
+\end{figure}
+
+\subsection{Hai câu hỏi bổ sung về phương trình gốc}
+\label{sec:ext-followup}
+
+Hai câu hỏi nảy sinh trực tiếp từ cấu trúc trí nhớ $e^{-\pi(T-s)}$ của phương trình gốc: nếu nhãn chủ yếu phụ thuộc vào vài đoạn cuối, thì (i) phải
+mất bao nhiêu ở cuối quỹ đạo thì mọi mô hình sụp đổ, và (ii) với cấu hình cố định $(N,m)=(4,4)$ của bài báo, chân trời $T$ từ đâu trở đi thì gây hại.
+
+\begin{formexp}
+\baitoan{Đo sai số khi mất đúng $g$ bước cuối của mọi quỹ đạo ($h=g\delta$), từ $1$ bước tới cả quỹ đạo, và xác định mức mất mà từ đó mô hình sụp đổ.}
+\thietlap{Phương trình gốc, $T=1$, $D_{\text{main}}$. (1) Sàn thông tin $R(h)=\E\Var(Y_1\mid W\text{ trên }[0,1-h])$ bằng Monte Carlo lồng nhau ($1.000$ quỹ đạo
+ngoài, $16$ quỹ đạo trong, lưới mịn $10.000$ bước) --- cận dưới cho \emph{mọi} mô hình. (2) \sigolr{} và \logsigrnn{} ($2$ seed) huấn luyện lại trên dữ liệu
+mà $g$ điểm cuối được điền bằng giá trị quan sát cuối, $g\in\{1,2,5,\dots,750\}$.}
+\ketqua{Bảng~\ref{tab:ext-tail}. Sàn thông tin tăng đúng theo xấp xỉ bậc nhất $\E[Y_1^2]\,h$ khi $h\le0{,}02$ ($57$ so với $55$ khi mất $1$ bước, $1.044$ so với
+$1.099$ khi mất $20$ bước), rồi bão hòa dần: mất $50$ bước ($h=0{,}05$) tốn khoảng $21\%$ phương sai của nhãn, $100$ bước tốn $40\%$, đúng đoạn cuối của
+$N=4$ ($h=0{,}25$) tốn $80\%$; từ hai đoạn cuối ($h\ge0{,}5$) trở đi, sàn đã bằng phương sai của nhãn trong phạm vi sai số Monte Carlo (khoảng $\pm3\%$).
+\sigolr{} huấn luyện lại bám sàn ở mọi mức, trong phạm vi dao động của tập kiểm tra $400$ quỹ đạo (khoảng $\pm20\%$): $68$ so với $57$ khi mất $1$ bước, $620$ so
+với $532$ khi mất $10$ bước, $11.815$ so với $10.900$ khi mất $300$ bước. \logsigrnn{} bám sàn tới khoảng $20$ bước rồi tách xa dần, và từ $200$ bước ($h=0{,}2$)
+sai số vượt cả phương sai của nhãn trên tập kiểm tra ($14.354$--$19.154$ so với $13.500$).}
+\phantich{(1) Không có một ngưỡng gãy: sai số tăng liên tục, đầu tiên tuyến tính theo độ dài đoạn mất (mỗi bước cuối tốn khoảng $55\times10^{-6}$, gấp $8$ lần sai số
+của mô hình trên dữ liệu đủ), rồi bão hòa khi đoạn mất dài cỡ một hằng số thời gian. Mốc $50\%$ phương sai rơi vào $h\approx0{,}13$ ($\pi h\approx0{,}4$),
+mốc $90\%$ vào $h\approx0{,}35$ ($\pi h\approx1{,}1$).
+(2) Nhận xét ``nhãn gần như chỉ phụ thuộc hai đoạn cuối'' được xác nhận định lượng: mất đoạn cuối của $N=4$ đã mất bốn phần năm thông tin, mất hai đoạn cuối thì không
+mô hình nào làm tốt hơn dự báo bằng trung bình ($13.707$ của \sigolr{} so với $13.499$ của hằng số). Nửa đầu quỹ đạo giữ không quá vài phần trăm thông tin về $Y_1$
+(không phân biệt được với $0$ ở độ chính xác Monte Carlo), phù hợp với trọng số $e^{-2\pi\cdot0{,}5}\approx4\%$ của nó trong phương sai.
+(3) Với mạng nơ-ron, ``sụp đổ'' đến sớm hơn và nặng hơn sàn thông tin: khi nhãn gần như không dự đoán được, quy tắc dừng không bao giờ được kích hoạt, mạng học
+$25.000$ bước trên $1.600$ mẫu và khớp vào nhiễu, cho sai số tệ hơn cả hằng số. Mô hình tuyến tính \sigolr{} không có vấn đề này. Khi biết trước phần cuối quỹ đạo có
+thể mất, cần chính quy hóa hoặc dừng sớm theo tập kiểm định.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mất $g$ bước cuối ($h=g\delta$) với phương trình gốc ($T=1$, $\times10^{-6}$): sàn thông tin ($\pm$ sai số chuẩn Monte Carlo), phần phương sai đã
+mất (so với $\Var Y_1=12.658$, Bảng~\ref{tab:labels}), xấp xỉ bậc nhất của Mệnh đề~\ref{prop:endpoint} (tính trên cùng $1.000$ quỹ đạo ngoài), và MSE kiểm tra
+của hai mô hình huấn luyện lại trên đúng dữ liệu đó.}
+\label{tab:ext-tail}
+\input{tables/ext_tail}
+\end{table}
+
+\begin{formexp}
+\baitoan{Xác định chân trời $T$ từ đó cấu hình cố định $(N,m)=(4,4)$ của bài báo bắt đầu hỏng, và kiểm tra rằng tăng $N$ theo $T$ khắc phục được.}
+\thietlap{Phương trình gốc ở $T\in\{1;\,1{,}5;\,2;\,2{,}5;\,3;\,4;\,5;\,7;\,10\}$ (mỗi $T$ một bộ $2.000$ quỹ đạo, lưới 1k, mô phỏng như $D_{\text{main}}$); \sigolr{}
+bậc 5; \logsigrnn{} với $(N,m)=(4,4)$ và với $N=\lceil\pi T/2\rceil$ (tức $\pi\Delta u\le2$), $m=4$; seed $\{0,1\}$; giao thức huấn luyện như các phần trước.}
+\ketqua{Bảng~\ref{tab:ext-horizon}. \logsigrnn{} với $(N,m)=(4,4)$ giữ mức sàn ($10$--$15$) tới $T=2{,}5$ ($\pi\Delta u=1{,}96$), rồi tăng dần: $20$ ở $T=3$,
+$27$ ở $T=4$, $75$ ở $T=5$, $212$ ở $T=7$ và $866$ ở $T=10$. Tăng số đoạn theo $T$ ($N=\lceil\pi T/2\rceil$) đưa sai số về $13$ ở $T=5$, $10$ ở $T=7$ và $24$ ở
+$T=10$; ở $T=3$--$4$ cả hai cấu hình đều chỉ tăng nhẹ ($20$--$33$). \sigolr{} bậc 5 trên Signature toàn cục hỏng ngay từ $T=1{,}5$ ($80$) và lên $5.107$ ở $T=10$.
+Phương sai của nhãn trên tập kiểm tra dao động theo $T$ --- khoảng $3.700$--$3.900$ khi $T$ là số bán nguyên ($1{,}5$; $2{,}5$), $10.700$--$13.500$ ở các $T$ còn lại,
+do pha của thừa số $\sin\pi t$ ở cuối khoảng --- nhưng không phân kỳ; tính theo tỷ lệ với phương sai đó, sai số của $(4,4)$ là $0{,}1$--$0{,}4\%$ tới $T=4$, rồi
+$0{,}7\%$, $2\%$ và $7\%$ ở $T=5$, $7$, $10$.}
+\phantich{(1) Câu trả lời cho câu hỏi ngưỡng: cấu hình $(4,4)$ giữ mức sàn tới $T=2{,}5$, tức khi mỗi đoạn dài không quá khoảng hai hằng số thời gian
+($\pi\Delta u=\pi T/4\lesssim2$, đúng mép vùng an toàn của $m=4$ ở Mục~\ref{sec:yc4-grid}). Ở $T=3$--$4$ sai số tăng nhẹ, nhưng tăng $N$ không cải thiện ($32$--$33$),
+nên phần tăng này chưa phải do đoạn quá dài. Từ $T=5$ ($\pi\Delta u\approx3{,}9$) mới hỏng thật: sai số của $(4,4)$ gấp $6$, $22$ và $36$ lần cấu hình có $N$ tăng theo
+$T$ ở $T=5$, $7$, $10$. Vậy ngưỡng gây hại nằm giữa $T=4$ và $T=5$, khi một đoạn dài hơn khoảng ba hằng số thời gian. Cái ``hại'' không phải do $T$ lớn tự nó ---
+nhãn không phân kỳ và vẫn chỉ phụ thuộc vào đoạn cuối --- mà do một đoạn Log-signature bậc $4$ phải tóm tắt một quãng quá dài, trong đó phần thông tin quý (cuối đoạn)
+bị trộn với phần vô ích (đầu đoạn).
+(2) Vì vậy cách sửa là cho $N$ tăng tuyến tính theo $T$, giữ $\pi\Delta u\le2$: với $T=10$ chỉ cần $N=16$ đoạn, sai số giảm từ $866$ xuống $24$. Mô hình tuyến
+tính trên Signature toàn cục thì không có cách sửa tương tự: muốn biểu diễn trọng số $e^{-\pi(T-s)}$ trên khoảng dài cần bậc cắt tăng theo $\pi T$, nên nó hỏng sớm
+hơn nhiều ($T=1{,}5$).
+(3) Quy tắc thực hành: cấu hình cố định của bài báo an toàn khi $T\lesssim2{,}5$ và gây hại rõ từ $T\approx5$ (với $\lambda=\pi$); tổng quát, chọn $N\gtrsim\lambda T/2$
+khi $m=4$, tức số đoạn tăng tuyến tính theo chân trời.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Phương trình gốc theo chân trời $T$ (MSE kiểm tra $\times10^{-6}$, $2$ seed; phương sai của nhãn trên tập kiểm tra khoảng $3.700$--$3.900$ ở $T=1{,}5$
+và $2{,}5$, $10.700$--$13.500$ ở các $T$ khác). $\pi\Delta u$: độ dài một đoạn tính theo hằng số thời gian.}
+\label{tab:ext-horizon}
+\input{tables/ext_horizon}
+\end{table}
+
+\subsection{Kết luận nào chung, kết luận nào riêng}
+\label{sec:ext-summary}
+
+Bốn đặc điểm riêng của phương trình gốc (tuyến tính, nhiễu nhân tính, một nhiễu, hằng số thời gian $1/\pi$) được thay đổi lần lượt; kết luận của các phần
+trước chia thành hai nhóm rõ rệt.
+
+\paragraph{Đúng với mọi phương trình đã thử --- tính chất của phương pháp.}
+\begin{enumerate}
+\item Dưới MCAR, mất điểm cuối là nguồn suy giảm chính ($98$--$104\%$ ở cả chín phương trình), với độ lớn $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$
+  (Mệnh đề~\ref{prop:ext-endpoint}); chi phí này tăng theo tốc độ quên $\lambda$.
+\item Nội suy tuyến tính và LOCF an toàn, gán $0$ cho cả $(t,W)$ là thảm họa, MCAR và MAR vô hại: các quy tắc này đến từ hình học của phép điền và của cơ chế,
+  không từ động lực học.
+\item Với một nhiễu --- tuyến tính hay phi tuyến, cộng hay nhân tính, trí nhớ dài hay ngắn --- sàn thông tin của lưới thưa giảm theo $K^{-2}$ và khuyết bên trong gần
+  như không làm mất thông tin (Mệnh đề~\ref{prop:ext-gap}(a), Hệ quả~\ref{cor:ext-ou}).
+\item Các quy tắc cấu hình đúng khi viết theo số hằng số thời gian chứ không theo con số tuyệt đối: \logsigrnn{} cần $\lambda\Delta u\lesssim2$ với $m=4$, tức
+  $N\gtrsim\lambda T/2$; LSTM trên chuỗi thô cần $K\gtrsim16\lambda T$.
+\end{enumerate}
+
+\paragraph{Chỉ đúng với một số phương trình.}
+\begin{enumerate}
+\item Thứ hạng của năm mô hình. \sigolr{} dẫn đầu khi nhãn gần tuyến tính theo Signature bậc thấp và trí nhớ dài (OU, hệ hai nhiễu, gốc $\lambda=1$), nhưng hỏng khi
+  trí nhớ ngắn hoặc khi nhãn phi tuyến bão hòa (giếng đôi). Lợi thế của các mô hình phân đoạn (\logsigrnn{}, \sigrnn{}) chỉ rõ khi $\lambda T\gtrsim5$--$10$.
+\item Mức hại của MNAR và của các phép điền xấu phụ thuộc vào chỗ thông tin của nhãn nằm trên quỹ đạo: nặng khi nhãn phụ thuộc đoạn cuối (OU, hệ hai nhiễu), nhẹ khi
+  nhãn được quyết định sớm (giếng đôi).
+\item Với hai nhiễu không giao hoán, sàn thông tin chỉ giảm theo $K^{-1}$ và mỗi khoảng trống làm mất thông tin ở bậc nhất (diện tích Lévy); mô hình chuỗi thô hỏng,
+  và đặc trưng Signature trở thành cần thiết chứ không chỉ tiện lợi.
+\item Cấu hình mặc định của bài báo chỉ thích hợp với trí nhớ không quá ngắn so với chân trời: $N=4$ khi $\lambda T\lesssim10$, $K=50$ khi $\lambda T\lesssim\pi$. Ở
+  $\lambda=30$ mọi mô hình với cấu hình này đều hỏng; với phương trình gốc, $(4,4)$ gây hại từ $T\approx5$, và mất hai đoạn cuối của nó là mất gần như toàn bộ
+  thông tin về nhãn.
+\end{enumerate}
+
+Nói gọn: các kết luận về dữ liệu khuyết của Phần II -- III là tính chất của phương pháp; còn thứ hạng mô hình và cấu hình $(N,m)$ của bài báo chỉ đúng cho phương
+trình gốc ở $T=1$, và cần được đọc lại theo thang thời gian $\lambda T$ khi áp dụng cho một phương trình khác.

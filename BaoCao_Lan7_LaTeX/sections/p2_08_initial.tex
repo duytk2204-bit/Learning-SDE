@@ -1,0 +1,114 @@
+% =======================================================================================
+\section{Thực nghiệm tái lập bước đầu tại $T=1$}
+\label{sec:initial}
+% =======================================================================================
+
+\subsection{Bộ dữ liệu chính $D_{\text{main}}$ và kiểm tra bộ mô phỏng}
+\label{sec:dmain}
+
+Mọi thí nghiệm huấn luyện của Phần II--III dùng chung một bộ dữ liệu $D_{\text{main}}$: $2.000$ quỹ đạo Brown trên
+$[0,1]$, mô phỏng bằng sơ đồ Milstein~\cite{kloeden1992} với $50.000$ bước rồi giữ một điểm trong $50$ (lưới 1k, $\delta=10^{-3}$),
+seed $2019$, chia $1.600$ quỹ đạo đầu để huấn luyện và $400$ quỹ đạo cuối để kiểm tra. Hai bộ nhãn được tính từ
+\emph{cùng} các quỹ đạo Brown: nhãn (S) theo nghĩa Stratonovich như bài báo viết, nhãn (I) theo nghĩa Itô như mã của
+tác giả (Mệnh đề~\ref{prop:ito-strat}). Nếu không nói gì thêm, nhãn là (S).
+
+\begin{table}[H]
+\centering\small
+\caption{Kiểm tra nhãn: trung bình và phương sai mẫu của $Y_T$ so với công thức đóng của Mệnh đề~\ref{prop:moments}.}
+\label{tab:labels}
+\input{tables/labels}
+\end{table}
+
+Sai khác (bình phương trung bình) giữa nhãn Milstein và nghiệm đóng tính bằng tích phân trên lưới $50$k chỉ là sai số rời
+rạc hóa của hai sơ đồ, nhỏ hơn mọi sai số mô hình hàng vạn lần: \input{tables/simcheck}. Giữa hai bộ nhãn trên mẫu lớn: \input{tables/labels_note} Hai quy ước cho cùng một
+quỹ đạo các giá trị gần nhau nhưng khác hệ thống (hằng số kéo $-\pi$ đổi thành $-\pi-\tfrac12$ trong dạng Itô
+tương đương), và chênh lệch này lớn hơn nhiều so với các sai số mô hình cần phân biệt.
+
+\begin{table}[H]
+\centering\small
+\caption{Bộ dự báo đơn giản trên $D_{\text{main}}$ (MSE kiểm tra, $\times10^{-6}$). Hồi quy theo riêng $W_T$ minh họa
+mức đầu ra thứ nhất của Mục~\ref{sec:three-levels}: chỉ nhờ tương quan với giá trị cuối đã giảm được phần lớn phương
+sai, mà không cần biết gì về động lực học.}
+\label{tab:baselines}
+\input{tables/baselines}
+\end{table}
+
+\subsection{Tái lập Bảng 1: số chiều và các tính chất của Signature}
+
+Bảng 1 của bài báo so sánh số chiều của Signature và Log-signature. Bảng~\ref{tab:dims} (Mục~\ref{sec:logsig}) được
+tính bằng chính thư viện đặc trưng của repo và khớp với công thức $\sum_{k\le M}d^k$ và công thức Witt
+(Định lý~\ref{thm:witt}). Các tính chất lý thuyết của Mục~\ref{sec:signature} được kiểm chứng số trên dữ liệu thật:
+
+\begin{table}[H]
+\centering\small
+\caption{Kiểm chứng số các tính chất của Signature (Mệnh đề~\ref{prop:reparam}, \ref{prop:shuffle}) trên $D_{\text{main}}$
+và trên các đa giác ngẫu nhiên.}
+\label{tab:table1-checks}
+\input{tables/table1_checks}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Hồi quy tuyến tính trên Signature toàn cục và trên Log-signature toàn cục cùng bậc ($D_{\text{main}}$, MSE kiểm tra
+$\times10^{-6}$): minh họa ghi nhớ thứ hai của Mục~\ref{sec:logsig-remarks}.}
+\label{tab:universality}
+\input{tables/universality}
+\end{table}
+
+Các tính chất đại số đúng tới sai số máy ($10^{-16}$--$10^{-13}$): Signature không đổi khi chèn thêm điểm trên các cạnh của đường gấp
+khúc, không đổi khi thêm một nhánh ``đi rồi quay lại'' đúng đường cũ, nhưng đổi hẳn ($\approx1$) khi nhánh đó quay về lệch chỉ $0{,}05$ ---
+đúng tính chất ``tree-like'' của Định lý~\ref{thm:chen}; các đẳng thức xáo trộn bậc 2 đúng trên toàn bộ $D_{\text{main}}$. Bảng
+\ref{tab:universality} cho thấy hệ quả thực hành của tính phổ quát: sai số của hồi quy tuyến tính trên Signature giảm nhanh theo bậc ($358\to57\to7{,}1$),
+còn trên Log-signature cùng bậc thì vẫn ở mức hàng nghìn ($2.097\to1.477\to1.183$), vì hàm tuyến tính của Log-signature không xấp xỉ được
+các tích (Mục~\ref{sec:logsig-remarks}). Đó là lý do \logsigrnn{} cần một bộ đọc phi tuyến.
+
+\subsection{Tái lập Bảng 2 tại $T=1$}
+
+\begin{formexp}
+\baitoan{Tái lập sơ bộ Bảng 2 (so sánh các mô hình trên bài toán SDE) tại chân trời $T=1$: trước hết trên một seed
+như bài báo, sau đó trên $5$ seed để biết một con số đơn lẻ dao động bao nhiêu.}
+\thietlap{$D_{\text{main}}$ (Mục~\ref{sec:dmain}); năm mô hình của Bảng~\ref{tab:five-models}: \sigolr{} (bậc 5),
+\sigrnn{} ($N=4$, $M=3$), \logsigrnn{} ($N=4$, $M=4$), \rnnz{} và \lstmz{} đọc $K=50$ bước (thêm hai mô hình thô đọc
+đủ $1.000$ bước). Giao thức của bài báo: Adam $10^{-3}$, lô $64$, dừng khi MSE của lô $<2\times10^{-6}$ hoặc sau
+$25.000$ bước. Seed $\{0,\dots,4\}$; cột ``seed 0'' là kết quả một lần chạy kiểu bài báo. Ngoài ra Bảng~\ref{tab:table2-t1}
+dùng lại kết quả đã có của bản tái lập (cả ba kịch bản của Bảng 2 ở $T=1$, kể cả lưới $50$k), không chạy lại.}
+\ketqua{Bảng~\ref{tab:five-clean} và Bảng~\ref{tab:table2-t1}. Trung bình $5$ seed ($\times10^{-6}$): \sigrnn{} $6{,}79\pm0{,}93$,
+\sigolr{} $7{,}14$, \lstmz{} ($K=50$) $8{,}39\pm1{,}63$, \logsigrnn{} $10{,}48\pm1{,}37$, \rnnz{} ($K=50$) $76{,}9\pm20{,}0$. Đọc đủ
+$1.000$ bước: \lstmz{} $12{,}2\pm2{,}6$, còn \rnnz{} thất bại hẳn ($6.569$, ngang hồi quy theo riêng $W_T$ ở Bảng~\ref{tab:baselines}).
+Khoảng giữa seed tốt nhất và tệ nhất: \sigrnn{} $5{,}72$--$8{,}13$, \logsigrnn{} $9{,}26$--$12{,}81$, \lstmz{} $6{,}49$--$10{,}99$. Mọi
+số của ba mô hình Signature lớn gấp $2$--$5$ lần số của bài báo ($2{,}16$--$3{,}69$), và số của bài báo nằm ngoài khoảng seed của
+chúng ta.}
+\phantich{(1) \emph{Mức sai số.} \sigolr{} tất định nên là phép so sánh sạch nhất: $7{,}14$ so với $3{,}69$ của bài báo. Trên \olrN{} bộ dữ
+liệu độc lập với đúng cách chia $1.600/400$ và nhãn (S), MSE kiểm tra của \sigolr{} có trung vị $7{,}87$, khoảng $95\%$ là
+$[4{,}28;\,42{,}73]$, và chỉ $0{,}5\%$ số bộ cho giá trị $\le3{,}69$ (Mục~\ref{sec:yc3-floor}, Bảng~\ref{tab:olr400}). Con số $7{,}14$ là
+một giá trị điển hình; con số của bài báo là một lần rút may mắn (hoặc một thiết lập khác), và chênh lệch ở hai mô hình mạng cũng cùng cỡ.
+(2) \emph{Thứ hạng.} \sigrnn{} $\approx$ \sigolr{} $<$ \lstmz{} $<$ \logsigrnn{} $\ll$ \rnnz{}: \logsigrnn{} là mô hình Signature
+\emph{tệ nhất}, ngược với kết luận của bài báo. Nguyên nhân nằm ở quy tắc dừng: \logsigrnn{} dừng sau trung bình $4.186$ bước, ngay
+khi \emph{một lô} $64$ mẫu có MSE dưới $2\times10^{-6}$, trong khi MSE trên toàn tập huấn luyện lúc đó vẫn là $6{,}25$ (cao hơn
+$5{,}39$ của \sigolr{}). MSE của một lô dao động quanh MSE toàn tập, nên quy tắc này dừng ở một lô ``dễ'' bất kỳ chứ không ở điểm hội tụ.
+\logsigrnn{} chịu thiệt nhiều hơn \sigrnn{} vì Log-signature cần một ánh xạ phi tuyến để dựng lại các tích (Bảng~\ref{tab:universality}),
+tức cần nhiều bước học hơn.
+(3) \emph{Dao động theo seed} cùng cỡ với khác biệt giữa các mô hình: chỉ hai khác biệt (\rnnz{} với phần còn lại, \logsigrnn{} với \sigrnn{})
+lớn hơn hẳn độ lệch chuẩn. Bảng~\ref{tab:table2-t1} minh họa rõ: \rnnz{} của bản tái lập (LSTM đọc $W$) có seed 0 bằng $7{,}16$, rất gần
+$7{,}79$ của bài báo, nhưng trung bình $3$ seed là $19{,}86$ vì một seed thất bại. Một con số đơn lẻ như trong bài báo không đủ để xếp hạng.
+(4) \emph{Mô hình chuỗi thô.} Khi chuỗi ngắn ($K=50$), \lstmz{} chỉ kém \sigrnn{} khoảng $20\%$, nên lợi thế lớn của Signature trong
+Bảng 2 của bài báo đến chủ yếu từ việc \rnnz{} đọc chuỗi quá dài. RNN Elman thì kém hơn một bậc ngay ở $K=50$ và ở $K=1.000$ chỉ học được phụ
+thuộc vào điểm cuối: đúng tiêu biến đạo hàm của Mệnh đề~\ref{prop:vanishing}, phân tích kỹ ở Mục~\ref{sec:q12}--\ref{sec:q13}.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{Năm mô hình trên $D_{\text{main}}$ sạch (MSE $\times10^{-6}$; trung bình $\pm$ độ lệch chuẩn qua $5$ seed;
+\sigolr{} tất định). ``Bước'' là số bước Adam tới khi dừng; ``thời gian'' là thời gian huấn luyện trên máy Colab T4 (GPU, hoặc một lõi
+CPU của chính máy đó khi bộ lập lịch giao việc cho lõi CPU, Phụ lục~\ref{app:compute}) và không gồm thời gian tính đặc trưng.}
+\label{tab:five-clean}
+\input{tables/five_clean}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Bảng 2 ở $T=1$ theo bản tái lập của repo (nhãn (S), $3$ seed; \rnnz{} ở đây là LSTM đọc riêng $W$ như cấu hình
+của bản tái lập), cạnh số của bài báo. Kịch bản ``bỏ $5\%$'' giữ hai đầu mút và nối thẳng qua điểm khuyết.}
+\label{tab:table2-t1}
+\input{tables/table2_t1}
+\end{table}

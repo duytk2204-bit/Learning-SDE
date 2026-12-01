@@ -1,0 +1,38 @@
+% Bộ slide trình bày: Học phương trình vi phân ngẫu nhiên bằng mạng hồi quy với đặc trưng log-signature
+% Biên dịch: xelatex main.tex (hai lượt, để mục lục và tổng số trang được cập nhật)
+\documentclass[aspectratio=169,10pt,notheorems]{beamer}
+\input{preamble_slides}
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+
+\title[Học SDE bằng Logsig-RNN: kiểm chứng và độ bền]{Học phương trình vi phân ngẫu nhiên\\ bằng mạng hồi quy với đặc trưng log-signature}
+\subtitle{Kiểm chứng độc lập và phân tích độ bền trước dữ liệu khuyết và nhiễu đo}
+\author[Đoàn Phú Quý, Trần Khánh Duy]{Đoàn Phú Quý \and Trần Khánh Duy}
+\institute{Khoa Toán--Tin học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM\\[2pt] Giảng viên hướng dẫn: TS. Tô Đức Khánh}
+\date{Báo cáo Seminar Chuyên ngành\\[2pt] \input{tables/report_date}}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\end{frame}
+
+\begin{frame}[noframenumbering]{Nội dung}
+\tableofcontents[hideallsubsections]
+\end{frame}
+
+\input{parts/01_gioithieu}
+\input{parts/02_lythuyet}
+\input{parts/03_thietke}
+\input{parts/04_taolap}
+\input{parts/05_thietke_thamso}
+\input{parts/06_khuyet}
+\input{parts/07_nhieu}
+\input{parts/08_thaoluan}
+
+\appendix
+\backupbegin
+\input{parts/99_phuluc}
+\backupend
+
+\end{document}

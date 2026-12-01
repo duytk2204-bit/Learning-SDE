@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# data and experiment artefacts (re-creatable with the scripts)
+data/
+outputs/
+*.pt
+*.npz
+*.npy
+!tests/fixtures/**
+
+# packaging artefacts of the Colab launcher
+.colab_build/

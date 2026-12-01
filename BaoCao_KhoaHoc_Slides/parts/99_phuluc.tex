@@ -1,0 +1,189 @@
+% Sinh tự động bởi tools/build_slides.py: bảng số liệu đầy đủ
+\section{Phụ lục: bảng số liệu đầy đủ}
+\begin{frame}{Bảng \rref{tab:labels}}
+\tabcap{Kiểm tra nhãn: trung bình và phương sai mẫu của $Y_T$ so với công thức đóng của Mệnh đề~\rref{prop:moments}.}\medskip
+\fittable[0.74]{labels}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:table2-t1}}
+\tabcap{Bảng 2 ở $T=1$ theo bản tái lập của kho mã nguồn (nhãn (S), $3$ seed; \rnnz{} ở đây là LSTM đọc riêng $W$ như cấu hình của bản tái lập), cạnh số của bài báo gốc. Kịch bản ``bỏ $5\%$'' giữ hai đầu mút và nối thẳng qua điểm khuyết.}\medskip
+\fittable[0.74]{table2_t1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:floor-conv}}
+\tabcap{MSE kiểm tra của \sigolr{} theo cỡ mẫu huấn luyện $n$ (cùng tập kiểm tra của mẫu lớn).}\medskip
+\fittable[0.74]{floor_conv}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:olr400}}
+\tabcap{Phân phối MSE kiểm tra của \emph{một lần chạy} \sigolr{} trên \olrN{} bộ dữ liệu độc lập ($T=1$, $\times10^{-6}$).}\medskip
+\fittable[0.74]{olr400}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:truncation}}
+\tabcap{\sigolr{} theo bậc cắt $m$: số cột, hạng số ($n=1.600$), MSE huấn luyện và MSE kiểm tra ($\times10^{-6}$) theo cỡ mẫu $n$.}\medskip
+\fittable[0.74]{truncation}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ridge}}
+\tabcap{Bình phương tối thiểu so với ridge (MSE kiểm tra $\times10^{-6}$) ở các cấu hình gần đỉnh của đường cong.}\medskip
+\fittable[0.74]{ridge}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:grid-sig}}
+\tabcap{\sigrnn{} (seed $0$): MSE kiểm tra ($\times10^{-6}$) theo $N$ và $m$ ở $T=1$ (trái) và $T=10$ (phải), dùng để đối chiếu cùng bậc với \logsigrnn{} (Mục~\rref{sec:crit-degree}).}\medskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{adjustbox}{width=\linewidth}\input{tables/grid_sig_rnn_T1}\end{adjustbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{adjustbox}{width=\linewidth}\input{tables/grid_sig_rnn_T10}\end{adjustbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:bayes-t10}}
+\tabcap{Sàn thông tin trên lưới 1k và lưới thưa $K=50$ ở hai chân trời ($\times10^{-6}$).}\medskip
+\fittable[0.74]{bayes_t10}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:steps-clean}}
+\tabcap{Mô hình chuỗi thô theo số bước đọc $K$ ($D_{\text{main}}$ sạch; MSE $\times10^{-6}$, $5$ seed). Thời gian huấn luyện trung bình của một seed phụ thuộc máy chạy: GPU T4 với $K\in\{100,500,1.000\}$, với \rnnz{} ở $K\in\{50,75\}$ và với $4$ trong $5$ seed của \rnnz{} ở $K=200$; một lõi CPU với các ô còn lại. ``--'': MSE huấn luyện không còn vì bản ghi gốc bị mất cùng máy T4 (Phụ lục~\rref{app:compute}).}\medskip
+\fittable[0.74]{steps_clean}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:closed-spread}}
+\tabcap{$18$ xung khứ hồi (tam giác cao $1$, rộng $1$) đặt tại $\tau\in[0{,}5;9]$ trên $[0,10]$: độ lệch chuẩn lớn nhất theo $\tau$ của các tọa độ signature toàn cục ở từng bậc.}\medskip
+\fittable[0.74]{closed_spread}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:inputs-check}}
+\tabcap{Kiểm tra thống kê kênh đầu vào $W$ của $D_{\text{main}}$.}\medskip
+\fittable[0.74]{inputs_check}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:interp-selfval}}
+\tabcap{Quy tắc tự kiểm định: ``cách được chọn / cách tốt nhất thật sự'' theo loại tín hiệu và tỷ lệ khuyết.}\medskip
+\fittable[0.74]{interp_selfval}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:interp-rms}}
+\tabcap{Thời gian điền ($2.000$ quỹ đạo $\times1.001$ điểm, $r=20\%$, CPU) và RMS sai số điền đã chuẩn hóa theo độ lệch chuẩn của bước của từng tín hiệu.}\medskip
+\fittable[0.74]{interp_rms}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation6}}
+\tabcap{MSE kiểm tra ($\times10^{-6}$, $5$ seed) dưới sáu phép điền.}\medskip
+\fittable[0.74]{imputation6}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation9} (phần 1/3)}
+\tabcap{MSE kiểm tra ($\times10^{-6}$, $5$ seed; $3$ seed với hai mô hình chuỗi thô ở các biến thể mới) dưới chín phép điền.}\medskip
+\fittable[0.74]{bk_imputation9_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation9} (phần 2/3)}
+\tabcap{MSE kiểm tra ($\times10^{-6}$, $5$ seed; $3$ seed với hai mô hình chuỗi thô ở các biến thể mới) dưới chín phép điền.}\medskip
+\fittable[0.74]{bk_imputation9_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation9} (phần 3/3)}
+\tabcap{MSE kiểm tra ($\times10^{-6}$, $5$ seed; $3$ seed với hai mô hình chuỗi thô ở các biến thể mới) dưới chín phép điền.}\medskip
+\fittable[0.74]{bk_imputation9_3}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation9-ratio} (phần 1/3)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới chín phép điền (ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}).}\medskip
+\fittable[0.74]{bk_imputation9_ratio_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation9-ratio} (phần 2/3)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới chín phép điền (ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}).}\medskip
+\fittable[0.74]{bk_imputation9_ratio_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:imputation9-ratio} (phần 3/3)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới chín phép điền (ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}).}\medskip
+\fittable[0.74]{bk_imputation9_ratio_3}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:distortion9} (phần 1/3)}
+\tabcap{Biến dạng hình học của chín phép điền trên $D_{\text{main}}$.}\medskip
+\fittable[0.74]{bk_distortion9_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:distortion9} (phần 2/3)}
+\tabcap{Biến dạng hình học của chín phép điền trên $D_{\text{main}}$.}\medskip
+\fittable[0.74]{bk_distortion9_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:distortion9} (phần 3/3)}
+\tabcap{Biến dạng hình học của chín phép điền trên $D_{\text{main}}$.}\medskip
+\fittable[0.74]{bk_distortion9_3}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:dose-retrain}}
+\tabcap{Chế độ huấn luyện lại: MSE kiểm tra ($\times10^{-6}$) và tỷ số so với $s=0$ theo biên độ sai số điền $s$ ($r=5\%$).}\medskip
+\fittable[0.74]{dose_retrain}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:dose-frozen}}
+\tabcap{Chế độ đóng băng: MSE kiểm tra ($\times10^{-6}$, trung bình $5$ seed của mô hình sạch) của mô hình huấn luyện trên dữ liệu sạch, đánh giá trên dữ liệu có sai số điền.}\medskip
+\fittable[0.74]{dose_frozen}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:dose-threshold}}
+\tabcap{Ngưỡng $s^*$ (vượt $10\%$ và vượt $2$ sai số chuẩn), $r=5\%$.}\medskip
+\fittable[0.74]{dose_threshold}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:dose-geometry}}
+\tabcap{Biến dạng hình học theo biên độ sai số điền $s$ ($r=5\%$, $D_{\text{main}}$); trong ngoặc là dự báo của Mệnh đề~\rref{prop:spikes}: biến phân bậc hai tăng $2s^2$ và diện tích Lévy lệch $\delta s\varepsilon_k$ tại mỗi điểm khuyết.}\medskip
+\fittable[0.74]{dose_geometry}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:rate-ab}}
+\tabcap{MSE kiểm tra ($\times10^{-6}$, trung bình $5$ seed; $3$ seed với hai mô hình chuỗi thô) theo tỷ lệ khuyết, điền tuyến tính. OLR $=$ \sigolr{}, Sig $=$ \sigrnn{}, Logsig $=$ \logsigrnn{}.}\medskip
+\fittable[0.74]{rate_ab}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:rate-frozen}}
+\tabcap{Chế độ (a), mô hình đóng băng so với huấn luyện lại: ``đóng băng / huấn luyện lại'' (MSE $\times10^{-6}$).}\medskip
+\fittable[0.74]{rate_frozen}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:bayes-missing}}
+\tabcap{Sàn thông tin (Mục~\rref{sec:lim-steps}) của dữ liệu khuyết MCAR giữ điểm cuối ($\times10^{-6}$): lượng thông tin mất đi do khuyết bên trong quỹ đạo, với \emph{mọi} mô hình.}\medskip
+\fittable[0.74]{bayes_missing}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:rate-delta}}
+\tabcap{Hiệu sai số do mất điểm cuối ($\times10^{-6}$) so với công thức. ``Mất $W_T$'': tỷ lệ quỹ đạo mất điểm cuối; $\overline g$: khoảng trống cuối trung bình (số bước).}\medskip
+\fittable[0.74]{rate_delta}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:endpoint}}
+\tabcap{Riêng tác động của điểm cuối (mô hình sạch, đóng băng; $\times10^{-6}$): $\MSE_{(c)}-\MSE_{\text{sạch}}$ của từng mô hình, công thức $\E[Y_T^2]\,\delta\,\overline g$, và tỷ trọng giải thích (trong ngoặc).}\medskip
+\fittable[0.74]{endpoint}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:mechanism}}
+\tabcap{MSE kiểm tra ($\times10^{-6}$, $5$ seed; $3$ seed với hai mô hình chuỗi thô) dưới bốn cơ chế khuyết, $r=20\%$, điền tuyến tính. Ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}.}\medskip
+\fittable[0.74]{mechanism}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:denoise-a} (phần 1/2)}
+\tabcap{Kịch bản A: sai số điền tại $20\%$ điểm. MSE kiểm tra ($\times10^{-6}$, $5$ seed); $\hat s$ là ước lượng mù (chỉ có ở cách xử lý Kalman).}\medskip
+\fittable[0.74]{bk_denoise_a_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:denoise-a} (phần 2/2)}
+\tabcap{Kịch bản A: sai số điền tại $20\%$ điểm. MSE kiểm tra ($\times10^{-6}$, $5$ seed); $\hat s$ là ước lượng mù (chỉ có ở cách xử lý Kalman).}\medskip
+\fittable[0.74]{bk_denoise_a_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:polynomial}}
+\tabcap{Kiểm chứng số Định lý~\rref{thm:polynomial} trên $400$ quỹ đạo kiểm tra với hướng nhiễu của thí nghiệm liều--đáp ứng ($r=5\%$): sai phân hữu hạn cấp $k+1$ (theo bước $s=0{,}5$) của các tọa độ bậc $k$ theo $W$, chia cho độ lớn của tọa độ; độ dốc log--log của độ lệch tương đối ở vùng $s$ nhỏ và $s$ lớn; độ lệch tương đối trung vị tại $s=0{,}1$ và $s=2$.}\medskip
+\fittable[0.74]{polynomial}
+\end{frame}
+

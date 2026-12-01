@@ -1,0 +1,175 @@
+[07:23:03] target table2 | device cpu | {'python': '3.13.18', 'torch': '2.14.1+cpu', 'numpy': '2.4.6', 'cuda': False}
+[07:23:03] simulating 2000 paths with Milstein's method, step T/50000, T = 10 (ito)
+[07:23:09]   done in 6.1s; Y_T mean -0.1585, var 7.033e-03
+[07:23:17] === regime: high_frequency (50000 steps) ===
+[07:25:14]   sig_olr: test MSE 3326.61e-6, train MSE 2425.27e-6, time 117.5s
+[07:25:48]   sig_rnn (features (4, 14)), seed 0
+[07:26:11]     step   5000  batch MSE 1.854e-04
+[07:26:29]     step  10000  batch MSE 3.313e-05
+[07:26:48]     step  15000  batch MSE 2.519e-05
+[07:26:49]   sig_rnn: test MSE 2791.75e-6, train MSE 2.81e-6, time 90.4s, 15251 steps, tol reached: True
+[07:26:49]   sig_rnn (features (4, 14)), seed 1
+[07:27:07]     step   5000  batch MSE 2.820e-04
+[07:27:25]     step  10000  batch MSE 1.495e-04
+[07:27:42]     step  15000  batch MSE 1.162e-05
+[07:28:00]     step  20000  batch MSE 2.570e-05
+[07:28:02]   sig_rnn: test MSE 2566.20e-6, train MSE 3.63e-6, time 106.1s, 20514 steps, tol reached: True
+[07:28:02]   sig_rnn (features (4, 14)), seed 2
+[07:28:20]     step   5000  batch MSE 2.373e-04
+[07:28:38]     step  10000  batch MSE 3.883e-05
+[07:28:56]     step  15000  batch MSE 1.442e-05
+[07:29:00]   sig_rnn: test MSE 2306.63e-6, train MSE 2.87e-6, time 91.5s, 15862 steps, tol reached: True
+[07:30:09]   logsig_rnn (features (4, 8)), seed 0
+[07:30:27]     step   5000  batch MSE 1.259e-04
+[07:30:44]     step  10000  batch MSE 7.977e-05
+[07:31:02]     step  15000  batch MSE 2.575e-05
+[07:31:20]     step  20000  batch MSE 9.757e-06
+[07:31:37]     step  25000  batch MSE 4.056e-06
+[07:31:37]   logsig_rnn: test MSE 547.62e-6, train MSE 5.80e-6, time 157.2s, 25000 steps, tol reached: False
+[07:31:37]   logsig_rnn (features (4, 8)), seed 1
+[07:31:56]     step   5000  batch MSE 1.748e-04
+[07:32:13]     step  10000  batch MSE 6.175e-05
+[07:32:30]     step  15000  batch MSE 3.439e-05
+[07:32:49]     step  20000  batch MSE 2.155e-05
+[07:33:06]     step  25000  batch MSE 4.217e-06
+[07:33:06]   logsig_rnn: test MSE 615.42e-6, train MSE 7.71e-6, time 157.9s, 25000 steps, tol reached: False
+[07:33:06]   logsig_rnn (features (4, 8)), seed 2
+[07:33:23]     step   5000  batch MSE 1.164e-04
+[07:33:41]     step  10000  batch MSE 9.098e-05
+[07:33:59]     step  15000  batch MSE 2.946e-05
+[07:34:17]     step  20000  batch MSE 1.482e-05
+[07:34:34]     step  25000  batch MSE 1.367e-05
+[07:34:35]   logsig_rnn: test MSE 505.78e-6, train MSE 9.43e-6, time 157.6s, 25000 steps, tol reached: False
+[07:34:35] === regime: downsampling (1000 steps) ===
+[07:34:37]   sig_olr: test MSE 3355.05e-6, train MSE 2440.23e-6, time 2.3s
+[07:34:37]   sig_rnn (features (4, 14)), seed 0
+[07:34:55]     step   5000  batch MSE 1.836e-04
+[07:35:12]     step  10000  batch MSE 3.471e-05
+[07:35:31]     step  15000  batch MSE 3.371e-05
+[07:35:37]   sig_rnn: test MSE 2759.35e-6, train MSE 3.74e-6, time 59.8s, 16729 steps, tol reached: True
+[07:35:37]   sig_rnn (features (4, 14)), seed 1
+[07:35:54]     step   5000  batch MSE 2.813e-04
+[07:36:16]     step  10000  batch MSE 1.486e-04
+[07:36:33]     step  15000  batch MSE 8.150e-06
+[07:36:37]   sig_rnn: test MSE 2561.22e-6, train MSE 3.56e-6, time 60.9s, 15867 steps, tol reached: True
+[07:36:37]   sig_rnn (features (4, 14)), seed 2
+[07:36:55]     step   5000  batch MSE 2.383e-04
+[07:37:12]     step  10000  batch MSE 5.222e-05
+[07:37:30]     step  15000  batch MSE 1.413e-05
+[07:37:42]   sig_rnn: test MSE 2311.63e-6, train MSE 2.20e-6, time 65.1s, 18399 steps, tol reached: True
+[07:37:44]   logsig_rnn (features (4, 8)), seed 0
+[07:38:01]     step   5000  batch MSE 1.272e-04
+[07:38:19]     step  10000  batch MSE 8.116e-05
+[07:38:37]     step  15000  batch MSE 2.673e-05
+[07:38:54]     step  20000  batch MSE 1.007e-05
+[07:39:12]     step  25000  batch MSE 4.192e-06
+[07:39:12]   logsig_rnn: test MSE 567.92e-6, train MSE 5.79e-6, time 90.2s, 25000 steps, tol reached: False
+[07:39:12]   logsig_rnn (features (4, 8)), seed 1
+[07:39:29]     step   5000  batch MSE 1.758e-04
+[07:39:47]     step  10000  batch MSE 6.197e-05
+[07:40:05]     step  15000  batch MSE 3.556e-05
+[07:40:22]     step  20000  batch MSE 2.232e-05
+[07:40:40]     step  25000  batch MSE 4.377e-06
+[07:40:40]   logsig_rnn: test MSE 617.45e-6, train MSE 6.79e-6, time 90.5s, 25000 steps, tol reached: False
+[07:40:40]   logsig_rnn (features (4, 8)), seed 2
+[07:40:58]     step   5000  batch MSE 1.185e-04
+[07:41:15]     step  10000  batch MSE 9.407e-05
+[07:41:33]     step  15000  batch MSE 2.755e-05
+[07:41:51]     step  20000  batch MSE 1.530e-05
+[07:42:08]     step  25000  batch MSE 1.025e-05
+[07:42:08]   logsig_rnn: test MSE 521.26e-6, train MSE 6.54e-6, time 89.4s, 25000 steps, tol reached: False
+[07:42:08] === regime: missing_data (950 steps) ===
+[07:42:10]   sig_olr: test MSE 3519.65e-6, train MSE 2389.75e-6, time 2.3s
+[07:42:12]   sig_rnn (features (4, 14)), seed 0
+[07:42:30]     step   5000  batch MSE 1.833e-04
+[07:42:47]     step  10000  batch MSE 3.315e-05
+[07:43:06]     step  15000  batch MSE 4.189e-05
+[07:43:09]   sig_rnn: test MSE 2728.49e-6, train MSE 4.73e-6, time 58.5s, 15847 steps, tol reached: True
+[07:43:09]   sig_rnn (features (4, 14)), seed 1
+[07:43:26]     step   5000  batch MSE 2.794e-04
+[07:43:44]     step  10000  batch MSE 1.208e-04
+[07:44:02]     step  15000  batch MSE 7.429e-05
+[07:44:20]     step  20000  batch MSE 1.204e-05
+[07:44:21]   sig_rnn: test MSE 2664.22e-6, train MSE 3.00e-6, time 73.3s, 20242 steps, tol reached: True
+[07:44:21]   sig_rnn (features (4, 14)), seed 2
+[07:44:39]     step   5000  batch MSE 2.380e-04
+[07:44:57]     step  10000  batch MSE 3.350e-05
+[07:45:14]     step  15000  batch MSE 3.949e-05
+[07:45:23]   sig_rnn: test MSE 2260.86e-6, train MSE 4.81e-6, time 63.9s, 17390 steps, tol reached: True
+[07:45:25]   logsig_rnn (features (4, 8)), seed 0
+[07:45:42]     step   5000  batch MSE 1.272e-04
+[07:46:00]     step  10000  batch MSE 8.232e-05
+[07:46:17]     step  15000  batch MSE 2.797e-05
+[07:46:35]     step  20000  batch MSE 1.023e-05
+[07:46:53]     step  25000  batch MSE 4.573e-06
+[07:46:53]   logsig_rnn: test MSE 555.54e-6, train MSE 6.23e-6, time 89.1s, 25000 steps, tol reached: False
+[07:46:53]   logsig_rnn (features (4, 8)), seed 1
+[07:47:11]     step   5000  batch MSE 1.744e-04
+[07:47:28]     step  10000  batch MSE 6.128e-05
+[07:47:45]     step  15000  batch MSE 3.475e-05
+[07:48:03]     step  20000  batch MSE 2.252e-05
+[07:48:21]     step  25000  batch MSE 4.812e-06
+[07:48:21]   logsig_rnn: test MSE 624.68e-6, train MSE 6.27e-6, time 89.4s, 25000 steps, tol reached: False
+[07:48:21]   logsig_rnn (features (4, 8)), seed 2
+[07:48:38]     step   5000  batch MSE 1.185e-04
+[07:48:56]     step  10000  batch MSE 9.617e-05
+[07:49:14]     step  15000  batch MSE 2.812e-05
+[07:49:31]     step  20000  batch MSE 1.659e-05
+[07:49:49]     step  25000  batch MSE 1.009e-05
+[07:49:50]   logsig_rnn: test MSE 530.84e-6, train MSE 6.28e-6, time 89.9s, 25000 steps, tol reached: False
+[07:49:50] 
+| Data | Method | Fea. dim | Test error (x1e-6), ours: mean +- std [min] | Train error (x1e-6), ours | Error (x1e-6), paper | Steps, ours | Time (s), ours | Time (s), paper |
+|---|---|---|---|---|---|---|---|---|
+| High frequency (50k steps) | Sig-OLR | 62 | 3326.61 +- 0.00 [3326.61] | 2425.27 | 2.25 | closed form | 117.5 | 178 |
+| High frequency (50k steps) | Sig-RNN | (4, 14) | 2554.86 +- 198.21 [2306.63] | 3.10 | 2.40 | 17209 | 96.0 | 360 |
+| High frequency (50k steps) | Logsig-RNN | (4, 8) | 556.27 +- 45.17 [505.78] | 7.64 | 2.14 | 25000 | 157.6 | 529 |
+| Down-sampling (1k steps) | Sig-OLR | 62 | 3355.05 +- 0.00 [3355.05] | 2440.23 | 3.69 | closed form | 2.3 | 9 |
+| Down-sampling (1k steps) | Sig-RNN | (4, 14) | 2544.07 +- 183.18 [2311.63] | 3.17 | 2.55 | 16998 | 61.9 | 177 |
+| Down-sampling (1k steps) | Logsig-RNN | (4, 8) | 568.88 +- 39.28 [521.26] | 6.37 | 2.16 | 25000 | 90.0 | 343 |
+| Missing data (drop 5% from 1k) | Sig-OLR | 62 | 3519.65 +- 0.00 [3519.65] | 2389.75 | 3.75 | closed form | 2.3 | 9 |
+| Missing data (drop 5% from 1k) | Sig-RNN | (4, 14) | 2551.19 +- 206.97 [2260.86] | 4.18 | 3.05 | 17826 | 65.2 | 182 |
+| Missing data (drop 5% from 1k) | Logsig-RNN | (4, 8) | 570.35 +- 39.72 [530.84] | 6.26 | 2.91 | 25000 | 89.5 | 372 |
+
+Test error = MSE on the 400 held-out samples; train error = MSE on the 1600 training samples when training stopped.  Variance of Y_T on the test set: 8.131e-03.
+
+[08:22:29] target table2 | device cpu | {'python': '3.13.18', 'torch': '2.14.1+cpu', 'numpy': '2.4.6', 'cuda': False}
+[08:22:29] loading cached SDE data data/sde/sde_ito_S2000_n50000_T10_seed2019.npz
+[08:22:32] === regime: high_frequency (50000 steps) ===
+[08:24:32]   sig_olr: test MSE 3328.95e-6, train MSE 2463.86e-6, time 119.9s
+[08:25:07]   sig_rnn, seed 0: reused (test MSE 2791.75e-6)
+[08:25:07]   sig_rnn, seed 1: reused (test MSE 2566.20e-6)
+[08:25:07]   sig_rnn, seed 2: reused (test MSE 2306.63e-6)
+[08:26:13]   logsig_rnn, seed 0: reused (test MSE 547.62e-6)
+[08:26:13]   logsig_rnn, seed 1: reused (test MSE 615.42e-6)
+[08:26:13]   logsig_rnn, seed 2: reused (test MSE 505.78e-6)
+[08:26:13] === regime: downsampling (1000 steps) ===
+[08:26:16]   sig_olr: test MSE 3328.43e-6, train MSE 2463.16e-6, time 2.5s
+[08:26:16]   sig_rnn, seed 0: reused (test MSE 2759.35e-6)
+[08:26:16]   sig_rnn, seed 1: reused (test MSE 2561.22e-6)
+[08:26:16]   sig_rnn, seed 2: reused (test MSE 2311.63e-6)
+[08:26:18]   logsig_rnn, seed 0: reused (test MSE 567.92e-6)
+[08:26:18]   logsig_rnn, seed 1: reused (test MSE 617.45e-6)
+[08:26:18]   logsig_rnn, seed 2: reused (test MSE 521.26e-6)
+[08:26:18] === regime: missing_data (950 steps) ===
+[08:26:21]   sig_olr: test MSE 3328.11e-6, train MSE 2463.53e-6, time 2.8s
+[08:26:23]   sig_rnn, seed 0: reused (test MSE 2728.49e-6)
+[08:26:23]   sig_rnn, seed 1: reused (test MSE 2664.22e-6)
+[08:26:23]   sig_rnn, seed 2: reused (test MSE 2260.86e-6)
+[08:26:25]   logsig_rnn, seed 0: reused (test MSE 555.54e-6)
+[08:26:25]   logsig_rnn, seed 1: reused (test MSE 624.68e-6)
+[08:26:25]   logsig_rnn, seed 2: reused (test MSE 530.84e-6)
+[08:26:25] 
+| Data | Method | Fea. dim | Test error (x1e-6), ours: mean +- std [min] | Train error (x1e-6), ours | Error (x1e-6), paper | Steps, ours | Time (s), ours | Time (s), paper |
+|---|---|---|---|---|---|---|---|---|
+| High frequency (50k steps) | Sig-OLR | 62 | 3328.95 +- 0.00 [3328.95] | 2463.86 | 2.25 | closed form | 119.9 | 178 |
+| High frequency (50k steps) | Sig-RNN | (4, 14) | 2554.86 +- 198.21 [2306.63] | 3.10 | 2.40 | 17209 | 96.0 | 360 |
+| High frequency (50k steps) | Logsig-RNN | (4, 8) | 556.27 +- 45.17 [505.78] | 7.64 | 2.14 | 25000 | 157.6 | 529 |
+| Down-sampling (1k steps) | Sig-OLR | 62 | 3328.43 +- 0.00 [3328.43] | 2463.16 | 3.69 | closed form | 2.5 | 9 |
+| Down-sampling (1k steps) | Sig-RNN | (4, 14) | 2544.07 +- 183.18 [2311.63] | 3.17 | 2.55 | 16998 | 61.9 | 177 |
+| Down-sampling (1k steps) | Logsig-RNN | (4, 8) | 568.88 +- 39.28 [521.26] | 6.37 | 2.16 | 25000 | 90.0 | 343 |
+| Missing data (drop 5% from 1k) | Sig-OLR | 62 | 3328.11 +- 0.00 [3328.11] | 2463.53 | 3.75 | closed form | 2.8 | 9 |
+| Missing data (drop 5% from 1k) | Sig-RNN | (4, 14) | 2551.19 +- 206.97 [2260.86] | 4.18 | 3.05 | 17826 | 65.2 | 182 |
+| Missing data (drop 5% from 1k) | Logsig-RNN | (4, 8) | 570.35 +- 39.72 [530.84] | 6.26 | 2.91 | 25000 | 89.5 | 372 |
+
+Test error = MSE on the 400 held-out samples; train error = MSE on the 1600 training samples when training stopped.  Variance of Y_T on the test set: 8.131e-03.
+

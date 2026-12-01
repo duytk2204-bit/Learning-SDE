@@ -1,0 +1,37 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+$r$ & Cách điền & \rnnz{} & \lstmz{} & \sigolr{} & \sigrnn{} & \logsigrnn{} \\
+\midrule
+5\% & Gán 0 (chỉ $W$) & 1,61$\times$ & 2,96$\times$$^{*}$ & 1,62$\times$ & 8,25$\times$$^{*}$ & 2,16$\times$$^{*}$ \\
+5\% & Trung bình quỹ đạo & 1,32$\times$ & 6,11$\times$ & 1,01$\times$ & 1,09$\times$ & 0,87$\times$ \\
+5\% & LOCF & 1,24$\times$ & 1,04$\times$ & 1,00$\times$ & 1,11$\times$ & 1,01$\times$$^{*}$ \\
+5\% & Điểm gần nhất & 1,31$\times$ & 1,52$\times$ & 1,01$\times$ & 1,12$\times$ & 1,01$\times$$^{*}$ \\
+5\% & Tuyến tính (bậc 1) & 1,68$\times$ & 1,28$\times$ & 1,00$\times$ & 1,10$\times$ & 0,95$\times$ \\
+5\% & Đa thức bậc 2 & 0,83$\times$ & 0,95$\times$ & 1,00$\times$ & 1,10$\times$ & 0,97$\times$ \\
+5\% & Đa thức bậc 3 & 1,64$\times$ & 1,20$\times$ & 1,00$\times$ & 1,10$\times$ & 0,98$\times$ \\
+5\% & PCHIP & 1,07$\times$ & 1,15$\times$ & 1,00$\times$ & 1,10$\times$ & 0,95$\times$ \\
+5\% & Spline bậc 3 & 1,22$\times$ & 1,46$\times$ & 1,00$\times$ & 1,06$\times$ & 0,97$\times$ \\
+\midrule
+20\% & Gán 0 (chỉ $W$) & 8,30$\times$$^{*}$ & 8,84$\times$$^{**}$ & 4,56$\times$ & 4,26$\times$$^{*}$ & 2,60$\times$$^{**}$ \\
+20\% & Trung bình quỹ đạo & 2,29$\times$$^{*}$ & 8,33$\times$$^{**}$ & 1,36$\times$ & 1,26$\times$ & 1,08$\times$ \\
+20\% & LOCF & 1,67$\times$ & 1,23$\times$ & 1,00$\times$ & 1,17$\times$ & 1,09$\times$ \\
+20\% & Điểm gần nhất & 1,20$\times$ & 1,36$\times$ & 1,01$\times$ & 1,16$\times$ & 1,05$\times$ \\
+20\% & Tuyến tính (bậc 1) & 1,16$\times$ & 1,25$\times$$^{*}$ & 1,01$\times$ & 1,14$\times$ & 1,02$\times$ \\
+20\% & Đa thức bậc 2 & 1,34$\times$ & 1,08$\times$ & 1,01$\times$ & 1,06$\times$ & 1,03$\times$ \\
+20\% & Đa thức bậc 3 & 1,25$\times$ & 1,12$\times$ & 1,01$\times$ & 1,06$\times$ & 1,02$\times$ \\
+20\% & PCHIP & 1,36$\times$ & 1,93$\times$ & 1,01$\times$ & 1,14$\times$ & 1,02$\times$ \\
+20\% & Spline bậc 3 & 2,96$\times$ & 0,95$\times$ & 1,02$\times$ & 1,06$\times$ & 1,02$\times$ \\
+\midrule
+50\% & Gán 0 (chỉ $W$) & 16,30$\times$$^{*}$ & 43,79$\times$$^{**}$ & 8,15$\times$ & 9,52$\times$$^{**}$ & 6,50$\times$$^{**}$ \\
+50\% & Trung bình quỹ đạo & 4,09$\times$$^{*}$ & 16,58$\times$$^{**}$ & 2,51$\times$ & 3,92$\times$$^{**}$ & 2,34$\times$$^{**}$ \\
+50\% & LOCF & 0,95$\times$ & 1,28$\times$ & 0,96$\times$ & 0,95$\times$ & 1,08$\times$ \\
+50\% & Điểm gần nhất & 1,27$\times$ & 1,33$\times$$^{*}$ & 0,98$\times$ & 1,00$\times$ & 1,18$\times$ \\
+50\% & Tuyến tính (bậc 1) & 1,96$\times$ & 1,26$\times$ & 0,98$\times$ & 0,92$\times$ & 0,95$\times$ \\
+50\% & Đa thức bậc 2 & 1,46$\times$ & 1,13$\times$ & 1,00$\times$ & 0,99$\times$ & 0,95$\times$ \\
+50\% & Đa thức bậc 3 & 0,91$\times$ & 1,03$\times$ & 1,01$\times$ & 0,91$\times$ & 0,95$\times$ \\
+50\% & PCHIP & 0,98$\times$ & 1,13$\times$ & 0,98$\times$ & 0,98$\times$ & 1,03$\times$ \\
+50\% & Spline bậc 3 & 1,18$\times$ & 1,26$\times$ & 1,01$\times$ & 0,94$\times$ & 1,01$\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

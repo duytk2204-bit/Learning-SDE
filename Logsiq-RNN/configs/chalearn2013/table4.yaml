@@ -1,0 +1,10 @@
+# Table 4 -- comparison of methods on the Chalearn 2013 data.
+suite:
+  rnn0: {config: rnn0.yaml}
+  rnn0_aug: {config: rnn0.yaml, overrides: ["train.augment=true"]}
+  pt_logsig_rnn: {config: pt_logsig_rnn.yaml}
+  pt_logsig_rnn_aug: {config: pt_logsig_rnn.yaml, overrides: ["train.augment=true"]}
+
+# merged into every variant
+common:
+  train: {seeds: [0, 1, 2]}

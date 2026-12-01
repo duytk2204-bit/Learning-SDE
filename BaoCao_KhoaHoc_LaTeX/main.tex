@@ -1,0 +1,43 @@
+% Học phương trình vi phân ngẫu nhiên bằng mạng hồi quy với đặc trưng log-signature
+% Biên dịch: latexmk -xelatex main.tex   (hoặc: xelatex main.tex ba lần)
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+\title{{\large Báo cáo Seminar Chuyên ngành}\\[10pt]
+{\Large\bfseries Học phương trình vi phân ngẫu nhiên\\[2pt]
+bằng mạng hồi quy với đặc trưng log-signature:\\[2pt]
+kiểm chứng độc lập và phân tích độ bền\\[2pt]
+trước dữ liệu khuyết và nhiễu đo}}
+\author{Đoàn Phú Quý, Trần Khánh Duy\\[2pt]
+\small Khoa Toán--Tin học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM\\
+\small Giảng viên hướng dẫn: TS. Tô Đức Khánh}
+\date{\input{tables/report_date}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\input{sections/00_abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections/s01_intro}
+\input{sections/s02_related}
+\input{sections/s03_problem}
+\input{sections/s04_signature}
+\input{sections/s05_logsignature}
+\input{sections/s06_analysis}
+\input{sections/s07_methods}
+\input{sections/s08_replication}
+\input{sections/s09_design}
+\input{sections/s10a_imputation}
+\input{sections/s10b_missingness}
+\input{sections/s11_noise}
+\input{sections/s12_discussion}
+\input{sections/s13_conclusion}
+
+\appendix
+\input{sections/appendix}
+
+\input{sections/references}
+\end{document}

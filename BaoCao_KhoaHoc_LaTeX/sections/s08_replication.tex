@@ -1,0 +1,327 @@
+% =======================================================================================
+\section{Tái lập và đánh giá bài báo gốc}
+\label{sec:replication}
+% =======================================================================================
+
+Mục này kiểm chứng các kết quả về bài toán SDE của bài báo gốc~\cite{liao2019}. Mục~\ref{sec:table1} tái lập Bảng 1 (số chiều và các
+tính chất đại số của đặc trưng), Mục~\ref{sec:initial} tái lập Bảng 2 ở $T=1$ trên nhiều seed. Mục~\ref{sec:critique} đánh giá ba lựa chọn
+phương pháp luận của bài báo gốc, Mục~\ref{sec:yc3} đối chiếu bài báo với mã nguồn công khai của tác giả, và Mục~\ref{sec:yc3-floor} xác định
+sàn sai số của \sigolr{} để có một mốc so sánh không phụ thuộc vào quá trình huấn luyện. Mục con cuối tóm tắt các hệ quả cho thiết kế thực
+nghiệm của những mục sau.
+
+\subsection{Tái lập Bảng 1: số chiều và các tính chất của signature}
+\label{sec:table1}
+
+Bảng 1 của bài báo gốc so sánh số chiều của signature và log-signature. Bảng~\ref{tab:dims} (Mục~\ref{sec:logsig}) được
+tính bằng chính thư viện đặc trưng của kho mã nguồn và khớp với công thức $\sum_{k\le M}d^k$ và công thức Witt
+(Định lý~\ref{thm:witt}). Các tính chất lý thuyết của Mục~\ref{sec:signature} được kiểm chứng số trên dữ liệu thật:
+
+\begin{table}[H]
+\centering\small
+\caption{Kiểm chứng số các tính chất của signature (Mệnh đề~\ref{prop:reparam}, \ref{prop:shuffle}) trên $D_{\text{main}}$
+và trên các đa giác ngẫu nhiên.}
+\label{tab:table1-checks}
+\input{tables/table1_checks}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Hồi quy tuyến tính trên signature toàn cục và trên log-signature toàn cục cùng bậc ($D_{\text{main}}$, MSE kiểm tra
+$\times10^{-6}$): minh họa ghi nhớ thứ hai của Mục~\ref{sec:logsig-remarks}.}
+\label{tab:universality}
+\input{tables/universality}
+\end{table}
+
+Các tính chất đại số đúng tới sai số máy ($10^{-16}$--$10^{-13}$): Signature không đổi khi chèn thêm điểm trên các cạnh của đường gấp
+khúc, không đổi khi thêm một nhánh ``đi rồi quay lại'' đúng đường cũ, nhưng đổi hẳn ($\approx1$) khi nhánh đó quay về lệch chỉ $0{,}05$,
+đúng với tính chất ``tree-like'' của Định lý~\ref{thm:chen}; các đẳng thức xáo trộn bậc 2 đúng trên toàn bộ $D_{\text{main}}$. Bảng
+\ref{tab:universality} cho thấy hệ quả thực hành của tính phổ quát: sai số của hồi quy tuyến tính trên signature giảm nhanh theo bậc ($358\to57\to7{,}1$),
+còn trên log-signature cùng bậc thì vẫn ở mức hàng nghìn ($2.097\to1.477\to1.183$), vì hàm tuyến tính của log-signature không xấp xỉ được
+các tích (Mục~\ref{sec:logsig-remarks}). Đó là lý do \logsigrnn{} cần một bộ đọc phi tuyến.
+
+\subsection{Tái lập Bảng 2 tại $T=1$}
+\label{sec:initial}
+
+\exphead{Mục tiêu} Tái lập sơ bộ Bảng 2 (so sánh các mô hình trên bài toán SDE) tại chân trời $T=1$: trước hết trên một seed
+như bài báo gốc, sau đó trên $5$ seed để biết một con số đơn lẻ dao động bao nhiêu.
+
+\exphead{Thiết lập} $D_{\text{main}}$ (Mục~\ref{sec:dmain}); năm mô hình của Bảng~\ref{tab:five-models}: \sigolr{} (bậc 5),
+\sigrnn{} ($N=4$, $M=3$), \logsigrnn{} ($N=4$, $M=4$), \rnnz{} và \lstmz{} đọc $K=50$ bước (thêm hai mô hình chuỗi thô đọc
+đủ $1.000$ bước). Giao thức của bài báo gốc (Mục~\ref{sec:protocol}): Adam $10^{-3}$, lô $64$, dừng khi MSE của lô $<2\times10^{-6}$ hoặc sau
+$25.000$ bước. Seed $\{0,\dots,4\}$; cột ``seed 0'' là kết quả một lần chạy theo cách của bài báo gốc. Ngoài ra Bảng~\ref{tab:table2-t1}
+dùng lại kết quả đã có của bản tái lập (cả ba kịch bản của Bảng 2 ở $T=1$, kể cả lưới $50$k), không chạy lại.
+
+\exphead{Kết quả} Bảng~\ref{tab:five-clean} và Bảng~\ref{tab:table2-t1}. Trung bình $5$ seed ($\times10^{-6}$): \sigrnn{} $6{,}79\pm0{,}93$,
+\sigolr{} $7{,}14$, \lstmz{} ($K=50$) $8{,}39\pm1{,}63$, \logsigrnn{} $10{,}48\pm1{,}37$, \rnnz{} ($K=50$) $76{,}9\pm20{,}0$. Đọc đủ
+$1.000$ bước: \lstmz{} $12{,}2\pm2{,}6$, còn \rnnz{} không học được ($6.569$, ngang hồi quy theo riêng $W_T$ ở Bảng~\ref{tab:baselines}).
+Khoảng giữa seed tốt nhất và kém nhất: \sigrnn{} $5{,}72$--$8{,}13$, \logsigrnn{} $9{,}26$--$12{,}81$, \lstmz{} $6{,}49$--$10{,}99$. Mọi
+số của ba mô hình signature lớn gấp $2$--$5$ lần số của bài báo gốc ($2{,}16$--$3{,}69$), và số của bài báo gốc nằm ngoài khoảng giữa các
+seed của bản tái lập. Hình~\ref{fig:table2} đặt các lần chạy riêng lẻ cạnh số liệu công bố.
+
+\exphead{Phân tích} (1) \emph{Mức sai số.} \sigolr{} tất định nên là phép so sánh sạch nhất: $7{,}14$ so với $3{,}69$ của bài báo gốc. Trên \olrN{} bộ dữ
+liệu độc lập với đúng cách chia $1.600/400$ và nhãn (S), MSE kiểm tra của \sigolr{} có trung vị $7{,}87$, khoảng $95\%$ là
+$[4{,}28;\,42{,}73]$, và chỉ $0{,}5\%$ số bộ cho giá trị $\le3{,}69$ (Mục~\ref{sec:yc3-floor}, Bảng~\ref{tab:olr400}). Con số $7{,}14$ là
+một giá trị điển hình; con số của bài báo gốc là một lần rút may mắn (hoặc một thiết lập khác), và chênh lệch ở hai mô hình mạng cũng cùng cỡ.
+(2) \emph{Thứ hạng.} \sigrnn{} $\approx$ \sigolr{} $<$ \lstmz{} $<$ \logsigrnn{} $\ll$ \rnnz{}: \logsigrnn{} là mô hình signature
+\emph{kém nhất}, ngược với kết luận của bài báo gốc. Nguyên nhân nằm ở quy tắc dừng: \logsigrnn{} dừng sau trung bình $4.186$ bước, ngay
+khi \emph{một lô} $64$ mẫu có MSE dưới $2\times10^{-6}$, trong khi MSE trên toàn tập huấn luyện lúc đó vẫn là $6{,}25$ (cao hơn
+$5{,}39$ của \sigolr{}). MSE của một lô dao động quanh MSE toàn tập, nên quy tắc này dừng ở một lô ``dễ'' bất kỳ chứ không ở điểm hội tụ.
+\logsigrnn{} chịu thiệt nhiều hơn \sigrnn{} vì log-signature cần một ánh xạ phi tuyến để dựng lại các tích (Bảng~\ref{tab:universality}),
+tức cần nhiều bước học hơn.
+(3) \emph{Dao động theo seed} cùng cỡ với khác biệt giữa các mô hình: chỉ hai khác biệt (\rnnz{} với phần còn lại, \logsigrnn{} với \sigrnn{})
+lớn hơn hẳn độ lệch chuẩn. Bảng~\ref{tab:table2-t1} minh họa rõ: \rnnz{} của bản tái lập (LSTM đọc $W$) có seed 0 bằng $7{,}16$, rất gần
+$7{,}79$ của bài báo gốc, nhưng trung bình $3$ seed là $19{,}86$ vì một seed không hội tụ. Một con số đơn lẻ như trong bài báo gốc không đủ để xếp hạng.
+(4) \emph{Mô hình chuỗi thô.} Khi chuỗi ngắn ($K=50$), \lstmz{} chỉ kém \sigrnn{} khoảng $20\%$, nên lợi thế lớn của signature trong
+Bảng 2 của bài báo gốc đến chủ yếu từ việc \rnnz{} đọc chuỗi quá dài. RNN Elman thì kém hơn một bậc ngay ở $K=50$ và ở $K=1.000$ chỉ học được phụ
+thuộc vào điểm cuối: đúng tiêu biến đạo hàm của Mệnh đề~\ref{prop:vanishing}, phân tích kỹ ở Mục~\ref{sec:q12}--\ref{sec:q13}.
+
+\begin{table}[H]
+\centering\small
+\caption{Năm mô hình trên $D_{\text{main}}$ sạch (MSE $\times10^{-6}$; trung bình $\pm$ độ lệch chuẩn qua $5$ seed;
+\sigolr{} tất định). ``Bước'' là số bước Adam tới khi dừng; ``thời gian'' là thời gian huấn luyện trên máy Colab T4 (GPU, hoặc một lõi
+CPU của chính máy đó khi bộ lập lịch giao việc cho lõi CPU, Phụ lục~\ref{app:compute}) và không gồm thời gian tính đặc trưng.}
+\label{tab:five-clean}
+\input{tables/five_clean}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Bảng 2 ở $T=1$ theo bản tái lập của kho mã nguồn (nhãn (S), $3$ seed; \rnnz{} ở đây là LSTM đọc riêng $W$ như cấu hình
+của bản tái lập), cạnh số của bài báo gốc. Kịch bản ``bỏ $5\%$'' giữ hai đầu mút và nối thẳng qua điểm khuyết.}
+\label{tab:table2-t1}
+\input{tables/table2_t1}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/table2_t1.pdf}
+\caption{MSE kiểm tra ($\times10^{-6}$, thang log) của từng seed (chấm), trung bình các seed (vạch đứng) và số liệu công bố trong Bảng 2 của bài báo gốc (hình thoi). Trên: năm mô hình trên $D_{\text{main}}$ sạch, $5$ seed (Bảng~\ref{tab:five-clean}). Dưới: bản tái lập Bảng 2 tại $T=1$ trong ba kịch bản dữ liệu, $3$ seed (Bảng~\ref{tab:table2-t1}).}
+\label{fig:table2}
+\end{figure}
+
+\subsection{Đánh giá phương pháp luận của bài báo gốc}
+\label{sec:critique}
+
+Ba lựa chọn phương pháp luận của bài báo gốc ảnh hưởng trực tiếp tới cách đọc Bảng 2: báo cáo mỗi cấu hình bằng một lần chạy, so sánh hai
+mô hình ở hai bậc cắt khác nhau, và dừng huấn luyện theo ngưỡng mất mát. Mỗi vấn đề được nêu dưới dạng một mệnh đề có thể kiểm chứng, kèm lập
+luận toán học và thí nghiệm dùng để kiểm chứng nó. Vấn đề thứ tư, bản chất của thao tác ``bỏ điểm'' trong kịch bản dữ liệu khuyết, được xét ở
+Mục~\ref{sec:yc1-equivalence}.
+
+\subsubsection{Báo cáo kết quả trên một lần chạy duy nhất}
+\label{sec:crit-seed}
+
+Mỗi ô của Bảng 2 trong~\cite{liao2019} là một con số, không kèm độ lệch chuẩn hay số lần lặp. Mã nguồn công khai
+của tác giả (Mục~\ref{sec:yc3}) xác nhận: sai số kiểm tra là \texttt{test\_on\_batch} trên đúng $200$ mẫu cuối,
+không cố định seed và không lấy trung bình. Có hai nguồn ngẫu nhiên chồng lên nhau: \emph{bộ dữ liệu} (quỹ đạo
+nào rơi vào tập kiểm tra) và \emph{quá trình huấn luyện} (khởi tạo, thứ tự lô).
+
+\begin{proposition}[Sai số chuẩn của MSE kiểm tra]\label{prop:mse-se}
+Gọi $e_i=\widehat Y^{(i)}-Y^{(i)}$, $i=1,\dots,n$, là sai số trên $n$ mẫu kiểm tra độc lập cùng phân phối với
+$\E e^2=\mu$ và $\E e^4<\infty$. Khi đó $\widehat{\MSE}=\frac1n\sum e_i^2$ không chệch và
+\[
+  \frac{\operatorname{sd}(\widehat{\MSE})}{\mu}=\sqrt{\frac{\kappa-1}{n}},\qquad \kappa=\frac{\E e^4}{(\E e^2)^2}.
+\]
+\end{proposition}
+\begin{proof}
+$\Var(\widehat{\MSE})=\Var(e^2)/n=(\E e^4-\mu^2)/n=\mu^2(\kappa-1)/n$.
+\end{proof}
+
+Với sai số Gauss ($\kappa=3$) và $n=200$, độ lệch tương đối đã là $10\%$. Nhưng nghiệm $Y_T$ chứa thừa số
+$e^{W_T}$ nên sai số có đuôi nặng: một vài quỹ đạo cực đoan chiếm phần lớn tổng bình phương sai số và $\kappa$
+lớn hơn nhiều: trên mẫu lớn, $1\%$ quỹ đạo có sai số lớn nhất chiếm gần $40\%$ tổng bình phương sai số của \sigolr{}
+(Mục~\ref{sec:yc3-floor}). Ngay cả mô hình tất định \sigolr{}, khi chỉ đổi bộ dữ liệu, cho MSE kiểm tra từ $3{,}3$ tới gần $1.500$ trên $400$ bộ, với khoảng
+$95\%$ là $[3{,}9;\,32{,}8]$ (Hình~\ref{fig:olr400}).
+Vì vậy so sánh hai mô hình bằng một con số, chênh nhau vài chục phần trăm, không có ý nghĩa thống kê. Toàn
+bộ báo cáo này dùng $5$ seed, cùng dữ liệu cho mọi mô hình, và kiểm định $t$ bắt cặp
+(Mục~\ref{sec:protocol}).
+
+\subsubsection{So sánh \sigrnn{} bậc 3 với \logsigrnn{} bậc 4}
+\label{sec:crit-degree}
+
+Bảng 2 của bài báo gốc đặt \sigrnn{} ở bậc $M=3$ ($14$ chiều mỗi đoạn) cạnh \logsigrnn{} ở bậc $M=4$ ($8$ chiều).
+
+\begin{proposition}[Cùng bậc thì cùng thông tin]\label{prop:same-info}
+Với mỗi $M$, ánh xạ $\Sig^{\le M}(X)\mapsto\LogSig^{\le M}(X)$ là một song ánh đa thức, có ánh xạ ngược cũng đa
+thức ($\exp_\otimes$ cắt bậc $M$). Do đó mọi hàm liên tục của signature bậc $M$ là hàm liên tục của
+log-signature bậc $M$ và ngược lại; còn signature bậc $M-1$ là một hàm (không khả nghịch) của signature bậc $M$.
+\end{proposition}
+\begin{proof}
+Trong đại số tensor cắt bậc $M$, phần tử có hằng số $1$ viết được $1+a$ với $a$ không có hằng số, $a^{\otimes
+(M+1)}=0$. Hai chuỗi $\log(1+a)=\sum_{k=1}^{M}(-1)^{k+1}a^{\otimes k}/k$ và $\exp(b)=\sum_{k=0}^{M}b^{\otimes k}/k!$
+là tổng hữu hạn nên là đa thức của các tọa độ, và là nghịch đảo của nhau (đồng nhất thức chuỗi lũy thừa hình
+thức). Theo Định lý~\ref{thm:chen-lie}, ảnh của signature qua $\log$ nằm trong đại số Lie tự do cắt bậc, nên các
+tọa độ Lyndon đủ để khôi phục $\Sig^{\le M}$. Signature bậc $M-1$ là phép chiếu của signature bậc $M$.
+\end{proof}
+
+Hệ quả: \logsigrnn{} bậc 4 \emph{nhìn thấy nhiều thông tin hơn} \sigrnn{} bậc 3 (mọi tích phân lặp bậc 4). Ưu thế
+trong Bảng 2 vì thế có thể đến từ bậc, không nhất thiết từ dạng biểu diễn. Phép so sánh công bằng phải giữ
+cùng bậc ($30$ so với $8$ chiều ở $M=4$); khi đó hai mô hình chỉ khác nhau ở số chiều đầu vào, tức ở tính
+chất tối ưu và thống kê, không ở năng lực xấp xỉ. Mục~\ref{sec:yc4} chạy cả hai mô hình trên cùng lưới $(N,m)$
+nên đọc được trực tiếp so sánh cùng bậc.
+
+\subsubsection{Dừng huấn luyện theo ngưỡng mất mát}
+\label{sec:crit-stop}
+
+Bài báo gốc dừng khi mất mát đạt $2\times10^{-6}$ trước $25$ nghìn ``epoch''; mã của tác giả dừng khi MSE của
+\emph{một lô} $64$ mẫu nhỏ hơn $0{,}001/512\approx1{,}95\times10^{-6}$. Tiêu chí này có ba hệ quả.
+
+\begin{enumerate}
+\item \textbf{Đo tốc độ ghi nhớ, không đo khả năng tổng quát hóa.} Thời gian huấn luyện trong Bảng 2 là thời
+  điểm chạm ngưỡng trên dữ liệu huấn luyện. Nhãn $Y_T$ là hàm tất định của toàn bộ quỹ đạo, nhưng mô hình chỉ
+  thấy lưới 1k, nên tồn tại một sàn sai số không khử được; sàn của \sigolr{} ở $T=1$ đã lớn hơn
+  $2\times10^{-6}$ (Mục~\ref{sec:yc3-floor}). Mạng chạm được ngưỡng tức là đã khớp tập huấn luyện dưới mức sàn
+  đó, tức quá khớp theo định nghĩa.
+\item \textbf{Ngưỡng trên một lô là biến ngẫu nhiên.} MSE của lô là trung bình $64$ bình phương sai số có đuôi
+  nặng; theo Mệnh đề~\ref{prop:mse-se}, độ lệch tương đối của nó vào cỡ $\sqrt{(\kappa-1)/64}$, nên một lô ``may
+  mắn'' có thể kích hoạt dừng sớm khi MSE trên toàn tập huấn luyện vẫn còn lớn hơn ngưỡng nhiều lần. Thời điểm
+  dừng vì thế dao động mạnh giữa các seed.
+\item \textbf{Ở chân trời dài, quá khớp nặng.} Khi $T=10$ thông tin cần thiết trải trên nhiều hằng số thời gian
+  hơn số đoạn $N=4$ nắm bắt được; mạng vẫn chạm ngưỡng trên tập huấn luyện nhưng sai số kiểm tra lớn gấp hàng
+  trăm lần (Bảng~\ref{tab:grid-T10}).
+\end{enumerate}
+Báo cáo này giữ đúng tiêu chí dừng của bài báo gốc để kết quả so sánh được, nhưng ghi lại cho mỗi lần chạy số bước,
+MSE trên toàn tập huấn luyện lúc dừng và việc có chạm ngưỡng hay không.
+
+\subsection{Đối chiếu bài báo gốc với mã nguồn công khai}
+\label{sec:yc3}
+
+Mã nguồn đi kèm bài báo gốc nằm ở kho \url{github.com/logsigRNN/learn_sde}, thư mục \texttt{sde\_learning}. Phần đối chiếu
+dưới đây đọc trực tiếp các tệp \texttt{SDEdataSimulation.py}, \texttt{train\_logsig\_rnn.py}, \texttt{LSTM\_Learning\_Lib.py},
+\texttt{FeatureSetCalculation\_Lib.py}, sổ tay \texttt{SDE\_learning\_example.ipynb}, lịch sử commit của kho, và Mục 5.1
+của bài báo gốc (bản arXiv v2). Kho có $42$ commit, commit đầu ngày 20/09/2019 (giữa bản arXiv v1 ngày 22/08/2019 và v2 ngày
+22/09/2019), commit cuối ngày 16/11/2020; các tệp mô phỏng SDE được tải lên lần đầu ở commit \texttt{7b53bd2}
+(20/09/2019) và thay mới vào 15--16/11/2020.
+
+\subsubsection{Tính minh bạch của số liệu Bảng 2}
+\label{sec:yc3-transparency}
+
+\begin{itemize}
+\item \textbf{Một lần chạy, $200$ mẫu kiểm tra.} Sai số kiểm tra là giá trị trả về của \texttt{model.test\_on\_batch} trên
+  tập kiểm tra gồm $200$ mẫu cuối của $2.200$ mẫu mô phỏng; mỗi lần gọi chương trình cho đúng một con số, không có vòng
+  lặp qua nhiều seed hay phép lấy trung bình. Văn bản bài báo gốc lại ghi $2.000$ mẫu chia $80\%/20\%$.
+\item \textbf{Không cố định seed.} Không tệp nào gọi \texttt{np.random.seed} hay đặt seed cho TensorFlow (thư viện
+  \texttt{random} được nhập nhưng không dùng để đặt seed), ở cả bản 2019 lẫn bản 2020.
+\item \textbf{Không lưu kết quả gốc.} Các thư mục \texttt{results/} và \texttt{data/} chỉ chứa \texttt{\_\_init\_\_.py}; không có
+  tệp log, dữ liệu hay con số nào của Bảng 2.
+\item \textbf{Một điểm rò rỉ nhỏ.} Lô huấn luyện được rút bằng \texttt{np.random.random\_integers(0, no\_of\_samples - test\_len, batch\_size)}.
+  Cận trên của hàm này được tính cả, nên chỉ số $2.000$ (mẫu kiểm tra đầu tiên) có thể lọt vào lô huấn luyện.
+\end{itemize}
+
+Vì không có seed và không có kết quả gốc, con số của Bảng 2 không thể tái tạo chính xác; cách kiểm chứng khả dĩ duy
+nhất là ước lượng \emph{xác suất để một lần chạy theo đúng quy trình đó cho ra con số như bài báo gốc}. Với \sigolr{} xác suất
+này ước lượng được trọn vẹn, vì mô hình tất định: mọi dao động chỉ đến từ bộ dữ liệu
+(Mục~\ref{sec:yc3-floor}, Bảng~\ref{tab:olr400}).
+
+\subsubsection{Các sai khác kỹ thuật giữa bài báo gốc và mã nguồn}
+\label{sec:yc3-diff}
+
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu Mục 5.1 của bài báo với mã nguồn công khai (bản tải lên năm 2019 và bản hiện tại năm 2020).}
+\label{tab:paper-vs-code}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Hạng mục & Bài báo (Mục 5.1) & Mã 2019 (\texttt{7b53bd2}) & Mã 2020 (nhánh chính) \\
+\midrule
+Nghĩa tích phân & Stratonovich & Milstein với số hạng $\tfrac12Y(\Delta B^2-\Delta t)$, tức dạng Itô & như bản 2019 \\
+Chân trời, lưới & $T=10$, bước $T/50.000$ & $T=1$, $1.001$ điểm & $T=10$, $50.001$ điểm \\
+Số mẫu, chia & $2.000$, $80\%/20\%$ & $2.200$, $200$ mẫu cuối để kiểm tra & như bản 2019 \\
+Mạng & ``RNN'', không ghi số nơ-ron & --- (chưa có tệp huấn luyện) & LSTM $64$ nơ-ron $\to$ Dense(1) \\
+Đặc trưng Logsig & $(4,8)$: $N=4$, bậc $4$ & --- & Log-signature mỗi đoạn \emph{cộng} giá trị $W$ đầu đoạn ($9$ chiều ở bậc $4$); mặc định $N=8$ \\
+Dừng & mất mát $2\times10^{-6}$ trước $25$k ``epoch'' & --- & MSE của lô $<0{,}001/512$, tối đa $8\times10^6$ bước \\
+Dữ liệu khuyết & bỏ ngẫu nhiên $5\%$ điểm của lưới 1k & không có mã & không có mã; \rnnz{} đọc nguyên quỹ đạo \\
+Nhiễu điều khiển & chuyển động Brown & Brown khi \texttt{hurst}$=0{,}5$ & mặc định \texttt{hurst}$=0{,}25$ (fBM) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Đối chiếu xác nhận ba sai khác căn bản, kèm hai hiệu chỉnh. (1) \emph{Phương trình}: mã sinh nhãn theo
+nghĩa Itô ở mọi phiên bản; theo Mệnh đề~\ref{prop:ito-strat}, đó là phương trình Stratonovich với hệ số kéo $-\pi-\tfrac12$
+thay vì $-\pi$. (2) \emph{Chân trời}: bản mã được công bố cùng thời điểm bài báo đặt cứng $T=1$ trên $1.001$ điểm; mô tả
+$T=10$, $50.000$ bước chỉ khớp với mã sau lần thay tệp tháng 11/2020. (3) \emph{Kiến trúc}: mã dùng LSTM $64$ nơ-ron với
+đặc trưng ghép thêm giá trị đầu đoạn; tuy nhiên bài báo (bản v2) \emph{không} ghi số nơ-ron của mạng, nên không thể nói mã
+khác bài báo về con số này, chỉ có thể nói bài báo thiếu thông tin. Ngoài ra kho không chứa mã cho thí nghiệm dữ liệu
+khuyết, nên cách \rnnz{} nhận dữ liệu khuyết trong Bảng 2 không kiểm chứng được từ mã.
+
+\subsection{Sàn sai số của \sigolr{}}
+\label{sec:yc3-floor}
+
+\sigolr{} là bình phương tối thiểu trên $62$ tọa độ (kể cả hằng số) của signature toàn cục bậc 5. Nếu $\beta^*$ là nghiệm
+của bài toán dân số $\min_\beta\E(Y-\beta^\top S)^2$ thì sai số kiểm tra của nghiệm mẫu phân tích thành
+\[
+  \E\big(Y-\widehat\beta^\top S\big)^2=\underbrace{\E\big(Y-\beta^{*\top}S\big)^2}_{\text{sàn (độ chệch của hàm tuyến tính bậc 5)}}
+  +\underbrace{\E\big((\widehat\beta-\beta^*)^\top S\big)^2}_{\text{phương sai ước lượng, giảm theo }n},
+\]
+vì phần dư dân số trực giao với mọi tọa độ của $S$. Thành phần thứ nhất là giới hạn khi $n\to\infty$ và không phụ thuộc
+seed hay cách huấn luyện: ước lượng nó trên mẫu rất lớn cho một mốc so sánh khách quan với số $3{,}69$ (lưới 1k) và
+$2{,}25$ (lưới $50$k) của bài báo gốc.
+
+\exphead{Mục tiêu} Kiểm chứng sàn sai số của \sigolr{} tại $T=1$ và $T=10$, với cả hai quy ước nhãn, và đo phân phối của MSE kiểm tra
+trong một lần chạy đơn lẻ.
+
+\exphead{Thiết lập} Mẫu lớn: $20.000$ quỹ đạo ở $T=1$ và $10.000$ quỹ đạo ở $T=10$ (lưới 1k, Milstein $50$k bước, seed riêng cho
+từng lô), chia $80/20$; nhãn (S) và (I) từ cùng quỹ đạo; độ hội tụ theo cỡ mẫu huấn luyện $n$. Phân phối một lần chạy:
+\olrN{} bộ dữ liệu độc lập, mỗi bộ $2.200$ quỹ đạo $T=1$ như mã của tác giả, chia $2.000/200$ (như mã) hoặc $1.600/400$ (như
+bài báo gốc), signature trên lưới 1k và trên lưới $50$k.
+
+\exphead{Kết quả} Bảng~\ref{tab:floor}, \ref{tab:floor-conv}, \ref{tab:olr400}, Hình~\ref{fig:olr400}. Sàn trên mẫu lớn: $10{,}3$ (S) và $7{,}2$ (I) ở
+$T=1$; $3.621$ (S) và $2.344$ (I) ở $T=10$, tức gấp khoảng $1.000$ và $635$ lần số $3{,}69$ của bài báo gốc. Ở $T=1$ sai số vẫn giảm chậm theo cỡ mẫu
+($47{,}7\to26{,}6\to10{,}3$ khi $n=400\to1.600\to16.000$, nhãn (S)); $1\%$ mẫu có sai số lớn nhất chiếm $39\%$ tổng bình phương sai số. Trên \olrN{} bộ dữ
+liệu (một lần chạy, chia $2.000/200$ như mã): nhãn (S) có trung vị $7{,}09$, khoảng $95\%$ là $[3{,}9;\,32{,}8]$, $\Pr(\le3{,}69)=1{,}5\%$; nhãn (I) có trung vị
+$5{,}29$, khoảng $[3{,}1;\,22{,}2]$, $\Pr(\le3{,}69)=11{,}7\%$ và $\Pr(\le3{,}75)=14{,}2\%$. Không bộ nào đạt $2{,}25$, kể cả khi tính signature trên lưới
+$50$k (trung vị $7{,}07$, gần như trùng lưới 1k).
+
+\exphead{Phân tích} (1) \emph{Chân trời}: ở $T=10$ sàn của \sigolr{} bậc 5 cao hơn số của bài báo gốc ba bậc độ lớn, dù dữ liệu lưới 1k vẫn chứa gần đủ thông tin
+(sàn thông tin $0{,}63$, Bảng~\ref{tab:bayes-t10}); dòng \sigolr{} của Bảng 2 vì vậy không thể sinh ở $T=10$ mà khớp với $T=1$, đúng thiết lập của bản
+mã năm 2019. (2) \emph{Nhãn}: ở $T=1$, con số $3{,}69$ nằm ở đuôi dưới của phân phối một lần chạy. Với đúng quy trình của mã (nhãn Itô, $2.000/200$),
+khoảng một lần trong bảy hay tám lần chạy cho kết quả như vậy; với nhãn Stratonovich như bài báo gốc viết, chỉ khoảng một lần trong $70$. (3) \emph{Lưới
+$50$k}: lưới mịn không cải thiện \sigolr{} (trung vị $7{,}07$ so với $7{,}09$), phù hợp phân tích thông tin (lưới 1k đã đủ thông tin, sai số còn lại là độ
+chệch của phép cắt bậc 5), nên con số $2{,}25$ không tái tạo được bằng cấu hình nào của mã. (4) \emph{Đuôi nặng}: trung bình qua các bộ dữ liệu
+($13{,}3$) lớn gần gấp đôi trung vị, và sàn trên mẫu lớn ($10{,}3$) cao hơn kết quả điển hình trên $200$ mẫu: một tập kiểm tra nhỏ thường không chứa các
+quỹ đạo cực đoan, nên một con số đơn lẻ vừa dao động mạnh (hai đầu khoảng $95\%$ cách nhau tám lần) vừa có xu hướng đánh giá thấp sai số thật. (5) Sàn
+này là của \emph{bậc 5}, không phải của phương pháp: tăng bậc lên $7$--$8$ giảm sai số khoảng $100$ lần (Mục~\ref{sec:yc4-u}).
+
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Sàn sai số của \sigolr{} trên mẫu lớn (MSE $\times10^{-6}$). Cột cuối: tỷ trọng của $1\%$ mẫu kiểm tra có sai số lớn nhất
+trong tổng bình phương sai số.}
+\label{tab:floor}
+\input{tables/floor}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{MSE kiểm tra của \sigolr{} theo cỡ mẫu huấn luyện $n$ (cùng tập kiểm tra của mẫu lớn).}
+\label{tab:floor-conv}
+\input{tables/floor_conv}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Phân phối MSE kiểm tra của \emph{một lần chạy} \sigolr{} trên \olrN{} bộ dữ liệu độc lập ($T=1$, $\times10^{-6}$).}
+\label{tab:olr400}
+\input{tables/olr400}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/olr400.pdf}
+\caption{Biểu đồ tần suất (trục hoành theo thang log) của MSE kiểm tra một lần chạy \sigolr{}, lưới 1k, chia $2.000/200$; đường
+đứt là số của bài báo gốc.}
+\label{fig:olr400}
+\end{figure}
+
+\subsection{Hệ quả cho thiết kế thực nghiệm}
+\label{sec:limitations}
+
+Thực nghiệm tái lập ban đầu có ba hạn chế: chỉ dùng một seed, mô hình chuỗi thô chỉ đọc $50$ bước, và dữ liệu khuyết được điền bằng $0$.
+Các phân tích ở trên cho thấy cả ba đều có thể làm sai lệch kết luận, nên những mục sau dùng thiết kế thay thế như sau.
+\begin{enumerate}
+\item \emph{Độ tin cậy thống kê}: mọi cấu hình mạng được chạy trên nhiều seed với cùng dữ liệu và so sánh bằng kiểm định $t$ bắt cặp
+  (Mục~\ref{sec:protocol}).
+\item \emph{Số bước đọc của mô hình chuỗi thô}: $K=50$ được giữ làm mặc định, nhưng số bước được quét đầy đủ để tách ảnh hưởng của độ dài
+  chuỗi khỏi ảnh hưởng của đặc trưng (Mục~\ref{sec:steps}).
+\item \emph{Phép điền}: gán $0$ chỉ được giữ làm trường hợp đối chứng; cơ chế khiến nó làm sai lệch đặc trưng signature được phân tích ở
+  Mục~\ref{sec:lim-zero}, và các phép điền được so sánh có hệ thống ở Mục~\ref{sec:yc1-impute}.
+\end{enumerate}

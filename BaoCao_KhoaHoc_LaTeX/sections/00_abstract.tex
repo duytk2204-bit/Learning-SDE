@@ -1,0 +1,20 @@
+% Tóm tắt nội dung và từ khóa
+\begin{abstract}
+\noindent Báo cáo kiểm chứng độc lập công trình \emph{Learning Stochastic Differential Equations Using RNN with Log
+Signature Features} (Liao, Lyons, Yang, Ni, 2019), vốn dự báo giá trị cuối của nghiệm một phương trình vi phân ngẫu nhiên
+bằng mạng hồi quy đọc chuỗi log-signature của quỹ đạo điều khiển, và phân tích độ bền của các mô hình signature trước dữ
+liệu khuyết và nhiễu đo. Lý thuyết được trình bày lại kèm chứng minh; thí nghiệm được lặp lại với nhiều seed.
+
+Các số liệu công bố không tái lập được: sai số của ba mô hình signature gấp $2$--$5$ lần, và \logsigrnn{} không phải mô
+hình tốt nhất. Sàn sai số của \sigolr{} là độ chệch của phép cắt bậc: nâng bậc cắt làm sai số giảm khoảng $100$ lần. Khả
+năng chịu dữ liệu khuyết là tính chất của phép điền: với nội suy tuyến tính, sai số hầu như không đổi tới $50$--$70\%$
+khuyết, còn phép gán $0$ làm sai số của các mô hình signature tăng $14$--$234$ lần. Mất điểm cuối giải thích
+$88$--$106\%$ mức suy giảm khi điểm cuối có thể khuyết; MNAR là cơ chế khuyết duy nhất gây hại. Lợi thế lớn của signature
+trong công trình gốc đến từ việc mô hình chuỗi thô đọc chuỗi quá dài: LSTM đọc chuỗi ngắn chỉ kém \sigrnn{} khoảng $20\%$.
+Nhiễu đo bên trong quỹ đạo khử được bằng làm trơn Kalman--RTS.
+
+Do đó, so sánh mô hình cần dựa trên nhiều seed, dữ liệu khuyết nên được điền bằng nội suy tuyến tính, và điểm cuối cần
+được quan sát chính xác.
+\end{abstract}
+
+\keywords{phương trình vi phân ngẫu nhiên; signature; log-signature; mạng nơ-ron hồi quy; dữ liệu khuyết; nhiễu đo; tính tái lập}

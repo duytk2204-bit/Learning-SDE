@@ -1,0 +1,11 @@
+signature distance (cm), percentiles [5, 25, 50, 75, 95]
+  consecutive training sessions              [0.15, 0.25, 0.38, 0.69, 1.84]  below 0.35 cm: 43%
+  training session -> nearest other          [0.11, 0.15, 0.21, 0.33, 0.65]  below 0.35 cm: 76%
+  training session -> nearest > 40 ids away  [0.3, 0.48, 0.66, 0.95, 2.07]  below 0.35 cm: 10%
+  validation session -> nearest training     [0.54, 0.79, 1.02, 1.24, 1.7]  below 0.35 cm: 1%
+  two random training sessions               [0.69, 1.36, 2.17, 2.88, 4.58]  below 0.35 cm: 1%
+the 25 largest jumps between consecutive training sessions are at ids: [21, 41, 61, 81, 86, 87, 101, 141, 161, 177, 178, 221, 233, 234, 241, 246, 251, 291, 295, 311, 332, 376, 391, 401, 403]
+  'last': test -> nearest training           [0.41, 0.56, 0.79, 1.62, 2.17]  below 0.35 cm: 3%
+  'last': training -> nearest other training [0.12, 0.15, 0.21, 0.35, 0.68]  below 0.35 cm: 75%
+  'interleaved': test -> nearest training    [0.12, 0.16, 0.22, 0.35, 0.67]  below 0.35 cm: 74%
+  first third -> nearest in the other two    [0.18, 0.44, 0.66, 0.89, 1.32]  below 0.35 cm: 14%

@@ -1,0 +1,14 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Mô hình chuỗi thô & MSE & chia \sigolr{} & chia \sigrnn{} & chia \logsigrnn{} \\
+\midrule
+\rnnz{} (50 bước) & 76,89 & 10,8 & 11,3 & 7,3 \\
+\lstmz{} (50 bước) & 8,39 & 1,2 & 1,2 & 0,8 \\
+\rnnz{} (1.000 bước) & 6.569,04 & 919,8 & 966,8 & 627,0 \\
+\lstmz{} (1.000 bước) & 12,20 & 1,7 & 1,8 & 1,2 \\
+\rnnz{} ($K^*=50$) & 76,89 & 10,8 & 11,3 & 7,3 \\
+\lstmz{} ($K^*=50$) & 8,39 & 1,2 & 1,2 & 0,8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

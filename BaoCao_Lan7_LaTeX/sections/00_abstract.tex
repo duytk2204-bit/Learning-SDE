@@ -1,0 +1,23 @@
+\begin{abstract}
+\noindent Báo cáo tổng hợp lời giải cho toàn bộ các câu hỏi lý thuyết và yêu cầu thực nghiệm từ Lần 2 đến Lần 7 của chuỗi seminar về công trình
+\emph{Learning Stochastic Differential Equations Using RNN with Log Signature Features} (Liao, Lyons, Yang, Ni, 2019). Phần lý thuyết được viết lại
+kèm chứng minh: nghiệm đóng và mô men của nghiệm, quan hệ Itô -- Stratonovich, các tính chất của Signature và Log-signature, hạng $2^m$ của ma trận
+đặc trưng, tương đương giữa bỏ điểm và nội suy tuyến tính, cơ chế xung nhọn, tính tối ưu của cầu Brown, công thức sai số do mất điểm cuối, cấu trúc
+đa thức theo mức nhiễu, hoán tử Lie trong phản ví dụ và điều kiện bậc $m\ge3$ cho quỹ đạo khứ hồi; chương mở rộng tổng quát hóa công thức mất điểm
+cuối và lượng thông tin mất trên một khoảng trống cho phương trình bất kỳ, với một và hai nhiễu. Mọi thí nghiệm được thiết lập lại từ đầu trên
+một repo duy nhất và chạy trên Google Colab (GPU T4 và các máy chỉ có CPU), mỗi cấu hình mạng với $5$ seed ($3$ seed cho hai mô hình chuỗi
+thô trong bốn thí nghiệm phụ), trình bày theo khung Bài toán -- Thiết lập -- Kết quả -- Phân tích.
+
+Kết quả chính. (i) Các con số của Bảng 2 không tái lập được: sai số của ba mô hình Signature gấp $2$--$5$ lần số công bố, và trên \olrN{} bộ dữ liệu
+độc lập chỉ $0{,}5\%$ số lần chạy \sigolr{} đạt mức $3{,}69$ của bài báo; \logsigrnn{} không phải mô hình tốt nhất, chủ yếu do quy tắc dừng theo MSE
+của một lô. (ii) Sàn sai số của \sigolr{} là độ chệch của phép cắt bậc $5$: bậc $7$--$8$ giảm sai số khoảng $100$ lần. (iii) Khả năng chịu dữ liệu
+khuyết là tính chất của cách điền: với nội suy tuyến tính hay LOCF, cả năm mô hình giữ nguyên sai số tới $50$--$70\%$ khuyết, còn phép gán $0$ làm các
+mô hình Signature hỏng $14$--$234$ lần; ngưỡng biên độ sai số điền $s^*\approx0{,}2$--$0{,}45$ được dự báo bằng một quy tắc bậc hai. (iv) Điểm cuối
+quyết định: mất $W_T$ tốn $\E[Y_T^2]\,\delta\,r/(1-r)$, khớp rủi ro Bayes và giải thích $88$--$106\%$ mức suy giảm; MNAR là cơ chế khuyết duy nhất gây
+hại ($24$--$40$ lần). (v) Lợi thế lớn của Signature trong bài báo đến từ việc mạng hồi quy đọc $1.000$ bước; LSTM đọc khoảng $50$ bước chỉ kém \sigrnn{}
+khoảng $20\%$. (vi) Số đoạn và bậc cắt phải chọn theo hằng số thời gian của nghiệm: cấu hình $(N,m)=(4,4)$ đúng ở $T=1$ nhưng hỏng ở $T=10$. (vii) Ước
+lượng mù và làm trơn Kalman -- RTS khử được nhiễu bên trong quỹ đạo; phần sai số còn lại nằm ở điểm cuối và giảm mạnh khi đo lặp điểm cuối.
+(viii) Lặp lại bộ thí nghiệm trên tám phương trình khác ($1.444$ lần huấn luyện) cho thấy các kết luận về dữ liệu khuyết là tính chất chung của phương pháp
+(mất điểm cuối tốn $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ ở mọi phương trình), còn thứ hạng mô hình và cấu hình $(N,m)$ phải đọc theo thang thời gian
+$\lambda T$: cấu hình $(4,4)$ của bài báo gây hại từ $T\approx5$, và với hai nhiễu không giao hoán sàn thông tin chỉ giảm theo $K^{-1}$.
+\end{abstract}

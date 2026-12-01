@@ -1,0 +1,8 @@
+sessions: 393, precise 175, slot-like 204, other 14
+gestures: precise 3468, slot-like 3919; 40 epochs
+A  all sessions, last third held out: train 5100 gestures / test 2561 -> train acc 0.941, test acc 0.496 (best over epochs 0.496)
+B  precise sessions only, last third of them held out: train 2316 gestures / test 1152 -> train acc 0.956, test acc 0.480 (best over epochs 0.480)
+C  train on the first two thirds of the precise sessions, test on slot-like sessions: train 2316 gestures / test 3919 -> train acc 0.956, test acc 0.456 (best over epochs 0.456)
+D  slot-like sessions only, last third of them held out: train 2591 gestures / test 1328 -> train acc 0.922, test acc 0.531 (best over epochs 0.531)
+E  every third session held out (interleaved along the identifiers): train 5128 gestures / test 2533 -> train acc 0.919, test acc 0.810 (best over epochs 0.810)
+F  random third of the gestures held out (gestures of one session on both sides): train 5108 gestures / test 2553 -> train acc 0.926, test acc 0.802 (best over epochs 0.802)

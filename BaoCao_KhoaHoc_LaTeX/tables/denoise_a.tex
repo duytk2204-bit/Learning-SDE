@@ -1,0 +1,31 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrr}
+\toprule
+$s$ & Cách xử lý & $\hat s$ & \sigolr{} & \sigrnn{} & \logsigrnn{} \\
+\midrule
+0,03 & Không lọc & -- & 7,14 & 7,50 $\pm$ 1,75 & 10,25 $\pm$ 0,86 \\
+0,03 & Bỏ giá trị điền, nối thẳng lại & -- & 7,21 & 7,73 $\pm$ 2,02 & 10,67 $\pm$ 1,42 \\
+0,03 & Kalman--RTS ($\hat s$ ước lượng) & 0,0300 & 7,16 & 7,55 $\pm$ 1,88 & 10,65 $\pm$ 1,45 \\
+0,03 & Hampel (tự dò vị trí) & -- & 7,12 & 7,20 $\pm$ 1,72 & 10,21 $\pm$ 0,84 \\
+0,03 & Trung bình trượt 5 điểm & -- & 17,59 & 13,00 $\pm$ 0,46 & 14,54 $\pm$ 2,43 \\
+\midrule
+0,10 & Không lọc & -- & 7,24 & 8,28 $\pm$ 1,57 & 10,84 $\pm$ 1,96 \\
+0,10 & Bỏ giá trị điền, nối thẳng lại & -- & 7,21 & 7,73 $\pm$ 2,02 & 10,67 $\pm$ 1,42 \\
+0,10 & Kalman--RTS ($\hat s$ ước lượng) & 0,1001 & 7,20 & 7,70 $\pm$ 1,98 & 10,68 $\pm$ 1,43 \\
+0,10 & Hampel (tự dò vị trí) & -- & 6,99 & 7,45 $\pm$ 1,84 & 10,85 $\pm$ 2,09 \\
+0,10 & Trung bình trượt 5 điểm & -- & 25,74 & 21,80 $\pm$ 1,39 & 22,95 $\pm$ 0,90 \\
+\midrule
+0,30 & Không lọc & -- & 8,60 & 7,20 $\pm$ 1,98 & 9,15 $\pm$ 1,09 \\
+0,30 & Bỏ giá trị điền, nối thẳng lại & -- & 7,21 & 7,73 $\pm$ 2,02 & 10,67 $\pm$ 1,42 \\
+0,30 & Kalman--RTS ($\hat s$ ước lượng) & 0,3003 & 7,21 & 7,72 $\pm$ 2,01 & 10,68 $\pm$ 1,42 \\
+0,30 & Hampel (tự dò vị trí) & -- & 6,91 & 7,60 $\pm$ 0,24 & 10,61 $\pm$ 2,08 \\
+0,30 & Trung bình trượt 5 điểm & -- & 99,64 & 125,46 $\pm$ 13,22 & 106,89 $\pm$ 3,93 \\
+\midrule
+1,00 & Không lọc & -- & 32,47 & 41,28 $\pm$ 3,88 & 27,91 $\pm$ 2,89 \\
+1,00 & Bỏ giá trị điền, nối thẳng lại & -- & 7,21 & 7,73 $\pm$ 2,02 & 10,67 $\pm$ 1,42 \\
+1,00 & Kalman--RTS ($\hat s$ ước lượng) & 1,0009 & 7,21 & 7,72 $\pm$ 2,02 & 10,67 $\pm$ 1,42 \\
+1,00 & Hampel (tự dò vị trí) & -- & 9,45 & 7,03 $\pm$ 1,04 & 11,54 $\pm$ 2,98 \\
+1,00 & Trung bình trượt 5 điểm & -- & 769,11 & 1.335,54 $\pm$ 118,54 & 1.052,43 $\pm$ 109,06 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

@@ -1,0 +1,6 @@
+# Table 3 -- "PT + LSTM": Path Transformation Layers followed by the LSTM, without the
+# Log-Signature Layer (the LSTM runs on the 68 embedded frames).
+_base_: pt_logsig_lstm.yaml
+
+model:
+  name: pt_rnn

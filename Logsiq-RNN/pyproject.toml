@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logsig-rnn"
+version = "0.1.0"
+description = "PyTorch re-implementation of 'Learning stochastic differential equations using RNN with log signature features' (Liao, Lyons, Yang, Ni - arXiv:1908.08286)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "pyyaml>=6.0",
+    "matplotlib>=3.6",
+    "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+# Only used by the optional cross-check test against the library the authors used.
+check = ["iisignature"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

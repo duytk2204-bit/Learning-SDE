@@ -1,0 +1,4 @@
+[07:57:00] target figures | device cuda | {'python': '3.13.16', 'torch': '2.14.1+cu130', 'numpy': '2.4.6', 'cuda': True, 'gpu': 'Tesla T4'}
+[07:57:01] pen-digits: 7494 training / 3498 test trajectories, length 9..185; 8-point test set (3498, 8, 2)
+[07:57:03] Figure 2: sample 47 (digit 2), invariance check {'no reparametrization': {'n_points': 430, 'max_abs_diff_signature_deg4': 5.551115123125783e-16, 'max_abs_diff_logsignature_deg4': 6.661338147750939e-16}, '$\\lambda(x) = x^2$': {'n_points': 430, 'max_abs_diff_signature_deg4': 6.661338147750939e-16, 'max_abs_diff_logsignature_deg4': 4.440892098500626e-16}, '$\\lambda(x) = -x^2 + 2x$': {'n_points': 430, 'max_abs_diff_signature_deg4': 6.661338147750939e-16, 'max_abs_diff_logsignature_deg4': 5.551115123125783e-16}}
+[07:57:04] Figures 4-6: sample 10 (digit 9, length 53); max mean-abs-relative error: signature 0.0580, log-signature 0.0390 (paper: 'no more than 6%')

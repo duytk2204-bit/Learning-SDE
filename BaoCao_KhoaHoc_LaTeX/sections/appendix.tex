@@ -1,0 +1,164 @@
+% =======================================================================================
+\section{Mã nguồn, lệnh chạy lại và tài nguyên tính toán}
+\label{app:code}
+% =======================================================================================
+
+\subsection{Cấu trúc phần mã mở rộng}
+
+Toàn bộ phần mở rộng nằm trong gói \texttt{src/logsig\_rnn/seminar} và tệp lệnh \texttt{scripts/seminar.py} của kho mã nguồn \texttt{Logsiq-RNN}; không tệp
+nào có sẵn của kho mã nguồn bị sửa. Bộ mô phỏng, signature/log-signature, \sigolr{}, lớp mạng hồi quy và vòng huấn luyện được gọi lại từ kho mã nguồn.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\ttfamily}l X}
+\toprule
+\normalfont Tệp & Vai trò \\
+\midrule
+data.py & mô phỏng đồng thời nhãn (S) và (I) trên cùng quỹ đạo (trùng từng bit với bộ mô phỏng của kho mã nguồn), bộ dữ liệu $D_{\text{main}}$ có
+  bộ nhớ đệm, mẫu lớn theo lô, mô men lý thuyết của $Y_T$ \\
+missing.py & mặt nạ MCAR, MAR, khối, MNAR bão hòa; tùy chọn giữ hay có thể mất điểm cuối; seed tất định theo mô tả biến thể \\
+impute.py & mười một phép điền (gán $0$ hai kiểu, trung bình, trung vị, LOCF, điểm gần nhất, tuyến tính, đa thức bậc 2--3, PCHIP, spline) \\
+noise.py & sai số điền, nhiễu đo trắng, ước lượng mù $(\hat q,\hat s)$, Kalman -- RTS, Hampel, trung bình trượt \\
+features.py & đầu vào chuỗi thô, chuỗi signature/log-signature theo đoạn, signature toàn cục, diện tích Lévy, các đại lượng biến dạng \\
+models.py & cấu hình năm mô hình và hàm huấn luyện -- đánh giá (kể cả đánh giá đóng băng trên các tập kiểm tra phụ) \\
+variants.py & dựng một biến thể dữ liệu: nhiễu $\to$ mặt nạ $\to$ điền hoặc sai số điền $\to$ xử lý \\
+runner.py & lưu từng seed ngay khi xong (chạy lại chỉ huấn luyện phần còn thiếu), điều phối GPU và CPU song song \\
+stats.py & trung bình, độ lệch chuẩn, kiểm định $t$ bắt cặp, hiệu chỉnh Holm~\cite{holm1979}, ngưỡng $s^*$ \\
+ode.py & nghiệm đóng và sơ đồ Heun cho các đường điều khiển tất định (phản ví dụ) \\
+experiments\_train.py & danh sách các thí nghiệm huấn luyện và hàm tổng hợp kết quả \\
+experiments\_analytic.py & các thí nghiệm không cần huấn luyện mạng (tính chất signature, sàn \sigolr{}, bậc cắt, phản ví dụ, nội suy) \\
+experiments\_extra.py & hình học của sai số điền và của các cơ chế khuyết; sàn thông tin (rủi ro Bayes) bằng Monte Carlo lồng nhau với cầu Brown \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Lệnh chạy lại}
+
+Từ thư mục gốc của kho mã nguồn (môi trường của kho mã nguồn, GPU nếu có):
+\begin{verbatim}
+python scripts/seminar.py analytic baselines properties counterexample \
+       interpolation truncation olr_floor geometry bayes
+python scripts/seminar.py import-grid results/sde_grid/sde_grid.json
+python scripts/seminar.py train clean
+python scripts/seminar.py train imputation6 dose rate mechanism
+python scripts/seminar.py train steps denoise imputation9 grid
+python scripts/seminar.py summarize
+python scripts/seminar.py collect            # -> results/seminar
+\end{verbatim}
+Mỗi seed đã xong được lưu ngay dưới \texttt{outputs/seminar/runs}, nên một lệnh bị ngắt có thể chạy lại mà không mất phần đã huấn luyện;
+\texttt{--workers}, \texttt{--cpu-workers} chọn số tiến trình trên GPU và CPU. Để chia một thí nghiệm cho nhiều máy, \texttt{--models} và
+\texttt{--exclude} chọn phần việc của từng máy, \texttt{archive} đóng gói các seed đã xong, và tệp \texttt{outputs/seminar/inbox\_*.zip} được
+mọi lệnh \texttt{train} khôi phục trước khi chạy. Bảng và hình của báo cáo được sinh tự động:
+\begin{verbatim}
+python tools/build_assets.py --seminar <kho mã nguồn>/results/seminar \
+                              --base <kho mã nguồn>/results
+python tools/build_figures_extra.py --seminar <kho mã nguồn>/results/seminar \
+                              --base <kho mã nguồn>/results --out figures
+latexmk -xelatex main.tex
+\end{verbatim}
+
+\subsection{Tài nguyên tính toán}
+\label{app:compute}
+
+\paragraph{Máy và đơn vị tính toán.} Mọi thí nghiệm chạy trên Google Colab qua Colab CLI. Tài khoản thứ nhất dùng một máy GPU T4 cho các thí nghiệm
+giải tích (khoảng $2{,}2$ CU). Tài khoản thứ hai dùng một máy GPU T4 ($1{,}24$ CU/giờ) từ 00:39 tới 10:28 ngày 30/11/2026 ($9{,}8$ giờ, khoảng
+$12{,}2$ CU) cho chuỗi huấn luyện chính, với một tiến trình trên GPU và một tiến trình trên lõi CPU của chính máy đó; cùng bốn máy chỉ có CPU loại RAM
+cao ($8$ lõi, $0{,}26$ CU/giờ), tổng cộng khoảng $3{,}1$ giờ ($0{,}8$ CU). Hai phân tích hình học và sàn thông tin chạy trên CPU của máy cá nhân.
+Tổng cộng khoảng $15$ CU, trong ngân sách $25$ CU.
+
+\begin{table}[H]
+\centering\small
+\caption{Số lần huấn luyện của từng thí nghiệm và máy chạy. Một lần chạy dùng chung cho nhiều thí nghiệm được đếm ở mỗi thí nghiệm; hàng cuối đếm
+không trùng.}
+\label{tab:compute}
+\begin{tabularx}{\linewidth}{X r X}
+\toprule
+Thí nghiệm & Lần huấn luyện & Máy chạy \\
+\midrule
+Dữ liệu sạch (Mục~\ref{sec:initial}) & $31$ & T4 \\
+Sáu phép điền (Mục~\ref{sec:yc1-impute}) & $252$ & T4; $7$ seed chạy lại trên CPU \\
+Liều -- đáp ứng (Mục~\ref{sec:yc1-dose}) & $187$ & T4 \\
+Tỷ lệ khuyết, điểm cuối (Mục~\ref{sec:yc2-rate}, \ref{sec:endpoint}) & $238$ & T4 \\
+Cơ chế khuyết (Mục~\ref{sec:yc2-mechanism}) & $68$ & T4 \\
+Quét số bước $K$ (Mục~\ref{sec:q8}, \ref{sec:q12}, \ref{sec:q13}) & $190$ & T4 ($129$), CPU ($61$) \\
+Khử nhiễu (Mục~\ref{sec:q16}) & $319$ & T4 ($174$), CPU ($145$) \\
+Chín phép điền (Mục~\ref{sec:q4}) & $459$ & T4 ($153$, dùng chung với Mục~\ref{sec:yc1-impute} và~\ref{sec:yc2-rate}), CPU ($306$) \\
+Lưới $(N,m)$ (Mục~\ref{sec:yc4-grid}) & $196$ & CPU ($182$); $14$ ô dùng lại bản tái lập \\
+\midrule
+Tổng, không đếm trùng & $1.676$ & T4 ($961$), CPU ($701$), dùng lại ($14$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Thời gian thực: dữ liệu sạch $28$ phút và bước thứ nhất (sáu phép điền, liều -- đáp ứng, tỷ lệ khuyết, cơ chế khuyết) $5{,}7$ giờ trên T4; trên máy CPU
+$8$ lõi, $209$ lần huấn luyện mô hình signature của chín phép điền mất $9$ phút, lưới $(N,m)$ $31$ phút, $114$ lần huấn luyện mô hình chuỗi thô của chín phép điền
+$73$ phút. Một lần huấn luyện \rnnz{} đủ $25.000$ bước mất khoảng $95$ s trên GPU và $230$--$400$ s trên một lõi CPU; một lần huấn luyện mô hình signature
+dừng sớm chỉ mất $10$--$20$ s trên CPU.
+
+\paragraph{Sự cố và cách khôi phục.} Máy T4 của tài khoản thứ hai bị Colab thu hồi lúc 10:28 (sự kiện \texttt{session\_terminated} trong lịch sử phiên),
+trước khi kết quả cuối được tải về. Bản ghi đầy đủ của $157$ lần chạy (trong đó có mọi lần chạy trên dữ liệu sạch, nơi lưu các đánh giá đóng băng) đã được
+tải về trước đó. Với $804$ lần chạy khác, MSE kiểm tra, số bước và thời gian huấn luyện của từng seed vẫn còn trong nhật ký thí nghiệm (in ra sau mỗi
+cấu hình) và được dùng làm bản ghi; các đại lượng chỉ phụ thuộc biến thể dữ liệu (tỷ lệ khuyết thực, khoảng trống cuối, ước lượng mù $\hat s,\hat q$) được
+tính lại tất định từ mô tả của biến thể. $213$ seed không có trong nhật ký được chạy lại trên hai máy CPU với cùng mã và cùng seed. Hệ quả với số liệu của
+báo cáo chỉ là các ô MSE huấn luyện để trống trong Bảng~\ref{tab:steps-clean}. Tệp nhật ký, kịch bản khôi phục và các gói kết quả của máy CPU nằm trong
+\texttt{outputs/seminar\_recovery} và \texttt{outputs/colab\_cpu} của kho mã nguồn. Một cấu hình và seed chạy trên GPU hay CPU có thể cho kết quả hơi khác nhau
+do quỹ đạo tối ưu nhạy với sai số làm tròn; mọi khác biệt như vậy nằm trong phạm vi dao động theo seed.
+
+% =======================================================================================
+\section{Bảng ký hiệu}
+\label{app:notation}
+% =======================================================================================
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+Ký hiệu & Ý nghĩa \\
+\midrule
+$T$, $\delta$, $n$ & chân trời, bước lưới ($10^{-3}$ trên lưới 1k của $[0,1]$), số bước \\
+$X=(t,W)$ & đường đầu vào có kênh thời gian \\
+$Y_T$ & giá trị cuối của nghiệm phương trình~\eqref{eq:sde}; nhãn (S) Stratonovich, (I) Itô \\
+$\Sig^{\le M}$, $\LogSig^{\le M}$ & signature, log-signature cắt bậc $M$ (hay $m$) \\
+$N$, $\Delta u=T/N$ & số đoạn của Logsig-RNN/Sig-RNN và độ dài một đoạn \\
+$A_{12}$ & diện tích Lévy của đường $(t,W)$ \\
+$r$, $\mathcal M$ & tỷ lệ khuyết, tập chỉ số khuyết \\
+$e_k$, $s$ & sai số điền tại điểm $k$, độ lệch chuẩn của sai số điền (hay của nhiễu đo) \\
+$G$, $\overline g$ & số bước khuyết ở cuối quỹ đạo, giá trị trung bình thực tế \\
+$K$ & số bước mô hình chuỗi thô đọc \\
+$s^*$ & ngưỡng biên độ: MSE vượt mức sạch $10\%$ và vượt $2$ sai số chuẩn \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =======================================================================================
+\section{Đối chiếu với nội dung chuỗi seminar}
+\label{app:map}
+% =======================================================================================
+
+Báo cáo này được phát triển từ chuỗi seminar chuyên ngành (từ buổi thứ hai tới buổi thứ bảy) về bài báo gốc. Nội dung đã được tổ chức lại theo chủ đề;
+Bảng~\ref{tab:map} đối chiếu từng nhóm câu hỏi và yêu cầu của chuỗi seminar với mục tương ứng của báo cáo.
+
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu các nhóm câu hỏi của chuỗi seminar với các mục của báo cáo.}
+\label{tab:map}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.75cm} X >{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Câu hỏi & Nội dung & Mục báo cáo \\
+\midrule
+1.1--1.3 & Động cơ log-signature; bản chất bài toán; ba mức đầu ra & \ref{sec:motivation}, \ref{sec:problem}, \ref{sec:three-levels} \\
+2.1--2.4 & Giải tích số và học máy; Itô -- Stratonovich; bùng nổ số chiều; mô hình thay thế & \ref{sec:numerics-vs-ml}, \ref{sec:ito-strat}, \ref{sec:dimension}, \ref{sec:surrogate} \\
+3.1--3.4 & Đánh giá phương pháp luận của bài báo gốc & \ref{sec:critique} \\
+4.1 & Tái lập Bảng 1 và 2 tại $T=1$ & \ref{sec:initial} \\
+5.1--5.3 & Ba hạn chế cốt lõi & \ref{sec:limitations} \\
+6.1--6.4 & Yêu cầu 1: điền khuyết, xung nhọn, liều--đáp ứng & \ref{sec:yc1} \\
+7.1--7.3 & Yêu cầu 2: tỷ lệ khuyết, điểm cuối, cơ chế khuyết & \ref{sec:yc2} \\
+8.1--8.3 & Yêu cầu 3: đối chiếu bài báo và mã nguồn, sàn sai số \sigolr{} & \ref{sec:yc3} \\
+9.1--9.2 & Yêu cầu 4: bậc cắt $m$ và số đoạn $N$ & \ref{sec:yc4} \\
+10.1--10.3 & Yêu cầu 5: phản ví dụ, điểm nối, điều kiện biên & \ref{sec:yc5} \\
+11.1--11.7 & Nhóm 1: lý thuyết nội suy và điền khuyết & \ref{sec:group1} \\
+12.1--12.7 & Nhóm 2: mô hình chuỗi thô và số bước đọc & \ref{sec:group2} \\
+13.1--13.5 & Nhóm 3: nhiễu mù, cơ chế đa thức, điểm cuối & \ref{sec:group3} \\
+\bottomrule
+\end{tabularx}
+\end{table}

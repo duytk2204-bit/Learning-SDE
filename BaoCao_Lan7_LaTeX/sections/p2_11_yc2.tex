@@ -1,0 +1,220 @@
+% =======================================================================================
+\section{YC2: Tỷ lệ khuyết, vai trò của điểm cuối và cơ chế khuyết}
+\label{sec:yc2}
+% =======================================================================================
+
+\subsection{Ngưỡng tỷ lệ khuyết của từng mô hình}
+\label{sec:yc2-rate}
+
+\begin{formexp}
+\baitoan{Quét tỷ lệ khuyết $r$ từ $5\%$ tới $90\%$ (MCAR, điền tuyến tính) để tìm mức mà từng mô hình bắt đầu suy giảm,
+và so sánh hai chế độ quan sát điểm cuối.}
+\thietlap{$D_{\text{main}}$; $r\in\{5,10,20,30,50,70,90\}\%$; hai chế độ: (a) điểm cuối $t=T$ luôn được quan sát; (b) điểm cuối
+cũng có thể khuyết với xác suất $r$ như mọi điểm khác, khi đó các điểm sau quan sát cuối cùng được điền bằng giá trị
+quan sát cuối. Năm mô hình, $5$ seed ($3$ seed cho \rnnz{}, \lstmz{}), huấn luyện lại trên dữ liệu khuyết ($7\times2\times17=238$ lần
+huấn luyện). Thêm chế
+độ đóng băng: mô hình sạch được đánh giá trên tập kiểm tra khuyết.}
+\ketqua{Bảng~\ref{tab:rate-ab}, Bảng~\ref{tab:rate-frozen}, Hình~\ref{fig:rate}. \emph{Chế độ (a)}: ba mô hình Signature gần như phẳng
+từ $5\%$ tới $70\%$ khuyết (\sigolr{} $7{,}01$--$7{,}21$; \sigrnn{} $6{,}24$--$7{,}73$; \logsigrnn{} $9{,}97$--$10{,}92$), và ở $90\%$ chỉ \sigolr{}
+tăng rõ ($9{,}48$, tức $1{,}33\times$); \lstmz{} nằm trong $9{,}5$--$11{,}1$ ở mọi tỷ lệ; \rnnz{} dao động $66$--$172$. \emph{Chế độ (b)}: sai số
+tăng ngay từ $5\%$ và tăng nhanh theo $r$, tới $529$ (\sigolr{}), $825$ (\sigrnn{}), $696$ (\logsigrnn{}), $1.096$ (\lstmz{}) ở $90\%$.
+\emph{Đóng băng}: tới $70\%$, mô hình sạch đánh giá trên dữ liệu khuyết (a) tốt ngang hoặc hơn mô hình huấn luyện lại; ở $90\%$ huấn luyện lại
+mới có lợi cho \sigrnn{} ($7{,}18$ so với $9{,}11$) và \logsigrnn{} ($8{,}05$ so với $12{,}08$). Sàn thông tin của khuyết bên trong chỉ tăng
+$0{,}002$--$0{,}30\times10^{-6}$ khi $r\le70\%$ và $3{,}4\times10^{-6}$ ở $90\%$ (Bảng~\ref{tab:bayes-missing}).}
+\phantich{(1) Khi điểm cuối được giữ, \emph{không có ngưỡng tỷ lệ khuyết} nào trong khoảng $5$--$70\%$ cho ba mô hình Signature và \lstmz{}: mọi
+biến thiên nằm trong dao động theo seed. Điều này khớp với hai kết quả lý thuyết: khuyết MCAR bên trong gần như không làm mất thông tin về
+$Y_T$ (sàn thông tin tăng không đáng kể so với sai số ước lượng cỡ $7\times10^{-6}$), và với nội suy tuyến tính, Signature của đường đã điền chỉ
+lệch qua các số hạng kiểu diện tích Lévy, có phương sai $\tfrac{\delta^3}{12}\sum_gn_g(n_g^2-1)$ rất nhỏ khi các khoảng trống ngắn
+(Mệnh đề~\ref{prop:mechanism}(c)). Sai số còn lại của mô hình là sai số \emph{ước lượng} (hữu hạn mẫu, quy tắc dừng), không phải do thiếu dữ liệu.
+(2) Khi điểm cuối có thể mất, sai số tăng ngay từ $5\%$ với mọi mô hình; khác biệt giữa (a) và (b) gần như hoàn toàn do điểm cuối
+(Mục~\ref{sec:endpoint}, Mục~\ref{sec:q18}). Vì vậy câu hỏi ``mô hình chịu được bao nhiêu phần trăm khuyết'' không có nghĩa nếu không nói rõ
+điểm cuối có được quan sát hay không.
+(3) Mô hình đóng băng tốt ngang mô hình huấn luyện lại vì sau nội suy tuyến tính, dữ liệu khuyết gần như trùng dữ liệu sạch trong không gian đặc
+trưng; huấn luyện lại chỉ thêm dao động của quỹ đạo tối ưu. Chỉ khi $90\%$ điểm bị bỏ, các khoảng trống dài ($\overline g\approx10$ bước) mới làm
+đặc trưng lệch đủ để việc học lại trên dữ liệu khuyết có lợi.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MSE kiểm tra ($\times10^{-6}$, trung bình $5$ seed; $3$ seed với hai mô hình thô) theo tỷ lệ khuyết, điền tuyến tính. OLR $=$ \sigolr{}, Sig $=$
+\sigrnn{}, Logsig $=$ \logsigrnn{}.}
+\label{tab:rate-ab}
+\input{tables/rate_ab}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Chế độ (a), mô hình đóng băng so với huấn luyện lại: ``đóng băng / huấn luyện lại'' (MSE $\times10^{-6}$).}
+\label{tab:rate-frozen}
+\input{tables/rate_frozen}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/rate.pdf}
+\caption{MSE kiểm tra theo tỷ lệ khuyết: đường liền là chế độ (a), đường đứt là chế độ (b).}
+\label{fig:rate}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Sàn thông tin (Mục~\ref{sec:lim-steps}) của dữ liệu khuyết MCAR giữ điểm cuối ($\times10^{-6}$): lượng thông tin mất đi do
+khuyết bên trong quỹ đạo, với \emph{mọi} mô hình.}
+\label{tab:bayes-missing}
+\input{tables/bayes_missing}
+\end{table}
+
+\subsection{Phân nhánh sai số khi mất điểm cuối}
+\label{sec:endpoint}
+
+\begin{proposition}[Sai số do mất điểm cuối]\label{prop:endpoint}
+Giả sử mỗi điểm của lưới (kể cả điểm cuối) khuyết độc lập với xác suất $r$, và gọi $G$ là số bước lưới giữa quan sát
+cuối cùng và $T$. Khi đó
+\[
+  \Pr(G\ge g)=r^g,\qquad \E G=\frac{r}{1-r},
+\]
+và mức tăng của rủi ro Bayes (sai số nhỏ nhất mà \emph{bất kỳ} bộ dự báo nào dựa trên dữ liệu quan sát đạt được) do
+không biết đoạn cuối, xấp xỉ bậc nhất theo $\delta$, là
+\[
+  \Delta R\;\approx\;\E[Y_T^2]\;\delta\;\E G\;=\;\E[Y_T^2]\,\delta\,\frac{r}{1-r}.
+\]
+\end{proposition}
+\begin{proof}
+Điểm cuối và $g-1$ điểm liền trước cùng khuyết với xác suất $r^g$, nên
+\[
+  \E G=\sum_{g\ge1}\Pr(G\ge g)=\sum_{g\ge1}r^g=\frac{r}{1-r}.
+\]
+Đặt $h=G\delta$. Từ nghiệm đóng~\eqref{eq:closed-form},
+\[
+  Y_T=e^{-\pi h+\xi}\Big(Y_{T-h}+\int_{T-h}^{T}e^{\pi(s-T+h)-(W_s-W_{T-h})}\sin(\pi s)\dd s\Big),\qquad
+  \xi=W_T-W_{T-h}\sim\mathcal N(0,h),
+\]
+với $\xi$ và đoạn quỹ đạo trên $[T-h,T]$ độc lập với mọi thông tin trước $T-h$. Tích phân có độ lớn $O(h)$, nên
+$\Var(Y_T\mid\mathcal F_{T-h})=Y_{T-h}^2\,e^{-2\pi h}\Var(e^{\xi})+O(h^{3/2})=Y_{T-h}^2\,h+O(h^{3/2})$ vì
+$\Var(e^\xi)=e^h(e^h-1)=h+O(h^2)$. Lấy kỳ vọng và dùng $\E Y_{T-h}^2=\E Y_T^2+O(h)$, với $G$ độc lập với quỹ đạo (MCAR),
+được $\Delta R\approx\E[Y_T^2]\,\delta\,\E G$.
+\end{proof}
+
+Hai nhận xét. (1) Công thức không phụ thuộc mô hình: mất điểm cuối tạo ra một lượng sai số \emph{không khử được} tỷ lệ với
+$\E[Y_T^2]$, đúng hệ quả của thừa số $e^{W_T}$ trong nghiệm (Mục~\ref{sec:three-levels}). (2) Một mô hình đóng băng, khi
+được đưa giá trị cũ $W_{T-h}$ thay cho $W_T$, dự báo xấp xỉ $Y_Te^{-\xi}$, nên sai số tăng thêm $\E[Y_T^2(1-e^{-\xi})^2]\approx
+\E[Y_T^2]\,h$ --- cùng bậc nhất với $\Delta R$. Để kiểm chứng riêng vai trò điểm cuối, biến thể (c) chỉ thay đoạn cuối của
+quỹ đạo \emph{sạch} bằng giá trị quan sát cuối, với đúng các khoảng trống cuối $G$ của chế độ (b), mọi điểm bên trong giữ
+nguyên.
+
+\begin{formexp}
+\baitoan{Đo hiệu $\Delta\MSE=\MSE_{(b)}-\MSE_{(a)}$ giữa hai chế độ và đối chiếu với công thức
+$\E[Y_T^2]\,\delta\,r/(1-r)$ của Mệnh đề~\ref{prop:endpoint}.}
+\thietlap{Các lần chạy của Mục~\ref{sec:yc2-rate} cho \sigolr{}, \sigrnn{}, \logsigrnn{}; $\E[Y_T^2]$ lấy từ tập huấn luyện
+của $D_{\text{main}}$; $\overline g$ là khoảng trống cuối trung bình thực tế của mặt nạ. Biến thể (c) đánh giá mô hình
+\sigolr{} sạch (đóng băng) trên tập kiểm tra chỉ bị thay đoạn cuối.}
+\ketqua{Bảng~\ref{tab:rate-delta}; kiểm chứng riêng công thức trên rủi ro Bayes tính bằng Monte Carlo ở Bảng~\ref{tab:bayes-end}.
+Tỷ lệ quỹ đạo mất điểm cuối và $\overline g$ khớp lý thuyết ($r$ và $r/(1-r)$). Với \sigolr{}, hiệu (b)$-$(a) lần lượt là $3{,}1$; $10{,}6$;
+$22{,}7$; $16{,}9$; $44{,}2$; $121{,}5$; $519$ so với công thức $2{,}7$; $5{,}6$; $12{,}7$; $21{,}8$; $50{,}8$; $118{,}5$; $457$ ở $r=5$--$90\%$; riêng
+phần do điểm cuối (biến thể (c)) là $1{,}8$; $10{,}9$; $20{,}9$; $17{,}2$; $38{,}3$; $111{,}9$; $517$. Rủi ro Bayes khi mất đúng $g$ bước cuối:
+$51{,}3$; $101$; $270$; $502$ với $g=1,2,5,10$, so với công thức $52{,}5$; $105$; $263$; $525$.}
+\phantich{(1) Công thức của Mệnh đề~\ref{prop:endpoint} không có tham số tự do và khớp rủi ro Bayes trong phạm vi sai số Monte Carlo
+(Bảng~\ref{tab:bayes-end}): mất điểm cuối là mất thông tin \emph{không khử được}, độc lập với mọi mô hình. Chỉ một bước cuối đã tốn khoảng
+$51\times10^{-6}$, gấp $7$ lần sai số của \sigolr{} trên dữ liệu sạch.
+(2) Số đo trên mô hình dao động quanh công thức. Ở $r$ nhỏ chỉ $5$--$10\%$ trong $400$ quỹ đạo kiểm tra mất điểm cuối, và đóng góp của chúng tỷ lệ với
+$Y_T^2$ của chính những quỹ đạo đó --- một đại lượng có đuôi dày --- nên hiệu đo được có thể bằng $0{,}5$--$2$ lần công thức (chẳng hạn $10{,}9$ so với
+$5{,}6$ ở $10\%$). Khi $r\ge50\%$ (hơn $200$ quỹ đạo mất điểm cuối), hiệu của \sigolr{} lệch công thức không quá $25\%$.
+(3) Ở $r=70$--$90\%$, \sigrnn{} và \logsigrnn{} có hiệu lớn hơn \sigolr{} ($185$ và $141$ so với $122$ ở $70\%$): công thức là rủi ro Bayes, tức
+một \emph{cận dưới}; mô hình mạng huấn luyện lại trên dữ liệu mất nhiều điểm cuối còn cộng thêm sai số ước lượng của chính nó.
+(4) Biến thể (c) cho thấy gần như toàn bộ mức suy giảm của chế độ (b) đến từ điểm cuối (phân tích theo từng mô hình ở Mục~\ref{sec:q18}).}
+\end{formexp}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Hiệu sai số do mất điểm cuối ($\times10^{-6}$) so với công thức. ``Mất $W_T$'': tỷ lệ quỹ đạo mất điểm cuối;
+$\overline g$: khoảng trống cuối trung bình (số bước).}
+\label{tab:rate-delta}
+\input{tables/rate_delta}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Rủi ro Bayes khi mất đúng $g$ điểm cuối của lưới 1k (mọi điểm bên trong quan sát đủ; $\times10^{-6}$) so với công thức bậc nhất
+$\E[Y_T^2]\,g\,\delta$ của Mệnh đề~\ref{prop:endpoint}.}
+\label{tab:bayes-end}
+\input{tables/bayes_end}
+\end{table}
+
+\subsection{Tác động của các cơ chế khuyết}
+\label{sec:yc2-mechanism}
+
+Theo phân loại của Rubin~\cite{rubin1976,little2019}, gọi $M$ là mặt nạ khuyết. \emph{MCAR}: $M$ độc lập với dữ liệu. \emph{MAR}: phân phối của
+$M$ chỉ phụ thuộc phần đã quan sát. \emph{MNAR}: phụ thuộc chính giá trị bị khuyết. Repo cài đặt bốn cơ chế, cùng
+tỷ lệ trung bình $r$: MCAR (Bernoulli độc lập); MAR với $p_k=r\cdot2\Phi\big(W_{\text{trước}}/\sqrt{t_{\text{trước}}}\big)$,
+trong đó $(t_{\text{trước}},W_{\text{trước}})$ là quan sát gần nhất phía trước ($\E\,2\Phi(Z)=1$ nên tỷ lệ trung bình vẫn là
+$r$); khuyết theo khối $20$ điểm liền nhau đặt ngẫu nhiên; và MNAR kiểu bão hòa cảm biến: điểm khuyết khi và chỉ khi
+$|W_k|>c$, với $c$ là phân vị $1-r$ của $|W|$ trên mọi điểm trong của bộ dữ liệu. Điểm cuối được giữ ở cả bốn cơ chế để
+tách khỏi hiệu ứng của Mục~\ref{sec:endpoint}.
+
+\begin{proposition}[Cơ chế khuyết và nội suy tuyến tính]\label{prop:mechanism}
+(a) Dưới MCAR và MAR, phân phối có điều kiện của các giá trị khuyết khi biết các giá trị quan sát và mặt nạ là cầu Brown
+giữa hai quan sát kề; nội suy tuyến tính là kỳ vọng có điều kiện, không chệch. (b) Dưới MNAR bão hòa, phân phối đó là
+cầu Brown bị chặn $|W|>c$ trên cả khoảng trống, và nội suy tuyến tính chệch về phía $0$. (c) Với một khoảng trống
+$n$ bước điền tuyến tính, sai lệch diện tích Lévy của đường $(t,W)$ có phương sai $\delta^3n(n^2-1)/12$; các khoảng trống
+khác nhau cho các số hạng độc lập, nên tổng phương sai là $\frac{\delta^3}{12}\sum_g n_g(n_g^2-1)$.
+\end{proposition}
+\begin{proof}
+(a) Theo công thức Bayes, $p(W_{\text{khuyết}}\mid W_{\text{quan sát}},M)\propto p(W_{\text{khuyết}}\mid W_{\text{quan sát}})
+\Pr(M\mid W)$, và dưới MCAR/MAR thừa số sau không phụ thuộc $W_{\text{khuyết}}$. Theo tính Markov, phân phối của đoạn
+giữa hai quan sát kề chỉ phụ thuộc hai đầu mút và là cầu Brown, có kỳ vọng tuyến tính
+(Mệnh đề~\ref{prop:bridge}). (b) Dưới MNAR, $\Pr(M\mid W)$ bằng chỉ báo của biến cố $\{|W_k|>c\ \forall k\text{ khuyết}\}$,
+nên phân phối có điều kiện là cầu Brown bị chặn trên biến cố đó; kỳ vọng của nó có trị tuyệt đối lớn hơn $c$ tại mọi
+điểm, trong khi dây cung nối hai đầu mút có $|W|\le c$ ở cả hai đầu, nên lệch về $0$. (c) Gọi $B_j$, $j=1,\dots,n-1$, là
+cầu Brown rời rạc trên khoảng trống ($\Cov(B_i,B_j)=\delta\min(i,j)(n-\max(i,j))/n$). Diện tích có hướng giữa đường thật
+và dây cung là $\delta\sum_jB_j$, và
+$\sum_{i,j=1}^{n-1}\min(i,j)\,(n-\max(i,j))/n=n(n^2-1)/12$ (kiểm tra trực tiếp với $n=2$: $1/2$; tổng quát bằng quy nạp).
+\end{proof}
+
+Hệ quả định lượng của (c): một điểm khuyết đơn lẻ ($n=2$) đóng góp $\delta^3/2$, còn một khối $20$ điểm ($n=21$) đóng góp
+$385\,\delta^3$, tức gấp $38{,}5$ lần \emph{trên mỗi điểm khuyết}. Cùng tỷ lệ $20\%$, khuyết theo khối làm sai lệch diện tích
+Lévy lớn hơn MCAR khoảng $\sqrt{38{,}5\cdot2}\approx9$ lần về độ lệch chuẩn --- hiệu ứng bậc ba của độ dài khoảng trống.
+
+\begin{formexp}
+\baitoan{So sánh mức tổn hại của bốn cơ chế khuyết (MCAR, MAR, khuyết theo khối, MNAR bão hòa) ở cùng tỷ lệ.}
+\thietlap{$D_{\text{main}}$, $r=20\%$, điền tuyến tính, giữ điểm cuối; năm mô hình, $5$ seed ($3$ seed cho \rnnz{}, \lstmz{}; $4\times17=68$ lần huấn luyện). Đo
+thêm tỷ lệ khuyết thực tế, độ dài khoảng trống và độ lệch diện tích Lévy dự báo bởi Mệnh đề~\ref{prop:mechanism}(c) so
+với đo trực tiếp.}
+\ketqua{Bảng~\ref{tab:mechanism}, Bảng~\ref{tab:mechanism-geometry}. \emph{MCAR, MAR, khối}: không mô hình Signature nào suy giảm có ý
+nghĩa (\sigolr{} $7{,}21$/$7{,}18$/$7{,}45$; \sigrnn{} $7{,}73$/$6{,}97$/$7{,}53$; \logsigrnn{} $10{,}67$/$10{,}44$/$10{,}62$, so với sạch
+$7{,}14$; $6{,}79$; $10{,}48$); \lstmz{} tăng nhẹ nhưng có ý nghĩa dưới MCAR và MAR ($10{,}5$ và $9{,}6$ so với $8{,}4$). \emph{MNAR bão hòa}:
+mọi mô hình hỏng nặng --- \sigolr{} $288$ ($40\times$), \sigrnn{} $256$ ($38\times$), \logsigrnn{} $253$ ($24\times$), \lstmz{} $310$ ($37\times$),
+\rnnz{} $285$. Về hình học: khuyết khối có $10$ khoảng trống $20$ điểm mỗi quỹ đạo và sai lệch diện tích Lévy $2{,}8\times10^{-3}$, gấp $7$ lần MCAR
+($4{,}0\times10^{-4}$), khớp Mệnh đề~\ref{prop:mechanism}(c) ($2{,}77\times10^{-3}$ và $3{,}96\times10^{-4}$); MNAR có trung bình $5{,}6$ khoảng trống
+dài $36$ điểm (dài nhất $919$), điểm khuyết dồn về cuối quỹ đạo ($\bar t=0{,}68$) và giá trị điền lệch về $0$ trung bình $0{,}22$ theo $|W|$.}
+\phantich{(1) Xếp theo biến dạng hình học: MNAR $\gg$ khối $>$ MAR $\approx$ MCAR; xếp theo sai số dự báo: MCAR $\approx$ MAR $\approx$ khối (không
+suy giảm) $\ll$ MNAR. Chỉ cơ chế MNAR làm hỏng mô hình.
+(2) MAR vô hại như MCAR, đúng Mệnh đề~\ref{prop:mechanism}(a): khi biết các điểm quan sát, phần khuyết vẫn là cầu Brown nên nội suy tuyến tính
+không chệch; tỷ lệ khuyết thay đổi theo quỹ đạo chỉ làm phân bố độ dài khoảng trống khác đi một chút ($1{,}36$ so với $1{,}25$ điểm/khoảng).
+(3) Khuyết theo khối làm sai lệch diện tích Lévy lớn gấp $7$ lần (hiệu ứng bậc ba của độ dài khoảng trống) mà không làm tăng sai số dự báo. Theo
+Mệnh đề~\ref{prop:bayes-k}, nếu \emph{cả} quỹ đạo chỉ được đọc cách $20$ bước một điểm thì sàn thông tin là $R(50)\approx2{,}6\times10^{-6}$; các
+khối chỉ phủ $20\%$ quỹ đạo nên lượng thông tin mất cỡ $0{,}5\times10^{-6}$, nhỏ hơn nhiều so với sai số ước lượng $\approx7\times10^{-6}$ của mô hình.
+(4) MNAR khác về bản chất: mặt nạ phụ thuộc chính $|W|$, nên các khoảng trống vừa dài vừa rơi đúng vào lúc $|W|$ lớn ở cuối quỹ đạo --- nơi
+quyết định $Y_T$ qua thừa số $e^{W_T-W_s}$ --- và giá trị điền chệch có hệ thống về $0$ (Mệnh đề~\ref{prop:mechanism}(b)). Sai lệch diện tích Lévy đo
+được ($8{,}8\times10^{-2}$) còn lớn hơn dự báo của cầu Brown tự do ($5{,}4\times10^{-2}$), vì cầu thật bị chặn $|W|>c$. Huấn luyện lại không bù
+được: các khoảng trống dài làm mất thật sự thông tin về đoạn quỹ đạo quyết định $Y_T$, còn bản thân mặt nạ --- vốn mang thông tin ``$|W_k|>c$'' ---
+không được đưa vào mô hình, mà chỉ hiện ra gián tiếp qua những đoạn thẳng dài của đường nội suy.
+(5) \lstmz{} là mô hình duy nhất suy giảm có ý nghĩa dưới MCAR/MAR (khoảng $15$--$25\%$): nó đọc trực tiếp $51$ giá trị, trong đó khoảng $10$ giá trị
+là giá trị điền, nên nhạy với sai số điền hơn các đặc trưng tích phân (cùng kết luận với Mục~\ref{sec:yc1-dose}).}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{MSE kiểm tra ($\times10^{-6}$, $5$ seed; $3$ seed với hai mô hình thô) dưới bốn cơ chế khuyết, $r=20\%$, điền tuyến tính. Ký hiệu sao như Bảng~\ref{tab:imputation6-ratio}.}
+\label{tab:mechanism}
+\input{tables/mechanism}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Hình học của bốn cơ chế khuyết trên $D_{\text{main}}$: độ dài khoảng trống và sai lệch diện tích Lévy (lý thuyết của
+Mệnh đề~\ref{prop:mechanism}(c) so với đo được).}
+\label{tab:mechanism-geometry}
+\input{tables/mechanism_geometry}
+\end{table}

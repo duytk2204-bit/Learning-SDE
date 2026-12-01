@@ -1,0 +1,145 @@
+% =======================================================================================
+\section{Phát biểu bài toán và các tính chất giải tích cơ sở}
+\label{sec:problem}
+% =======================================================================================
+
+\subsection{Bài toán học phiếm hàm nghiệm trên không gian đường đi (câu hỏi 1.2)}
+
+Bài toán kiểm chuẩn trung tâm (Mục~5.1 của~\cite{liao2019}) dùng phương trình vi phân ngẫu nhiên tuyến
+tính một chiều
+\begin{equation}\label{eq:sde}
+  \dd Y_t = \big(-\pi Y_t + \sin(\pi t)\big)\dd t + Y_t\circ \dd W_t, \qquad Y_0 = 0,
+\end{equation}
+trong đó $W$ là chuyển động Brown tiêu chuẩn một chiều và $\circ$ chỉ tích phân Stratonovich. Đặt đường
+điều khiển tăng cường thời gian $X_t=(t,W_t)\in\R^2$; đại lượng cần dự báo là $Y_T$. Bài toán là học có
+giám sát ánh xạ nghiệm
+\[
+  I_f:\ (t,W_t)_{t\in[0,T]} \longmapsto Y_T
+\]
+từ $n$ cặp (quỹ đạo, nhãn) mô phỏng độc lập, \emph{không} dùng cấu trúc giải tích của~\eqref{eq:sde}.
+Tính ngẫu nhiên chỉ nằm ở bước sinh đường $W$; khi đường đã cố định, $Y_T$ hoàn toàn xác định bởi $I_f$.
+Như đã nói ở Mục~\ref{sec:not-the-problem}, đây không phải bài toán ước lượng hệ số $-\pi$ hay hàm
+nguồn $\sin(\pi t)$, không phải bài toán sinh quỹ đạo, cũng không phải bài toán tái tạo $(Y_t)_{t\le T}$.
+
+\subsection{Nghiệm đóng và ba đặc tính cấu trúc}
+
+\begin{proposition}[Nghiệm đóng]\label{prop:closed-form}
+Nghiệm của~\eqref{eq:sde} là
+\begin{equation}\label{eq:closed-form}
+  Y_T = \int_0^T \exp\big(-\pi(T-s) + W_T - W_s\big)\sin(\pi s)\dd s .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Tích phân Stratonovich tuân theo quy tắc vi phân hàm hợp thông thường. Đặt $Z_t=\exp(\pi t - W_t)$, ta có
+$\dd Z_t = Z_t(\pi\dd t - \circ\dd W_t)$, do đó
+\[
+  \dd(Z_tY_t) = Z_t\circ\dd Y_t + Y_t\circ\dd Z_t
+  = Z_t\big[(-\pi Y_t+\sin\pi t)\dd t + Y_t\circ\dd W_t\big] + Y_tZ_t\big[\pi\dd t - \circ\dd W_t\big]
+  = Z_t\sin(\pi t)\dd t .
+\]
+Tích phân trên $[0,T]$ với $Y_0=0$ được $Z_TY_T=\int_0^T Z_s\sin(\pi s)\dd s$, chia cho $Z_T$ ta có~\eqref{eq:closed-form}.
+\end{proof}
+
+Công thức~\eqref{eq:closed-form} cho ba tính chất được dùng xuyên suốt để giải thích thực nghiệm:
+
+\begin{enumerate}
+\item \textbf{Trí nhớ suy giảm theo hàm mũ.} Trọng số $e^{-\pi(T-s)}$ làm đóng góp của thời điểm $s$ giảm
+  với hằng số thời gian $1/\pi\approx 0{,}32$. Tại $T=1$, toàn bộ quỹ đạo đều có ảnh hưởng; tại $T=10$,
+  chỉ khoảng một đến hai đơn vị thời gian cuối là đáng kể.
+\item \textbf{Nhạy trực tiếp với điểm cuối.} $W_T$ xuất hiện trong số mũ trên toàn miền tích phân:
+  $Y_T = e^{W_T}\int_0^T e^{-\pi(T-s)-W_s}\sin(\pi s)\dd s$. Nếu giá trị cuối bị lệch một lượng nhỏ $\eta$
+  (mất điểm cuối, nhiễu đo), dự báo lệch xấp xỉ $\eta Y_T$ (Mục~\ref{sec:endpoint}).
+\item \textbf{Phụ thuộc vào thứ tự biến thiên.} Qua $W_T-W_s$ nhân với $\sin(\pi s)$, $Y_T$ phụ thuộc vào
+  \emph{thời điểm} $W$ tăng hay giảm chứ không chỉ vào hai đầu mút (Ví dụ~\ref{ex:two-paths}).
+\end{enumerate}
+
+\begin{proposition}[Hai mô-men đầu của nhãn]\label{prop:moments}
+Với $f(s)=e^{-\pi(T-s)}\sin(\pi s)$,
+\[
+  \E Y_T = \int_0^T f(s)\,e^{(T-s)/2}\dd s,\qquad
+  \E Y_T^2 = 2\int_0^T f(v)\,e^{2(T-v)}\Big(\int_0^v f(w)\,e^{(v-w)/2}\dd w\Big)\dd v .
+\]
+\end{proposition}
+\begin{proof}
+Vì $W_T-W_s\sim\mathcal N(0,T-s)$, hàm sinh mô-men cho $\E e^{W_T-W_s}=e^{(T-s)/2}$; lấy kỳ vọng trong
+\eqref{eq:closed-form} và đổi thứ tự (Fubini--Tonelli, hàm dưới dấu tích phân không âm sau khi tách
+$\sin$ thành phần dương và âm) được công thức thứ nhất. Với mô-men bậc hai,
+\[
+  Y_T^2=\int\!\!\int f(s)f(u)\,e^{(W_T-W_s)+(W_T-W_u)}\dd s\dd u .
+\]
+Với $w=\min(s,u)<v=\max(s,u)$, tổng $(W_T-W_s)+(W_T-W_u)=2(W_T-W_v)+(W_v-W_w)$ gồm hai biến chuẩn độc lập có
+phương sai $4(T-v)$ và $v-w$, nên kỳ vọng của hàm mũ là $e^{2(T-v)+(v-w)/2}$. Đối xứng hóa theo $s\leftrightarrow u$
+cho hệ số 2.
+\end{proof}
+
+Tính số các tích phân này cho $\E Y_1 = 0{,}1998$, $\E Y_1^2 = 0{,}05256$, $\Var Y_1 = 12.658\times10^{-6}$
+và $\E Y_{10} = -0{,}1865$, $\Var Y_{10} = 10.483\times 10^{-6}$. Giá trị $\Var Y_T$ là sai số của bộ dự báo
+hằng số tốt nhất và là thước đo tự nhiên cho mọi sai số MSE trong báo cáo.
+
+\begin{example}[Hai quỹ đạo cùng đầu mút, khác nghiệm]\label{ex:two-paths}
+Trên $[0,10]$ xét hai đường tất định cùng $w(0)=0$, $w(10)=1$: $w_B$ tăng tuyến tính từ 0 lên 1 trên
+$[0;\,0{,}1]$ rồi giữ nguyên (tăng sớm); $w_A$ bằng 0 trên $[0;\,9{,}9]$ rồi tăng tuyến tính lên 1 trên
+$[9{,}9;\,10]$ (tăng muộn). Dọc theo một đường có biến phân bị chặn, \eqref{eq:sde} là phương trình vi
+phân thường và nghiệm vẫn cho bởi~\eqref{eq:closed-form} với $w$ thay cho $W$. Tính số (Mục~\ref{sec:yc5})
+được $Y_{10}(w_B) = -0{,}1592$ và $Y_{10}(w_A) = -0{,}4231$. Mọi mô hình chỉ dùng điểm đầu và điểm cuối
+đều không phân biệt được hai đường này.
+\end{example}
+
+\subsection{Chuyển động Brown, tích phân Itô và Stratonovich (câu hỏi 2.2)}
+\label{sec:ito-strat}
+
+Chuyển động Brown $W$ có $W_0=0$, quỹ đạo liên tục, số gia trên các khoảng rời nhau độc lập và
+$W_{t+\delta}-W_t\sim\mathcal N(0,\delta)$. Vì độ lớn số gia cỡ $\sqrt\delta\gg\delta$, quỹ đạo có biến phân
+bậc nhất vô hạn trên mọi khoảng và không khả vi tại đâu cả. Trên lưới đều $1.000$ bước của $[0,1]$
+(lưới 1k), $\delta = 10^{-3}$ và độ lệch chuẩn một bước là $\sqrt\delta\approx 0{,}0316$.
+
+Do biến phân vô hạn, tổng $\sum_k Y_{\tau_k}(W_{t_{k+1}}-W_{t_k})$ hội tụ tới các giới hạn khác nhau tùy
+điểm $\tau_k$: đầu mút trái cho tích phân Itô $\int Y\dd W$, trung bình hai đầu mút cho tích phân
+Stratonovich $\int Y\circ\dd W$.
+
+\begin{proposition}[Chuyển đổi Itô -- Stratonovich]\label{prop:ito-strat}
+Nếu $Y$ là semimartingale với $\dd Y_t = a_t\dd t + b_t\dd W_t$ (dạng Itô) thì
+$\int_0^T Y_t\circ\dd W_t = \int_0^T Y_t\dd W_t + \tfrac12\int_0^T b_t\dd t$. Hệ quả: phương trình
+Stratonovich $\dd Y = a(t,Y)\dd t + b(t,Y)\circ\dd W$ tương đương với phương trình Itô
+\[
+  \dd Y_t = \Big(a(t,Y_t) + \tfrac12\, b(t,Y_t)\,\partial_y b(t,Y_t)\Big)\dd t + b(t,Y_t)\dd W_t .
+\]
+\end{proposition}
+\begin{proof}
+Hiệu hai tổng Riemann là $\tfrac12\sum_k (Y_{t_{k+1}}-Y_{t_k})(W_{t_{k+1}}-W_{t_k})$, hội tụ theo xác suất
+tới $\tfrac12\langle Y,W\rangle_T = \tfrac12\int_0^T b_t\dd t$. Với $b_t=b(t,Y_t)$, công thức Itô cho phần
+martingale của $b(t,Y_t)$ là $\partial_yb\cdot b\dd W$, nên $\langle b(\cdot,Y),W\rangle_T=\int_0^T b\,\partial_y b\dd t$,
+và thay vào phương trình ta được dạng Itô đã nêu.
+\end{proof}
+
+Với~\eqref{eq:sde}, $b(t,y)=y$ nên số hạng hiệu chỉnh là $+\tfrac12 Y_t\dd t$: dạng Itô tương đương là
+$\dd Y = \big((-\pi+\tfrac12)Y+\sin\pi t\big)\dd t + Y\dd W$. Sơ đồ Milstein với bước $\Delta t$ cho dạng
+Stratonovich là
+\[
+  Y_{k+1} = Y_k + (-\pi Y_k + \sin\pi t_k)\Delta t + Y_k\Delta W_k + \tfrac12 Y_k\,\Delta W_k^2,
+\]
+còn sơ đồ Milstein cho một phương trình Itô có số hạng $\tfrac12 Y_k(\Delta W_k^2-\Delta t)$. Mã nguồn công
+khai của tác giả dùng sơ đồ Itô nhưng giữ nguyên hệ số trôi $-\pi Y+\sin\pi t$, tức là giải phương trình
+Itô $\dd Y=(-\pi Y+\sin\pi t)\dd t + Y\dd W$ --- một phương trình khác~\eqref{eq:sde} (Mục~\ref{sec:yc3}).
+Nghiệm đóng của phương trình này có $\pi+\tfrac12$ thay cho $\pi$ trong~\eqref{eq:closed-form}. Xuyên suốt
+báo cáo ta phân biệt hai quy ước nhãn trên cùng một tập đường $W$:
+\begin{itemize}
+\item \textbf{Nhãn (S)}: nghiệm của~\eqref{eq:sde} đúng như văn bản bài báo (mặc định);
+\item \textbf{Nhãn (I)}: nghiệm của phương trình Itô thiếu số hạng hiệu chỉnh, đúng như mã nguồn của tác giả.
+\end{itemize}
+Bỏ sót số hạng hiệu chỉnh là huấn luyện mô hình trên một phương trình khác: trên cùng các đường, hai bộ
+nhãn lệch nhau với bình phương trung bình cỡ $1.946\times10^{-6}$ tại $T=1$ (Bảng~\ref{tab:labels}),
+lớn hơn hàng trăm lần sai số của các mô hình đang so sánh.
+
+\subsection{Ba mức đầu ra và ngụy biện về sai số điểm cuối (câu hỏi 1.3)}
+\label{sec:three-levels}
+
+Cần phân biệt ba mức đầu ra: (1) dự báo một số $Y_T$; (2) tái tạo cả quỹ đạo $(Y_t)_{t\le T}$; (3) nắm
+được quy luật động lực học. Một mô hình có sai số $Y_T$ rất nhỏ chưa chắc đã học đúng động lực hay xấp
+xỉ tốt các trạng thái trung gian, vì nhãn cuối có thể được dự báo khá tốt chỉ nhờ tương quan thống kê
+với $W_T$ qua thừa số $e^{W_T}$. Trên bộ dữ liệu chuẩn của báo cáo (Mục~\ref{sec:initial}), hồi quy đa
+thức bậc ba theo riêng $W_T$ giảm MSE kiểm tra từ mức dự báo hằng số xuống còn chưa tới một nửa
+(Bảng~\ref{tab:baselines}) mà không dùng gì của lịch sử quỹ đạo. Ngược lại, phần còn lại của sai số chỉ
+giảm được khi mô hình nắm được thứ tự biến thiên bên trong quỹ đạo. Vì vậy mọi kết luận ``mô hình đã học
+được phương trình'' chỉ nên rút ra ở mức (1): mô hình xấp xỉ tốt \emph{ánh xạ} $I_f$ trên phân phối dữ
+liệu đã thấy, không hơn.

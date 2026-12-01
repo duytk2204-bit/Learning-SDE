@@ -1,0 +1,47 @@
+# Section 5.3 / Appendix D.3 -- PT-Logsig-RNN on the Chalearn 2013 gesture data (M = 2, N = 4).
+dataset:
+  name: chalearn2013
+  path: data/chalearn2013/chalearn2013_39f.npz   # written by scripts/prepare_data.py chalearn2013
+
+model:
+  name: pt_logsig_rnn
+  # Path Transformation Layers (Appendix D.3): two Conv2D layers, a Conv1D layer, a
+  # Time-incorporated layer and an Accumulative Layer.
+  conv1_filters: 32
+  conv2_filters: 16
+  conv2_kernel: 3            # temporal kernel 3 with "same" padding (authors' gesture notebook)
+  conv2_padding: same
+  embed_dim: 30              # d' = 30
+  embed_dropout: 0.3         # DropOut on the embedding layer (after the Conv1D)
+  accumulative: true
+  time_incorporated: true
+  time_position: first       # (t_i, X_{t_i})
+  pt_order: accumulative_time   # embedding -> accumulative -> time-incorporated, the order of
+                                # Figure 3 / Section 3.3 and of the authors' notebook.  Appendix D.3
+                                # names the two layers in the other order: pt_order: time_accumulative
+  # Log-Signature (Sequence) Layer
+  logsig_depth: 2            # M = 2
+  n_segments: 4              # N = 4
+  logsig_mode: brackets      # Lyndon basis, as iisignature.logsig
+  add_start_point: true      # starting point of each segment of the transformed (31-d) path, as in
+                             # the authors' notebook; the paper states it only for NTU (Table 7)
+  logsig_batchnorm: true     # in the authors' notebook, not mentioned in the paper
+  # RNN-type layer
+  rnn_type: lstm
+  rnn_hidden: 128            # "The number of hidden neurons of LSTM layer is 128"
+  rnn_dropout: 0.5           # DropOut on the LSTM layer
+
+train:
+  epochs: 500
+  batch_size: 120
+  lr: 0.001
+  augment: false             # true: rotation / temporal shift / Gaussian noise (Appendix D.3)
+  lr_plateau: {factor: 0.8, patience: 50, min_lr: 1.0e-6}
+  early_stopping_patience: null
+  eval_every: 10
+  log_every: 25
+  seeds: [0]
+
+eval:
+  missing_rates: [0.0, 0.1, 0.2, 0.3, 0.5]   # rows of Table 5
+  missing_repeats: 5

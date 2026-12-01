@@ -1,0 +1,58 @@
+"""Pure-PyTorch (log-)signature computations (Section 2 and Appendix A of the paper)."""
+from .functional import (
+    LOGSIG_MODES,
+    logsignature,
+    logsignature_from_increments,
+    path_increments,
+    project_to_lyndon_basis,
+    signature,
+    signature_from_increments,
+)
+from .lyndon import (
+    bracket_expansion,
+    bracket_label,
+    logsig_dim,
+    logsig_labels,
+    logsig_level_dim,
+    lyndon_flat_indices,
+    lyndon_words,
+    sig_dim,
+    sig_labels,
+)
+from .tensor_algebra import (
+    logsignature_levels,
+    mult_exp,
+    outer,
+    reduce_product,
+    signature_levels,
+    tensor_exp,
+    tensor_log,
+    tensor_mult,
+)
+
+__all__ = [
+    "LOGSIG_MODES",
+    "logsignature",
+    "logsignature_from_increments",
+    "path_increments",
+    "project_to_lyndon_basis",
+    "signature",
+    "signature_from_increments",
+    "bracket_expansion",
+    "bracket_label",
+    "logsig_dim",
+    "logsig_labels",
+    "logsig_level_dim",
+    "lyndon_flat_indices",
+    "lyndon_words",
+    "sig_dim",
+    "sig_labels",
+    "logsignature_levels",
+    "mult_exp",
+    "outer",
+    "reduce_product",
+    "signature_levels",
+    "tensor_exp",
+    "tensor_log",
+    "tensor_mult",
+]

@@ -1,0 +1,110 @@
+% ======================= 1. Giới thiệu =======================
+\section{Giới thiệu}
+
+\begin{frame}{Bài toán: học ánh xạ nghiệm của một phương trình vi phân ngẫu nhiên}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}\small
+Bài toán kiểm chuẩn trung tâm của Liao, Lyons, Yang, Ni (2019), Mục 5.1:
+\begin{equation}\tag{\rref{eq:sde}}\label{eq:sde}
+\dd Y_t=\big(-\pi Y_t+\sin(\pi t)\big)\dd t+Y_t\circ\dd W_t,
+\end{equation}
+$Y_0=0$; $W$: chuyển động Brown một chiều; $\circ$: tích phân Stratonovich.
+\begin{itemize}
+\item Đường điều khiển tăng cường thời gian $X_t=(t,W_t)\in\R^2$.
+\item Học có giám sát ánh xạ nghiệm
+\(I_f:(t,W_t)_{t\in[0,T]}\mapsto Y_T\) từ $n$ cặp (quỹ đạo, nhãn) mô phỏng,
+\emph{không} dùng cấu trúc giải tích của phương trình.
+\item Không phải bài toán ước lượng hệ số $-\pi$, sinh quỹ đạo hay tái tạo $(Y_t)_{t\le T}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\vspace{1.2em}
+\includegraphics[width=\linewidth]{sample_paths.pdf}\par
+{\scriptsize\color{softgray}Minh họa bằng dữ liệu mô phỏng (không phải kết quả thực nghiệm): năm quỹ đạo $W$ trên lưới $1.000$ bước
+và nghiệm $Y$ tương ứng; chấm tròn là $Y_T$ mà mô hình phải dự báo.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Nghiệm đóng và ba đặc tính cấu trúc}
+\begin{block}{Mệnh đề \rref{prop:closed-form} (Nghiệm đóng)}
+\[Y_T=\int_0^T\exp\big(-\pi(T-s)+W_T-W_s\big)\sin(\pi s)\dd s .\]
+\end{block}
+\small
+\begin{enumerate}
+\item \textbf{Trí nhớ suy giảm theo hàm mũ.} Trọng số $e^{-\pi(T-s)}$, hằng số thời gian $1/\pi\approx0{,}32$: tại $T=1$ toàn bộ quỹ đạo có
+  ảnh hưởng; tại $T=10$ chỉ khoảng một đến hai đơn vị thời gian cuối là đáng kể.
+\item \textbf{Nhạy trực tiếp với điểm cuối.} $Y_T=e^{W_T}\int_0^Te^{-\pi(T-s)-W_s}\sin(\pi s)\dd s$: nếu $W_T$ lệch một lượng nhỏ $\eta$
+  (mất điểm cuối, nhiễu đo) thì dự báo lệch xấp xỉ $\eta Y_T$.
+\item \textbf{Phụ thuộc vào thứ tự biến thiên.} $Y_T$ phụ thuộc vào \emph{thời điểm} $W$ tăng hay giảm, không chỉ vào hai đầu mút.
+\end{enumerate}
+\vspace{2pt}
+Mô-men của nhãn (Mệnh đề \rref{prop:moments}): $\E Y_1=0{,}1998$, $\Var Y_1=12.658\times10^{-6}$; $\Var Y_T$ là sai số của bộ dự báo
+hằng số tốt nhất và là thước đo tham chiếu cho mọi MSE.
+\end{frame}
+
+\begin{frame}{Logsig-RNN và kết quả công bố trong bài báo gốc}
+\centering
+%%TIKZ%%
+\par\smallskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}\small
+Logsig-RNN chia $[0,T]$ thành $N\ll K$ đoạn, tính log-signature bậc $M$ của từng đoạn rồi cho mạng hồi quy đọc chuỗi $N$ vector.
+Ba nút thắt được gỡ cùng lúc:
+\begin{itemize}
+\item chuỗi hồi quy ngắn đi hàng trăm lần (tránh tiêu biến đạo hàm);
+\item thông tin thứ tự trong mỗi đoạn được giữ qua diện tích Lévy và các hoán tử bậc cao;
+\item đặc trưng bất biến với cách lấy mẫu bên trong đoạn.
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\tabcap{Bảng 2 của bài báo gốc: sai số kiểm tra ($\times10^{-6}$), thời gian (giây).\par}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.46\textheight}
+%%PAPERTABLE2%%
+\end{adjustbox}
+\end{column}
+\end{columns}
+\begin{alertblock}{Kết luận của bài báo gốc}\small
+Logsig-RNN có sai số thấp nhất trong mọi kịch bản, huấn luyện nhanh hơn \rnnz{} hàng trăm lần và bền với dữ liệu khuyết.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Câu hỏi nghiên cứu}
+Hai mục tiêu: (i) kiểm chứng độc lập các kết luận của bài báo gốc; (ii) phân tích dữ liệu khuyết và nhiễu đo trên các mô hình dùng signature.
+\medskip
+\begin{enumerate}
+\item \textbf{Tính tái lập.} Kết quả công bố có tái lập được trên nhiều seed và nhiều bộ dữ liệu? Bài báo có khớp mã nguồn công khai? (Mục \rref{sec:replication})
+\item \textbf{Bậc cắt và số đoạn.} Sàn sai số của \sigolr{} đến từ dữ liệu hay mô hình? Chọn $m$ và $N$ theo quy luật nào? (Mục \rref{sec:design})
+\item \textbf{Mô hình chuỗi thô.} Lợi thế của signature phụ thuộc thế nào vào số bước đọc $K$? (Mục \rref{sec:steps})
+\item \textbf{Phép điền.} Cơ chế gây sai số, phép điền tối ưu cho chuyển động Brown, và ngưỡng biên độ sai số điền. (Mục \rref{sec:missing})
+\item \textbf{Tỷ lệ khuyết, điểm cuối, cơ chế khuyết.} Yếu tố nào quyết định mức suy giảm? (Mục \rref{sec:yc2-rate}--\rref{sec:yc2-mechanism})
+\item \textbf{Nhiễu đo.} Ước lượng mức nhiễu từ chính dữ liệu, phục hồi bằng làm trơn, và cấu trúc truyền sai số qua đặc trưng. (Mục \rref{sec:noise})
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Đóng góp chính}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{itemize}
+\item \textbf{Lý thuyết có chứng minh}: nghiệm đóng, Itô--Stratonovich, hạng $2^m$ của ma trận đặc trưng, bỏ điểm $=$ nội suy tuyến tính,
+  cầu Brown, sai số do mất điểm cuối, cấu trúc đa thức theo mức nhiễu, điều kiện bậc $m\ge3$.
+\item \textbf{Tái lập}: các con số của Bảng 2 không tái lập được (sai số gấp $2$--$5$ lần); \logsigrnn{} không phải mô hình tốt nhất,
+  chủ yếu do quy tắc dừng theo MSE của một lô.
+\item \textbf{Sàn sai số của \sigolr{}} là độ chệch của phép cắt bậc $5$: bậc $7$--$8$ giảm sai số khoảng $100$ lần.
+\item \textbf{Số đoạn và bậc cắt} phải chọn theo hằng số thời gian: $(N,m)=(4,4)$ dùng được ở $T=1$, không dùng được ở $T=10$.
+\item \textbf{Số bước đọc}: LSTM đọc khoảng $50$ bước chỉ kém \sigrnn{} khoảng $20\%$.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{itemize}
+\item \textbf{Phép điền}: khả năng chịu dữ liệu khuyết là tính chất của phép điền; nội suy tuyến tính/LOCF giữ sai số tới $50$--$70\%$ khuyết,
+  gán $0$ làm sai số mô hình signature tăng $14$--$234$ lần; ngưỡng $s^*\approx0{,}2$--$0{,}45$.
+\item \textbf{Điểm cuối}: mất $W_T$ làm sai số tăng $\E[Y_T^2]\,\delta\,r/(1-r)$, giải thích $88$--$106\%$ mức suy giảm.
+\item \textbf{Cơ chế khuyết}: MNAR là cơ chế duy nhất gây hại ($24$--$40$ lần).
+\item \textbf{Nhiễu đo}: ước lượng mù và Kalman--RTS khử nhiễu bên trong quỹ đạo; phần còn lại nằm ở điểm cuối.
+\item \textbf{Mã nguồn chạy lại được} trên một kho duy nhất (Phụ lục \rref{app:code} của báo cáo).
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

@@ -1,0 +1,154 @@
+% ======================= 4. Tái lập =======================
+\section{Tái lập và đánh giá bài báo gốc}
+
+\begin{frame}{Tái lập Bảng 1: các tính chất của signature được kiểm chứng số}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\textwidth}
+\tabcap{Bảng \rref{tab:table1-checks}: kiểm chứng số trên $D_{\text{main}}$ và trên các đa giác ngẫu nhiên.\par}
+\fittable[0.36]{table1_checks}
+\medskip
+\tabcap{Bảng \rref{tab:universality}: hồi quy tuyến tính trên signature và trên log-signature toàn cục cùng bậc (MSE kiểm tra $\times10^{-6}$).\par}
+\fittable[0.28]{universality}
+\end{column}
+\begin{column}{0.43\textwidth}\small
+\begin{itemize}
+\item Bảng số chiều (Bảng \rref{tab:dims}) khớp công thức $\sum_{k\le M}d^k$ và công thức Witt.
+\item Các tính chất đại số đúng tới sai số máy ($10^{-16}$--$10^{-13}$). Nhánh ``đi rồi quay lại'' đúng đường cũ không làm đổi signature,
+  nhưng lệch chỉ $0{,}05$ thì signature đổi hẳn ($\approx1$).
+\item Hồi quy tuyến tính trên signature giảm nhanh theo bậc ($358\to57\to7{,}1$); trên log-signature cùng bậc vẫn ở mức hàng nghìn
+  ($2.097\to1.477\to1.183$).
+\item[$\Rightarrow$] \logsigrnn{} cần một bộ đọc phi tuyến.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Năm mô hình trên dữ liệu sạch, $5$ seed}
+\tabcap{Bảng \rref{tab:five-clean}: MSE kiểm tra ($\times10^{-6}$), trung bình $\pm$ độ lệch chuẩn qua $5$ seed; ``Bước'': số bước Adam tới khi dừng.\par}
+\fittable[0.38]{five_clean}
+\small
+\begin{itemize}
+\item Thứ hạng: \sigrnn{} $\approx$ \sigolr{} $<$ \lstmz{} $<$ \logsigrnn{} $\ll$ \rnnz{}; \alert{\logsigrnn{} là mô hình signature kém nhất}, ngược với kết luận của bài báo gốc.
+\item Mọi số của ba mô hình signature lớn gấp $2$--$5$ lần số của bài báo gốc ($2{,}16$--$3{,}69$) và nằm ngoài khoảng giữa các seed.
+\item Với chuỗi ngắn ($K=50$), \lstmz{} chỉ kém \sigrnn{} khoảng $20\%$; \rnnz{} đọc $1.000$ bước không học được ($6.569$, ngang hồi quy theo riêng $W_T$).
+\item Dao động theo seed cùng cỡ với khác biệt giữa các mô hình: \sigrnn{} $5{,}72$--$8{,}13$, \logsigrnn{} $9{,}26$--$12{,}81$, \lstmz{} $6{,}49$--$10{,}99$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Tái lập Bảng 2 tại $T=1$}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{table2_t1.pdf}
+\end{column}
+\begin{column}{0.38\textwidth}\small
+MSE kiểm tra (thang log) của từng seed (chấm), trung bình (vạch đứng) và số công bố (hình thoi).
+\begin{itemize}
+\item Trên: năm mô hình, $5$ seed. Dưới: bản tái lập ba kịch bản của Bảng 2, $3$ seed.
+\item \sigolr{} tất định: $7{,}14$ so với $3{,}69$ của bài báo gốc.
+\item \rnnz{} của bản tái lập (LSTM đọc $W$): seed 0 bằng $7{,}16$, rất gần $7{,}79$ của bài báo, nhưng trung bình $3$ seed là $19{,}86$ vì một seed không hội tụ.
+\item[$\Rightarrow$] Một con số đơn lẻ không đủ để xếp hạng.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Đánh giá phương pháp luận (1): một lần chạy và sai số đuôi nặng}
+\begin{block}{Mệnh đề \rref{prop:mse-se} (Sai số chuẩn của MSE kiểm tra)}\small
+Với $n$ mẫu kiểm tra độc lập, $\E e^2=\mu$, $\E e^4<\infty$:\quad
+\(\dfrac{\operatorname{sd}(\widehat{\MSE})}{\mu}=\sqrt{\dfrac{\kappa-1}{n}},\qquad \kappa=\dfrac{\E e^4}{(\E e^2)^2}.\)
+\end{block}
+\small
+\begin{itemize}
+\item Mỗi ô của Bảng 2 là một lần chạy trên $200$ mẫu kiểm tra, không có độ lệch chuẩn. Với sai số Gauss ($\kappa=3$) và $n=200$, độ lệch tương đối đã là $10\%$.
+\item Nghiệm chứa thừa số $e^{W_T}$ nên sai số có đuôi nặng: $1\%$ quỹ đạo có sai số lớn nhất chiếm gần $40\%$ tổng bình phương sai số của \sigolr{}.
+\item Ngay cả \sigolr{} tất định, khi chỉ đổi bộ dữ liệu, cho MSE kiểm tra từ $3{,}3$ tới gần $1.500$ trên $400$ bộ, khoảng $95\%$ là $[3{,}9;\,32{,}8]$.
+\item[$\Rightarrow$] Báo cáo dùng $5$ seed, cùng dữ liệu cho mọi mô hình, kiểm định $t$ bắt cặp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Đánh giá phương pháp luận (2): so sánh khác bậc và quy tắc dừng}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{block}{Mệnh đề \rref{prop:same-info} (Cùng bậc thì cùng thông tin)}\small
+$\Sig^{\le M}(X)\mapsto\LogSig^{\le M}(X)$ là song ánh đa thức; signature bậc $M-1$ là hàm (không khả nghịch) của signature bậc $M$.
+\end{block}
+\small
+\begin{itemize}
+\item Bảng 2 đặt \sigrnn{} bậc $3$ ($14$ chiều) cạnh \logsigrnn{} bậc $4$ ($8$ chiều): ưu thế có thể đến từ bậc.
+\item Cùng bậc, $N=4$ (Mục \rref{sec:yc4-grid}): \sigrnn{} $6{,}9$; $8{,}5$; $5{,}7$ so với \logsigrnn{} $8{,}1$; $10{,}1$; $10{,}7$ với $m=3,4,5$.
+  Lợi thế của log-signature là \emph{gọn} ($8$ so với $30$ chiều ở $m=4$).
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}\small
+\textbf{Dừng theo ngưỡng mất mát.} Mã của tác giả dừng khi MSE của \emph{một lô} $64$ mẫu nhỏ hơn $0{,}001/512\approx1{,}95\times10^{-6}$.
+\begin{enumerate}
+\item Đo tốc độ ghi nhớ, không đo tổng quát hóa: sàn của \sigolr{} ở $T=1$ đã lớn hơn $2\times10^{-6}$, chạm ngưỡng tức là quá khớp.
+\item Ngưỡng trên một lô là biến ngẫu nhiên: một lô ``may mắn'' kích hoạt dừng sớm.
+\item Ở chân trời dài, quá khớp nặng (Bảng \rref{tab:grid-T10}).
+\end{enumerate}
+\begin{alertblock}{Nguyên nhân \logsigrnn{} kém nhất}
+Dừng sau trung bình $4.186$ bước, khi MSE trên toàn tập huấn luyện vẫn là $6{,}25$ (cao hơn $5{,}39$ của \sigolr{}).
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Đối chiếu bài báo gốc với mã nguồn công khai}
+\tabcap{Bảng \rref{tab:paper-vs-code}: Mục 5.1 của bài báo so với kho \texttt{github.com/logsigRNN/learn\_sde} (bản tải lên năm 2019 và bản năm 2020).\par}
+\begin{adjustbox}{max width=\linewidth,max totalheight=0.72\textheight}
+\scriptsize
+%%PAPERVSCODE%%
+\end{adjustbox}
+\end{frame}
+
+\begin{frame}{Tính minh bạch của số liệu Bảng 2}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\textbf{Từ mã nguồn} ($42$ commit, 20/09/2019 -- 16/11/2020):
+\begin{itemize}
+\item \textbf{Một lần chạy, $200$ mẫu kiểm tra}: sai số là \texttt{test\_on\_batch} trên $200$ mẫu cuối của $2.200$ mẫu; văn bản bài báo ghi $2.000$ mẫu chia $80\%/20\%$.
+\item \textbf{Không cố định seed}, ở cả bản 2019 lẫn bản 2020.
+\item \textbf{Không lưu kết quả gốc}: \texttt{results/}, \texttt{data/} chỉ chứa \texttt{\_\_init\_\_.py}.
+\item \textbf{Một điểm rò rỉ nhỏ}: mẫu kiểm tra đầu tiên có thể lọt vào lô huấn luyện.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Ba sai khác căn bản:}
+\begin{enumerate}
+\item \emph{Phương trình}: mã sinh nhãn theo nghĩa Itô ở mọi phiên bản.
+\item \emph{Chân trời}: bản mã công bố cùng bài báo đặt cứng $T=1$ trên $1.001$ điểm; mô tả $T=10$, $50.000$ bước chỉ khớp mã sau lần thay tệp tháng 11/2020.
+\item \emph{Kiến trúc}: LSTM $64$ nơ-ron với đặc trưng ghép thêm giá trị đầu đoạn; bài báo không ghi số nơ-ron.
+\end{enumerate}
+Kho không có mã cho thí nghiệm dữ liệu khuyết.
+\begin{alertblock}{Hệ quả}
+Con số của Bảng 2 không thể tái tạo chính xác; chỉ có thể ước lượng \emph{xác suất} để một lần chạy cho ra con số đó.
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Sàn sai số của \sigolr{} trên mẫu lớn}
+\small
+\[\E\big(Y-\widehat\beta^\top S\big)^2=\underbrace{\E\big(Y-\beta^{*\top}S\big)^2}_{\text{sàn: độ chệch của hàm tuyến tính bậc 5}}
++\underbrace{\E\big((\widehat\beta-\beta^*)^\top S\big)^2}_{\text{phương sai ước lượng, giảm theo }n}\]
+\tabcap{Bảng \rref{tab:floor}: sàn sai số của \sigolr{} trên mẫu lớn (MSE $\times10^{-6}$); cột cuối: tỷ trọng của $1\%$ mẫu có sai số lớn nhất.\par}
+\fittable[0.3]{floor}
+\begin{itemize}
+\item Sàn: $10{,}3$ (S) và $7{,}2$ (I) ở $T=1$; $3.621$ (S) và $2.344$ (I) ở $T=10$, tức gấp khoảng $1.000$ và $635$ lần số $3{,}69$ của bài báo gốc.
+\item Ở $T=1$ sai số vẫn giảm chậm theo cỡ mẫu: $47{,}7\to26{,}6\to10{,}3$ khi $n=400\to1.600\to16.000$ (nhãn (S)).
+\item[$\Rightarrow$] Dòng \sigolr{} của Bảng 2 không thể sinh ở $T=10$; nó khớp thiết lập $T=1$ của bản mã năm 2019.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Phân phối MSE của một lần chạy \sigolr{} trên \olrN{} bộ dữ liệu}
+\includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{olr400.pdf}\par
+{\scriptsize\color{softgray}Biểu đồ tần suất (trục hoành thang log), lưới 1k, chia $2.000/200$; đường đứt là số của bài báo gốc.\par}
+\small
+\begin{itemize}
+\item Nhãn (S), chia $2.000/200$ như mã: trung vị $7{,}09$, khoảng $95\%$ là $[3{,}9;\,32{,}8]$, $\Pr(\le3{,}69)=1{,}5\%$, tức khoảng một lần trong $70$ lần chạy.
+\item Với đúng quy trình của mã (nhãn Itô, $2.000/200$), khoảng một lần trong bảy hay tám lần chạy cho kết quả như bài báo gốc.
+\item Không bộ nào đạt $2{,}25$, kể cả khi tính signature trên lưới $50$k (trung vị $7{,}07$, gần như trùng lưới 1k).
+\item Đuôi nặng: trung bình qua các bộ ($13{,}3$) gần gấp đôi trung vị; hai đầu khoảng $95\%$ cách nhau tám lần.
+\end{itemize}
+\end{frame}

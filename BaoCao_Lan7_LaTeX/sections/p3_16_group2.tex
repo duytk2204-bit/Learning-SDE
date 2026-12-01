@@ -1,0 +1,198 @@
+% =======================================================================================
+\section{Nhóm 2: Mô hình chuỗi thô, đặc trưng Signature và số bước đọc}
+\label{sec:group2}
+% =======================================================================================
+
+\subsection{Câu 8 (12.1): Sai số của mô hình chuỗi thô khi đọc $50$ và $1.000$ bước}
+\label{sec:q8}
+
+\begin{formexp}
+\baitoan{Đo MSE kiểm tra của \rnnz{} và \lstmz{} khi đọc chuỗi thưa $K=50$ bước so với khi đọc trọn $K=1.000$ bước của lưới, trên dữ liệu đầy đủ
+và dữ liệu khuyết.}
+\thietlap{$D_{\text{main}}$; đầu vào là chuỗi $(t,W)$ tại $K+1$ điểm cách đều của quỹ đạo đã điền; dữ liệu khuyết MCAR $r\in\{5\%,20\%\}$ giữ điểm
+cuối, điền bằng gán $0$ cho $(t,W)$ hoặc nội suy tuyến tính; $5$ seed; giao thức huấn luyện của bài báo (giống ba mô hình Signature).}
+\ketqua{Bảng~\ref{tab:steps-missing}. \rnnz{} đọc $1.000$ bước hỏng ở mọi kịch bản ($6.426$--$8.844$, ngang hồi quy theo riêng $W_T$), đọc $50$ bước
+cho $77$--$202$. \lstmz{} đọc $1.000$ bước không tốt hơn đọc $50$ bước ở kịch bản nào: sạch $12{,}2$ so với $8{,}4$; $5\%$ tuyến tính $10{,}1$ so với $10{,}8$;
+$20\%$ tuyến tính $14{,}6\pm10{,}4$ so với $10{,}5$; với phép gán $0$, đọc $1.000$ bước còn tệ hơn ($19{,}9$ và $60{,}0$ so với $16{,}0$ và $33{,}6$ ở $5\%$ và
+$20\%$).}
+\phantich{(1) Đọc đủ $1.000$ bước không giúp mô hình thô. Phần thông tin thêm của $950$ điểm là có thật nhưng nhỏ: sàn thông tin giảm từ $2{,}66$ ($K=50$)
+xuống $0{,}0065$ ($K=1.000$), cả hai đều nhỏ hơn nhiều so với sai số ước lượng $8$--$12$ của mạng (Bảng~\ref{tab:bayes-k}). Trong khi đó chuỗi dài làm việc tối
+ưu khó hơn: RNN Elman gặp tiêu biến đạo hàm (Mệnh đề~\ref{prop:vanishing}), còn LSTM học chậm hơn và dao động theo seed lớn hơn ($\pm10{,}4$ ở $20\%$ tuyến
+tính).
+(2) Dưới phép gán $0$, đọc nhiều điểm hơn lại hại hơn: ở $r=20\%$, mô hình đọc $1.000$ bước thấy toàn bộ khoảng $200$ điểm điền sai, mô hình đọc $50$ bước chỉ
+thấy khoảng $10$.
+(3) Với nội suy tuyến tính, cả hai độ dài cho sai số như dữ liệu sạch: kết luận ``khuyết bên trong vô hại'' của Mục~\ref{sec:yc2-rate} đúng cả với mô hình thô.
+(4) Hệ quả cho Bảng 2 của bài báo: \rnnz{} ở đó đọc $1.000$ bước, nên khoảng cách giữa nó và các mô hình Signature chủ yếu phản ánh khó khăn của việc đọc chuỗi
+dài, không phải ưu thế của đặc trưng Signature (Mục~\ref{sec:q9}).}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{Mô hình chuỗi thô đọc $50$ hay $1.000$ bước (MSE kiểm tra $\times10^{-6}$, $5$ seed).}
+\label{tab:steps-missing}
+\input{tables/steps_missing}
+\end{table}
+
+\subsection{Câu 9 (12.2): Mức giảm sai số nhờ đặc trưng Signature}
+\label{sec:q9}
+
+\begin{tomtat}
+Mức giảm sai số nhờ Signature phụ thuộc hoàn toàn vào mô hình chuỗi thô được đem so. Với số bước đọc tốt nhất $K^*=50$, \lstmz{} chỉ kém \sigolr{} và
+\sigrnn{} khoảng $1{,}2$ lần và còn tốt hơn \logsigrnn{} ($0{,}8$ lần); \rnnz{} kém $7$--$11$ lần. Khi đọc $1.000$ bước như bài báo, \rnnz{} kém $630$--$970$ lần,
+còn \lstmz{} chỉ kém $1{,}2$--$1{,}8$ lần.
+\end{tomtat}
+
+Bảng~\ref{tab:ratios} chia MSE của từng mô hình chuỗi thô cho MSE của ba mô hình Signature trên cùng dữ liệu sạch, ở ba cách đọc: $50$ bước, $1.000$
+bước, và số bước tốt nhất $K^*$ tìm được ở Mục~\ref{sec:q13}.
+
+\begin{table}[H]
+\centering\small
+\caption{Tỷ số MSE (mô hình thô chia mô hình Signature) trên $D_{\text{main}}$ sạch.}
+\label{tab:ratios}
+\input{tables/ratios}
+\end{table}
+
+Ba hàng của bảng kể ba câu chuyện khác nhau. So với RNN Elman đọc $1.000$ bước --- đúng cấu hình của bài báo --- Signature giảm sai số gần ba bậc độ lớn;
+nhưng gần như toàn bộ khoảng cách đó là thất bại tối ưu của RNN Elman trên chuỗi dài (Mục~\ref{sec:q12}), không phải giá trị của đặc trưng. So với LSTM đọc
+một chuỗi có độ dài hợp lý, lợi ích chỉ còn khoảng $20\%$, và \logsigrnn{} (với quy tắc dừng của bài báo) còn thua. Giá trị thực của Signature nằm ở chỗ
+khác: nó cho sai số thấp với một mô hình tuyến tính (\sigolr{}) hoặc một mạng đọc chỉ $4$ bước, huấn luyện trong vài giây, và không cần dò số bước đọc.
+
+Dưới dữ liệu khuyết, tỷ số phụ thuộc cách điền (Bảng~\ref{tab:imputation6}). Với nội suy tuyến tính hay LOCF, tỷ số \lstmz{}/\sigrnn{} ổn định ở
+$1{,}2$--$1{,}4$ ($10{,}8/7{,}5$ và $10{,}5/7{,}7$ với tuyến tính ở $5\%$ và $20\%$). Với phép gán $0$ cho $(t,W)$, thứ tự đảo ngược: \lstmz{} ($16$ ở $5\%$,
+$34$ ở $20\%$) tốt hơn cả ba mô hình Signature ($152$ tới $1.668$), vì Signature tích phân trên toàn bộ đường và nhạy với các điểm $(0,0)$, còn mạng đọc
+$51$ điểm chỉ thấy vài điểm điền sai. Như vậy nhận định ``Signature tốt hơn mô hình thô'' chỉ đúng khi dữ liệu được điền hợp lý; với một phép điền phá
+hình học của đường, chính đặc trưng Signature trở thành điểm yếu.
+
+\subsection{Câu 10 (12.3): Bảng điền khuyết có chứa các mô hình Signature không?}
+\label{sec:q10}
+
+\begin{tomtat}
+Có. Bảng~\ref{tab:imputation6} (và Bảng~\ref{tab:imputation9}) trình bày đủ năm mô hình trên cùng dữ liệu: hai cột đầu là mô hình chuỗi thô
+không dùng Signature (\rnnz{}, \lstmz{} đọc $50$ bước), ba cột sau là \sigolr{}, \sigrnn{}, \logsigrnn{}.
+\end{tomtat}
+
+Việc đặt năm mô hình cạnh nhau có ý nghĩa vì mọi ô của cùng một hàng dùng đúng một mặt nạ khuyết và một cách điền: khác biệt giữa các cột chỉ do mô
+hình, khác biệt giữa các hàng chỉ do dữ liệu. Đây là điều kiện để trả lời câu hỏi ``cách điền hay kiến trúc quyết định độ bền'' mà Bảng 2 của bài báo
+không cho phép (Mục~\ref{sec:crit-drop}).
+
+\subsection{Câu 11 (12.4): Khác biệt giữa hai bảng kết quả và ký hiệu BS3}
+\label{sec:q11}
+
+\begin{tomtat}
+``BS3'' là mã của \emph{thí nghiệm bổ sung số 3} trong đợt trước, không phải tên mô hình hay tham số. Trong báo cáo này, hai bảng tương ứng là
+Bảng~\ref{tab:imputation6} (năm mô hình, mô hình thô đọc $50$ bước, sáu cách điền, hai tỷ lệ khuyết) và Bảng~\ref{tab:steps-missing} (chỉ hai mô
+hình thô, đối đầu $50$ với $1.000$ bước, dưới hai cách điền đại diện: gán $0$ và tuyến tính).
+\end{tomtat}
+
+Bảng thứ nhất trả lời câu hỏi \emph{cách điền ảnh hưởng thế nào tới từng họ mô hình} với độ dài đọc cố định; bảng thứ hai trả lời câu hỏi \emph{độ
+dài đọc ảnh hưởng thế nào tới mô hình thô} với cách điền cố định. Hai bảng chung nhau các ô (\rnnz{}/\lstmz{}, $50$ bước, gán $0$ hoặc tuyến tính, $5\%$
+hoặc $20\%$), và trong báo cáo này các ô chung đó là cùng một lần chạy.
+
+\subsection{Câu 12 (12.5): Đọc $1.000$ bước so với $50$ bước}
+\label{sec:q12}
+
+\begin{formexp}
+\baitoan{So sánh sai số tổng quát hóa và chi phí huấn luyện khi mô hình thô đọc trọn $1.000$ bước so với $50$ bước.}
+\thietlap{$D_{\text{main}}$ sạch; \rnnz{}, \lstmz{} với $K\in\{50,1.000\}$; $5$ seed; cùng giao thức của bài báo (Adam, lô $64$, dừng ở $2\times10^{-6}$
+hoặc $25.000$ bước) để so được với các mô hình Signature; đo MSE kiểm tra, MSE huấn luyện lúc dừng, số bước và thời gian huấn luyện.}
+\ketqua{Bảng~\ref{tab:steps-clean} (hai hàng $K=50$ và $K=1.000$). \rnnz{}: MSE kiểm tra $76{,}9\pm20{,}0$ ($K=50$) và $6.569\pm148$ ($K=1.000$); MSE huấn
+luyện $44{,}6$ và $5.829$. \lstmz{}: MSE kiểm tra $8{,}39\pm1{,}63$ và $12{,}20\pm2{,}58$; MSE huấn luyện $5{,}69$ và $9{,}34$; số bước tới khi dừng $17.483$ và
+$15.697$. Trên GPU, $25.000$ bước của \rnnz{} tốn $93$ s ($K=50$) và $104$ s ($K=1.000$); một bước của \lstmz{} tốn khoảng $4{,}4$ ms ($K=50$) và $6{,}7$ ms
+($K=1.000$). Trên một lõi CPU, một bước của \lstmz{} ở $K=50$ đã tốn khoảng $16$ ms.}
+\phantich{(1) Chuỗi dài làm tệ đi cả sai số \emph{huấn luyện}, không chỉ sai số kiểm tra: đây là thất bại tối ưu (học chưa tới), không phải quá khớp. Với RNN
+Elman, MSE huấn luyện $5.829$ ngang mức hồi quy theo riêng $W_T$ ($6.200$--$7.400$, Bảng~\ref{tab:baselines}): mạng chỉ khai thác được vài bước cuối của
+chuỗi, đúng hệ quả tiêu biến đạo hàm của Mệnh đề~\ref{prop:vanishing}. LSTM giữ được tín hiệu qua cổng quên nên vẫn học được, nhưng kém hơn khi đọc $50$
+bước.
+(2) Không có lợi về thông tin: sàn thông tin ở $K=50$ ($2{,}66$) đã nhỏ hơn sai số của mọi mô hình (Bảng~\ref{tab:bayes-k}).
+(3) Về chi phí: trên GPU, thời gian một bước gần như không phụ thuộc $K$, vì cuDNN xử lý cả chuỗi trong một lời gọi và chi phí gọi kernel chiếm ưu thế; đọc
+$1.000$ bước chỉ đắt hơn $10$--$50\%$ mỗi bước. Trên CPU, chi phí tăng gần tỷ lệ với $K$. Con số $50.930$ s của bài báo cho \rnnz{} vì vậy phản ánh môi trường
+tính toán nhiều hơn bản chất mô hình.
+(4) Đọc $1.000$ bước vừa tệ hơn vừa không rẻ hơn. Với mô hình thô, chuỗi ngắn là lựa chọn đúng; câu hỏi còn lại là ngắn tới mức nào (Mục~\ref{sec:q13}).}
+\end{formexp}
+
+\subsection{Câu 13 (12.6): Vùng số bước trung gian và số bước tối ưu}
+\label{sec:q13}
+
+Hai lực ngược chiều quyết định sai số theo $K$. \emph{Thông tin}: với $K$ nhỏ, khoảng cách $\Delta t=1/K$ giữa hai điểm đọc lớn so với hằng số thời
+gian $1/\pi$ của nghiệm, và phần quỹ đạo giữa hai điểm (một cầu Brown) bị bỏ qua. \emph{Tối ưu}: với $K$ lớn, theo Mệnh đề~\ref{prop:vanishing}
+đạo hàm từ đầu chuỗi suy giảm theo cấp số nhân của độ dài, mỗi bước huấn luyện tốn thời gian tỷ lệ với $K$, và ngân sách $25.000$ bước có thể
+không đủ. Đường sai số theo $K$ vì thế có dạng chữ U, và vị trí đáy cho biết khi nào yếu tố tối ưu bắt đầu lấn át yếu tố thông tin.
+
+\begin{formexp}
+\baitoan{Khảo sát MSE kiểm tra theo số bước đọc $K\in\{10,20,25,30,40,50,75,100,200,500,1.000\}$ để tìm số bước tối ưu của mô hình thô.}
+\thietlap{$D_{\text{main}}$ sạch; \rnnz{} và \lstmz{}; $5$ seed mỗi $K$ ($110$ lần huấn luyện); ghi MSE kiểm tra, MSE huấn luyện lúc dừng, thời
+gian huấn luyện. Cột $\Delta t\cdot\pi$ là khoảng cách giữa hai điểm đọc tính theo hằng số thời gian $1/\pi$.}
+\ketqua{Bảng~\ref{tab:steps-clean}, Hình~\ref{fig:steps}; số bước tốt nhất: $K^*=$ \input{tables/best_k}. \rnnz{}: $78$--$116$ với $K=10$--$50$
+(tốt nhất $76{,}9$ ở $K=50$), một seed hỏng hẳn ở $K=75$ ($5.938$), $186$ ở $K=100$, và hỏng ở hầu hết seed từ $K=200$ ($5.327$; $6.484$; $6.569$).
+\lstmz{}: $91{,}4$ ($K=10$), $31{,}6$ ($20$), $23{,}9$ ($25$), $27{,}9$ ($30$), $20{,}8$ ($40$), $8{,}39$ ($50$), rồi $11$--$18$ với $K$ từ $75$ tới
+$1.000$. Sàn thông tin tương ứng (Bảng~\ref{tab:bayes-k}): $67$; $16{,}6$; $10{,}1$; $7{,}2$; $4{,}1$; $2{,}7$, và dưới $1{,}2$ khi $K\ge75$.}
+\phantich{(1) \emph{Đường của \lstmz{} là một chữ U lệch.} Bên trái là bức tường thông tin: với $K\le25$, sai số bám sàn thông tin và chỉ gấp nó
+$1{,}4$--$2{,}4$ lần ($91$ so với $67$, $32$ so với $17$, $24$ so với $10$) --- lấy mẫu thưa thực sự làm mất thông tin. Bên phải là một vùng gần phẳng:
+từ $K=75$ tới $1.000$ sai số nằm trong $11$--$18$ --- LSTM không thất bại khi chuỗi dài, nhưng cũng không khai thác được phần thông tin thêm (vốn nhỏ hơn
+$1{,}2$). Đáy ở $K^*=50$ ($\Delta t\cdot\pi\approx0{,}06$, khoảng $16$ điểm trong một hằng số thời gian); khác biệt giữa các $K$ trong vùng phẳng cùng cỡ
+với dao động theo seed (độ lệch chuẩn $2$--$8$), nên vị trí đáy chỉ nên hiểu là ``khoảng $50$''.
+(2) \emph{\rnnz{} không bao giờ tiến gần sàn thông tin.} Ngay cả ở $K=25$--$50$, sai số $77$--$101$ gấp $9$--$29$ lần sàn, và MSE huấn luyện ($45$--$65$) cũng
+cao: giới hạn của RNN Elman là tối ưu, không phải thông tin. Khi $K$ vượt qua khoảng $75$--$100$, bắt đầu có seed thất bại hẳn, và từ $K=200$ hầu hết seed
+thất bại: một hằng số thời gian ứng với $64$ bước ở $K=200$ và $318$ bước ở $K=1.000$, và tín hiệu đạo hàm phải đi qua vài hằng số thời gian để học được
+sự phụ thuộc, đúng vùng tiêu biến đạo hàm của Mệnh đề~\ref{prop:vanishing}.
+(3) \emph{Hai lực của phần mở đầu thể hiện đúng như dự kiến:} LSTM bị chặn bởi thông tin ở bên trái và hầu như không bị chặn bởi tối ưu ở bên phải; RNN
+Elman bị tối ưu chặn ở cả hai phía. $K^*=50$ của cả hai trùng với giá trị mặc định đã chọn ở Mục~\ref{sec:five-models}.
+(4) \emph{Quy tắc thực hành} cho mô hình thô: đọc khoảng $15$--$20$ điểm trong mỗi hằng số thời gian của bài toán ($\Delta t\cdot\pi\approx0{,}05$--$0{,}06$);
+đọc thưa hơn thì mất thông tin, đọc dày hơn thì không được gì (LSTM) hoặc hỏng (RNN Elman), và trên CPU thời gian huấn luyện còn tăng gần tuyến tính
+theo $K$ ($122$ s ở $K=10$, $338$ s ở $K=40$, $1.372$ s ở $K=200$ với \lstmz{} trên một lõi).}
+\end{formexp}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Mô hình chuỗi thô theo số bước đọc $K$ ($D_{\text{main}}$ sạch; MSE $\times10^{-6}$, $5$ seed). Thời gian huấn luyện trung bình của một seed
+phụ thuộc máy chạy: GPU T4 với $K\in\{100,500,1.000\}$, với \rnnz{} ở $K\in\{50,75\}$ và với $4$ trong $5$ seed của \rnnz{} ở $K=200$; một lõi CPU với các ô
+còn lại. ``--'': MSE huấn luyện không còn
+vì bản ghi gốc bị mất cùng máy T4 (Phụ lục~\ref{app:compute}).}
+\label{tab:steps-clean}
+\input{tables/steps_clean}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/steps.pdf}
+\caption{MSE kiểm tra của \rnnz{} và \lstmz{} theo số bước đọc $K$ (thanh sai số: một độ lệch chuẩn qua $5$ seed); đường chấm: ba mô hình Signature.}
+\label{fig:steps}
+\end{figure}
+
+\subsection{Câu 14 (12.7): Ngưỡng biên độ sai số điền gây suy giảm}
+\label{sec:q14}
+
+\begin{formexp}
+\baitoan{Xác định ngưỡng $s^*$ của biên độ sai số điền mà từ đó MSE tăng có ý nghĩa thống kê (vượt $10\%$ và vượt $2$ sai số chuẩn) cho từng mô
+hình, phân biệt mô hình đóng băng với mô hình huấn luyện lại.}
+\thietlap{Thí nghiệm liều -- đáp ứng của Mục~\ref{sec:yc1-dose} ($r=5\%$, $12$ mức $s\in[0;2]$, năm mô hình, $5$ seed). Chế độ đóng băng đánh giá
+mô hình sạch trên tập kiểm tra nhiễu; chế độ huấn luyện lại dùng mô hình học trên dữ liệu nhiễu. Hệ số $c_f$ của Mệnh đề~\ref{prop:threshold} được
+ước lượng từ các mức $s$ nhỏ của chế độ đóng băng.}
+\ketqua{Bảng~\ref{tab:dose-threshold}, Bảng~\ref{tab:dose-frozen} và Bảng~\ref{tab:dose-cf}. \emph{Đóng băng}: $s^*=0{,}45$ với \rnnz{},
+\sigolr{}, \sigrnn{}, \logsigrnn{} và $0{,}2$ với \lstmz{}. \emph{Huấn luyện lại}: $0{,}2$ (\lstmz{}), $0{,}45$ (\sigolr{}), $0{,}6$ (\rnnz{}),
+$0{,}8$ (\sigrnn{}), $1{,}0$ (\logsigrnn{}). Hệ số $c_f$ (khớp $\Delta\MSE=c_f\,r\,s^2$ trên $s\le0{,}2$, đơn vị $10^{-6}$): $3.158$; $1.595$;
+$32{,}4$; $165$; $408$ theo thứ tự \rnnz{}, \lstmz{}, \sigolr{}, \sigrnn{}, \logsigrnn{}; ngưỡng dự báo $\sqrt{0{,}1\,\MSE(0)/(c_fr)}$ là
+$0{,}22$; $0{,}10$; $0{,}66$; $0{,}29$; $0{,}23$, so với mức vượt $10\%$ nội suy từ đường đóng băng $0{,}22$; $0{,}09$; $0{,}34$; $0{,}25$; $0{,}22$.}
+\phantich{(1) Quy tắc ngưỡng của Mệnh đề~\ref{prop:threshold} dự báo đúng mức vượt $10\%$ của bốn trong năm mô hình (lệch không quá $0{,}04$) chỉ
+từ hai mức $s$ nhỏ, tức ước lượng được $s^*$ mà không phải quét tới vùng mô hình hỏng.
+(2) Ngoại lệ là \sigolr{}: $c_f$ rất nhỏ vì hồi quy tuyến tính trên Signature \emph{toàn cục} trung bình hóa sai số của từng điểm điền trên cả
+$[0,1]$. Đáp ứng của nó gần như bằng $0$ tới $s=0{,}1$ rồi tăng nhanh hơn $s^2$ do các số hạng bậc cao của đa thức theo $s$
+(Định lý~\ref{thm:polynomial}), nên quy tắc bậc hai đoán ngưỡng quá trễ ($0{,}66$ so với $0{,}34$).
+(3) Ngưỡng chính thức (thêm điều kiện vượt $2$ sai số chuẩn) lớn hơn mức vượt $10\%$ một nấc lưới vì điều kiện sai số chuẩn gộp là bảo thủ.
+(4) Độ nhạy tương đối $c_f/\MSE(0)$ xếp \lstmz{} ($190$) trên \rnnz{} ($41$), \logsigrnn{} ($39$), \sigrnn{} ($24$) và \sigolr{} ($4{,}5$): mô hình đọc
+trực tiếp giá trị điểm nhạy nhất, mô hình tuyến tính trên đặc trưng toàn cục ít nhạy nhất.
+(5) Khuyến nghị thực hành. (i) Với mô hình huấn luyện trên dữ liệu sạch rồi dùng trên dữ liệu khuyết đã điền, sai số điền RMS nên nhỏ hơn khoảng
+$0{,}1$ (\lstmz{}) tới $0{,}25$ (\sigrnn{}, \logsigrnn{}) khi $r=5\%$; theo Mệnh đề~\ref{prop:threshold}, ngưỡng giảm theo $1/\sqrt r$, tức còn một
+nửa ở $r=20\%$. (ii) Có thể ước lượng $s^*$ cho một mô hình cụ thể bằng hai lần đánh giá ở $s=0{,}1$ và $0{,}2$ rồi áp dụng công thức. (iii) Nếu huấn
+luyện lại được trên dữ liệu đã điền, ngưỡng của các mô hình Signature nới ra $0{,}45$--$1$. (iv) Nội suy tuyến tính và LOCF có sai số $0{,}02$--$0{,}03$,
+nhỏ hơn mọi ngưỡng trên một bậc độ lớn --- đó là lý do chúng an toàn với cả năm mô hình.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{Quy tắc ngưỡng cho mô hình đóng băng ($r=5\%$): $c_f$ khớp trên $s\le0{,}2$, ngưỡng dự báo $\sqrt{0{,}1\,\MSE(0)/(c_fr)}$, mức $s$ mà đường
+đóng băng vượt $10\%$ (nội suy tuyến tính giữa hai mức đo) và ngưỡng chính thức của Bảng~\ref{tab:dose-threshold}.}
+\label{tab:dose-cf}
+\input{tables/dose_cf}
+\end{table}

@@ -1,0 +1,116 @@
+% ---------------------------------------------------------------------------------------
+% Preamble: XeLaTeX + fontspec (Latin Modern, full Vietnamese coverage) + polyglossia
+% ---------------------------------------------------------------------------------------
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,tabularx,multirow,array}
+\usepackage{adjustbox}   % generated tables shrink to the line width only when too wide
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}   % plain (the skins/breakable libraries need packages MiKTeX lacks here)
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+% Vietnamese names of floats and theorem-like environments
+\AtBeginDocument{%
+  \renewcommand{\tablename}{Bảng}\renewcommand{\figurename}{Hình}%
+  \renewcommand{\contentsname}{Mục lục}\renewcommand{\refname}{Tài liệu tham khảo}%
+  \renewcommand{\abstractname}{Tóm tắt nội dung}\renewcommand{\appendixname}{Phụ lục}%
+  \renewcommand{\partname}{Phần}}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Định lý}[section]
+\newtheorem{proposition}[theorem]{Mệnh đề}
+\newtheorem{lemma}[theorem]{Bổ đề}
+\newtheorem{corollary}[theorem]{Hệ quả}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Định nghĩa}
+\newtheorem{example}[theorem]{Ví dụ}
+\newtheorem{remark}[theorem]{Nhận xét}
+\renewcommand{\proofname}{Chứng minh}
+
+% header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Đoàn Phú Quý, Trần Khánh Duy}
+\fancyhead[R]{\small Báo cáo Seminar Chuyên ngành -- Lần 7}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------------------------------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\Sig}{\mathrm{S}}
+\newcommand{\LogSig}{\log_{\otimes}\!\mathrm{S}}
+\newcommand{\tens}{\otimes}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\what}{\widehat{W}}
+\newcommand{\Mname}[1]{\textsc{#1}}
+% shuffle product symbol
+\newcommand{\shuffle}{\mathbin{\sqcup\mathchoice{\mkern-7mu}{\mkern-7mu}{\mkern-3.2mu}{\mkern-3.8mu}\sqcup}}
+\newcommand{\sigolr}{Sig-OLR}
+\newcommand{\sigrnn}{Sig-RNN}
+\newcommand{\logsigrnn}{Logsig-RNN}
+\newcommand{\rnnz}{RNN\textsubscript{0}}
+\newcommand{\lstmz}{LSTM\textsubscript{0}}
+
+% ---------------------------------------------------------------------------------------
+% Experiment form: Bài toán => Thiết lập => Kết quả => Phân tích, đánh giá
+% ---------------------------------------------------------------------------------------
+% Each row is a one-row table of its own, so a page may break between two rows of a form.
+\newcolumntype{L}{>{\raggedright\arraybackslash\bfseries}p{2.45cm}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newenvironment{formexp}{\par\medskip\begingroup\setlength{\parskip}{0pt}\renewcommand{\arraystretch}{1.25}}%
+  {\par\endgroup\medskip}
+% Every row draws its own top and bottom rules; consecutive rows overlap by one rule width, so the
+% rules coincide inside a page and a row that starts a new page still has its top rule.
+\newcommand{\formrow}[2]{\par\noindent\begin{tabularx}{\linewidth}{|L|Y|}\hline #1 & #2 \\ \hline\end{tabularx}\par
+  \nointerlineskip\vspace{-\arrayrulewidth}}
+\newcommand{\baitoan}[1]{\formrow{Bài toán:}{#1}}
+\newcommand{\thietlap}[1]{\formrow{Thiết lập:}{#1}}
+\newcommand{\ketqua}[1]{\formrow{Kết quả:}{#1}}
+\newcommand{\phantich}[1]{\formrow{Phân tích, đánh giá:}{#1}}
+% compact list inside a form cell
+\newenvironment{cellitems}{\begin{itemize}[leftmargin=1.1em,itemsep=0.5pt,topsep=1pt,parsep=0pt,after=\vspace{-\baselineskip}]}{\end{itemize}}
+% placeholder for a number that is filled in once the runs are finished
+\newcommand{\cho}[1]{\textcolor{red}{[#1]}}
+% numbers written by tools/build_assets.py
+\IfFileExists{tables/numbers.tex}{\input{tables/numbers}}{}
+\providecommand{\olrN}{--}
+
+% summary box at the start of a question
+\newtcolorbox{tomtat}{colback=blue!3,colframe=blue!45!black,boxrule=0.5pt,arc=1pt,
+  title={Tóm tắt câu trả lời},fonttitle=\bfseries\small,left=4pt,right=4pt,top=3pt,bottom=3pt}
+\newtcolorbox{ghinho}[1][]{colback=orange!4,colframe=orange!60!black,boxrule=0.5pt,arc=1pt,
+  title={#1},fonttitle=\bfseries\small,left=4pt,right=4pt,top=3pt,bottom=3pt}
+
+% decimal comma in math mode: 7{,}83 ; in text and tables numbers are written as 7,83

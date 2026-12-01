@@ -1,0 +1,268 @@
+% =======================================================================================
+\section{YC1: Điền khuyết và cơ chế xung nhọn trên chuỗi số gia}
+\label{sec:yc1}
+% =======================================================================================
+
+Quy ước chung cho Mục~\ref{sec:yc1}--\ref{sec:group3}: quỹ đạo quan sát là $x_k=(t_k,W_k)$, $t_k=k\delta$,
+$k=0,\dots,n$ ($n=1.000$, $\delta=10^{-3}$); tập chỉ số khuyết là $\mathcal M\subset\{1,\dots,n\}$; giá trị sau khi điền
+là $\widehat W_k$ và \emph{sai số điền} $e_k=\widehat W_k-W_k$ ($e_k=0$ nếu $k\notin\mathcal M$). Tỷ lệ khuyết $r$ là
+xác suất một điểm bị khuyết; mặc định cơ chế là MCAR và điểm cuối $t=T$ luôn được quan sát.
+
+\subsection{Tương đương giữa bỏ điểm và nội suy tuyến tính}
+\label{sec:yc1-equivalence}
+
+\begin{proposition}[Bỏ điểm $=$ nội suy tuyến tính]\label{prop:drop-linear}
+Cho các điểm $x_0,\dots,x_n\in\R^d$ và một dãy chỉ số khuyết liên tiếp $a<k_1<\dots<k_m<b$ với $x_a,x_b$ được quan sát.
+Gọi $X^{\text{bỏ}}$ là đường gấp khúc qua các điểm quan sát (đoạn thẳng $x_a\to x_b$) và $X^{\text{điền}}$ là đường gấp
+khúc qua mọi điểm, trong đó các điểm khuyết được thay bằng những điểm \emph{bất kỳ} trên đường thẳng qua $x_a,x_b$
+--- đặc biệt là nội suy tuyến tính theo thời gian. Khi đó $\Sig(X^{\text{bỏ}})=\Sig(X^{\text{điền}})$ ở mọi bậc. Kết luận
+giữ nguyên cho từng đoạn $[u_j,u_{j+1}]$ của Logsig-RNN nếu đường gấp khúc của dữ liệu đã bỏ điểm được cắt tại đúng các
+mốc $u_j$.
+\end{proposition}
+\begin{proof}
+Theo hệ thức Chen~\cite{chen1957} (Định lý~\ref{thm:chen}), Signature của đường gấp khúc là tích tensor của $\exp_\otimes(\Delta_j)$ theo
+các cạnh. Trên khoảng $[x_a,x_b]$ của $X^{\text{điền}}$, mọi số gia đều có dạng $\Delta_j=\lambda_jv$ với
+$v=x_b-x_a$, $\lambda_j\in\R$ và $\sum_j\lambda_j=1$. Các phần tử $\lambda_jv$ giao hoán với nhau trong đại số tensor nên
+$\exp(\lambda_1v)\otimes\cdots\otimes\exp(\lambda_{m+1}v)=\exp\big((\textstyle\sum_j\lambda_j)v\big)=\exp(v)$, đúng bằng
+Signature của cạnh $x_a\to x_b$ trong $X^{\text{bỏ}}$. Các cạnh còn lại của hai đường trùng nhau, nên hai tích Chen
+bằng nhau. Với các đoạn của Logsig-RNN, mốc cắt $u_j$ rơi vào cạnh $x_a\to x_b$ cho một điểm trên chính đường thẳng
+đó, và lập luận trên áp dụng cho từng nửa.
+\end{proof}
+
+Hai hệ quả. (1) Ở các mô hình Signature, ``bỏ điểm'' không phải một cách xử lý trung lập mà là nội suy tuyến tính
+ngầm định. (2) Mệnh đề không phụ thuộc thứ tự các điểm trên đường thẳng (đường có thể đi lùi rồi quay lại): đây là
+trường hợp riêng của tính bất biến với các nhánh ``đi rồi quay lại'' (Bảng~\ref{tab:table1-checks}).
+
+\begin{table}[H]
+\centering\small
+\caption{Kiểm chứng số Mệnh đề~\ref{prop:drop-linear} trên $D_{\text{main}}$: Signature bậc 5 của đường đã bỏ điểm (MCAR)
+so với của đường điền tuyến tính.}
+\label{tab:equivalence}
+\input{tables/equivalence}
+\end{table}
+
+\subsection{Cơ chế tạo xung nhọn trên chuỗi số gia}
+\label{sec:yc1-spikes}
+
+\begin{proposition}[Xung nhọn và biến phân bậc hai]\label{prop:spikes}
+(a) $\Delta\widehat W_k=\Delta W_k+(e_k-e_{k-1})$. Một điểm khuyết đơn lẻ $k$ sinh cặp xung ngược dấu $+e_k$ tại
+$\Delta\widehat W_k$ và $-e_k$ tại $\Delta\widehat W_{k+1}$.
+
+(b) Với $W$ là chuyển động Brown và điểm khuyết đơn lẻ tại $t_k$, sai số điền của các phương pháp là
+\[
+\begin{array}{lll}
+\text{tuyến tính:} & e_k=\tfrac12(\Delta W_{k+1}-\Delta W_k)\sim\mathcal N(0,\delta/2), & \sqrt{\E e_k^2}=\sqrt{\delta/2}\approx0{,}022;\\[2pt]
+\text{LOCF:} & e_k=-\Delta W_k\sim\mathcal N(0,\delta), & \sqrt{\E e_k^2}=\sqrt\delta\approx0{,}032;\\[2pt]
+\text{gán $0$ cho $W$:} & e_k=-W_k,\ \E e_k^2=t_k, & \text{trung bình theo } t_k:\ \sqrt{1/2}\approx0{,}71;\\[2pt]
+\text{trung bình quỹ đạo:} & e_k=\overline W-W_k, & \text{trung bình theo } t_k:\ \sqrt{1/6}\approx0{,}41.
+\end{array}
+\]
+(c) Biến phân bậc hai rời rạc $Q=\sum_k(\Delta W_k)^2$ (kỳ vọng $T$) thay đổi, với tỷ lệ khuyết $r$ nhỏ, theo
+\[
+  \frac{\E\widehat Q}{\E Q}\approx 1-r\ \text{(tuyến tính)},\qquad \frac{\E\widehat Q}{\E Q}=1\ \text{(LOCF)},\qquad
+  \frac{\E\widehat Q}{\E Q}\approx1+\frac{2\,r\,n\,\overline{\E e^2}}{T}\ \text{(gán $0$, trung bình)},
+\]
+tức khoảng $1+rn$ với phép gán $0$ và $1+rn/3$ với phép điền trung bình.
+
+(d) Diện tích Lévy của đường $(t,W)$ thay đổi một lượng $\delta e_k$ tại mỗi điểm khuyết đơn lẻ điền trên kênh $W$
+(diện tích tam giác giữa điểm điền và dây cung); với nội suy tuyến tính, tổng phương sai là $\tfrac12\delta^3|\mathcal M|$.
+\end{proposition}
+\begin{proof}
+(a) Trừ hai biểu thức $\widehat W_k=W_k+e_k$ liên tiếp. (b) Tuyến tính: $\widehat W_k=\tfrac12(W_{k-1}+W_{k+1})$, thay
+$W_{k\pm1}=W_k\mp\Delta W_k$, $W_{k+1}=W_k+\Delta W_{k+1}$; hai số gia độc lập phương sai $\delta$. LOCF:
+$\widehat W_k=W_{k-1}=W_k-\Delta W_k$. Gán $0$: $\E W_{t}^2=t$, trung bình trên $[0,1]$ là $1/2$. Trung bình:
+$\E\int_0^1(W_t-\overline W)^2\dd t=\E\int_0^1W_t^2\dd t-\E\overline W^2=\tfrac12-\tfrac13$.
+(c) Với nội suy tuyến tính, $\Delta\widehat W_k=\Delta\widehat W_{k+1}=\tfrac12(\Delta W_k+\Delta W_{k+1})$ nên tổng bình
+phương của hai số gia này có kỳ vọng $\delta$ thay vì $2\delta$: mỗi điểm khuyết làm $\E Q$ giảm $\delta$, tổng cộng
+$rn\delta=rT$. Với LOCF, $\Delta\widehat W_k=0$ và $\Delta\widehat W_{k+1}=\Delta W_k+\Delta W_{k+1}$, tổng bình phương có kỳ vọng
+đúng $2\delta$. Với cách điền mà $e_k$ có độ lớn cỡ $\sqrt{t_k}$, hai số gia bị lệch có kỳ vọng bình phương
+$2\delta+2\E e_k^2+O(\delta)$, nên mỗi điểm khuyết cộng thêm xấp xỉ $2\E e_k^2$.
+(d) Tam giác có đỉnh $(t_{k-1},W_{k-1}),(t_k,\widehat W_k),(t_{k+1},W_{k+1})$ có diện tích có hướng
+$\tfrac12[\delta(W_{k+1}-W_{k-1})-2\delta(\widehat W_k-W_{k-1})]$; hiệu giữa giá trị này với $\widehat W_k$ và với $W_k$ là
+$-\delta e_k$. Với nội suy tuyến tính $\Var(\delta e_k)=\delta^3/2$, các điểm khuyết đơn lẻ cho các số hạng độc lập.
+\end{proof}
+
+Phép gán $0$ cho cả $(t,W)$ còn tệ hơn mức của kênh $W$: điểm $(0,0)$ kéo đường quay về gốc tọa độ, tam giác sinh ra có
+diện tích cỡ $\tfrac12t_k|W_k|$, lớn hơn diện tích Lévy của cả một đoạn. Bảng~\ref{tab:distortion} đo các đại lượng của
+Mệnh đề~\ref{prop:spikes} trên $D_{\text{main}}$: căn trung bình bình phương của $e$ trên các điểm khuyết, tỷ số
+\emph{xung nhọn} $\max|\Delta\widehat W|/\max|\Delta W|$ (trung vị theo quỹ đạo), tỷ số biến phân bậc hai, độ lệch
+tương đối của bốn diện tích Lévy đoạn ($N=4$) và tỷ số căn trung bình bình phương $\rho(A_{12})$ của diện tích Lévy toàn
+cục.
+
+\begin{table}[H]
+\centering\small
+\caption{Biến dạng hình học do sáu cách điền (MCAR, giữ điểm cuối, $D_{\text{main}}$).}
+\label{tab:distortion}
+\input{tables/distortion}
+\end{table}
+
+Số đo khớp từng dự báo của Mệnh đề~\ref{prop:spikes}. \emph{Độ lớn sai số}: RMS$(e)$ của phép gán $0$ là $0{,}70$ (lý thuyết
+$0{,}71$), của phép điền trung bình $0{,}41$ (lý thuyết $0{,}41$), của LOCF $0{,}032$ và của nội suy tuyến tính $0{,}023$ ở $r=5\%$ (lý
+thuyết $\sqrt\delta$ và $\sqrt{\delta/2}$), tức hai nhóm cách nhau hơn một bậc độ lớn. \emph{Xung nhọn}: các cách điền hằng số làm bước
+nhảy lớn nhất trên chuỗi số gia tăng $7$--$10$ lần, còn tuyến tính và LOCF giữ gần như nguyên ($1{,}00$--$1{,}03$ ở $5\%$). \emph{Biến phân
+bậc hai}: tuyến tính cho tỷ số $0{,}95$ ở $r=5\%$ và $0{,}80$ ở $r=20\%$, đúng $1-r$; LOCF giữ đúng $1{,}00$; phép gán $0$ thổi phồng $27$ lần
+và phép điền trung bình $12$ lần ở $r=5\%$. Hai số sau thấp hơn giá trị kỳ vọng ($\approx51$ và $\approx18$) vì bảng báo cáo \emph{trung vị}
+theo quỹ đạo: lượng tăng tỷ lệ với $\int_0^1W_t^2\dd t$ (hay $\int(W_t-\overline W)^2\dd t$), một đại lượng lệch phải mạnh có trung vị chỉ
+khoảng $0{,}3$ (thay vì kỳ vọng $0{,}5$). \emph{Diện tích Lévy}: với nội suy tuyến tính, độ lệch của diện tích đoạn chỉ $0{,}3\%$ ở $r=5\%$;
+với phép gán $0$ cho cả $(t,W)$ nó vượt $100\%$ ngay ở $r=5\%$, vì điểm $(0,0)$ kéo đường về gốc tọa độ. Đáng chú ý, phép điền trung bình phá
+diện tích \emph{đoạn} ($12\%$ ở $5\%$, $56\%$ ở $20\%$) nhưng ít ảnh hưởng tới diện tích \emph{toàn cục} ($\rho(A_{12})\approx1$--$2\%$): các
+sai số $e_k=\overline W-W_k$ đổi dấu quanh trung bình của chính quỹ đạo và triệt tiêu nhau trong tích phân trên cả $[0,1]$, nhưng không triệt
+tiêu trên từng đoạn ngắn.
+
+\subsection{Tác động của cách điền tới sai số dự báo của năm mô hình}
+\label{sec:yc1-impute}
+
+\begin{formexp}
+\baitoan{Đo MSE kiểm tra của năm mô hình dưới sáu cách điền (gán $0$ cho $(t,W)$, gán $0$ chỉ cho $W$, trung bình, trung
+vị, LOCF, nội suy tuyến tính) ở $r=5\%$ và $r=20\%$, để tách tác động của \emph{cách điền} khỏi tác động của
+\emph{kiến trúc}.}
+\thietlap{$D_{\text{main}}$ ($T=1$, nhãn (S), $1.600/400$). Mặt nạ MCAR giữ điểm cuối, sinh tất định theo $(r,\text{cơ
+chế})$ nên mọi cách điền dùng chung một mặt nạ. Mô hình được huấn luyện lại trên dữ liệu đã điền (cả tập huấn luyện
+lẫn tập kiểm tra đều khuyết). \rnnz{}, \lstmz{} đọc $K=50$ bước của chuỗi đã điền. Mỗi mạng $5$ seed; tổng
+$2\times6\times(4\times5+1)=252$ lần huấn luyện cộng $21$ lần trên dữ liệu sạch. So sánh với dữ liệu sạch bằng kiểm định
+$t$ bắt cặp theo seed, hiệu chỉnh Holm trên $12$ so sánh của mỗi mô hình.}
+\ketqua{Bảng~\ref{tab:imputation6} (giá trị tuyệt đối) và Bảng~\ref{tab:imputation6-ratio} (tỷ số so với dữ liệu sạch).
+\emph{Gán $0$ cho $(t,W)$}: ở $r=5\%$, MSE của \sigolr{}, \sigrnn{}, \logsigrnn{} tăng $54\times$, $67\times$, $14{,}5\times$ ($384$; $455$;
+$152$), trong khi \rnnz{}, \lstmz{} chỉ tăng khoảng $1{,}9\times$; ở $r=20\%$ các tỷ số là $234\times$, $56\times$, $31\times$ so với $2{,}6\times$
+và $4{,}0\times$. \emph{Gán $0$ chỉ cho $W$}: nhẹ hơn hẳn với mô hình Signature ($1{,}6$--$8{,}3\times$) nhưng lại nặng hơn với mô hình thô
+ở $20\%$ ($8{,}3\times$ và $8{,}8\times$). \emph{Trung bình, trung vị}: gần như vô hại với mô hình Signature ở $5\%$ ($0{,}87$--$1{,}32\times$),
+tăng $1{,}1$--$2{,}4\times$ ở $20\%$, nhưng làm \lstmz{} tệ đi $2{,}8$--$8{,}6$ lần. \emph{LOCF và tuyến tính}: mọi tỷ số của ba mô hình Signature
+nằm trong $1{,}00$--$1{,}17\times$, của \lstmz{} trong $1{,}04$--$1{,}28\times$.}
+\phantich{(1) Thứ tự tác hại của các cách điền trùng thứ tự độ lớn sai số điền của Mệnh đề~\ref{prop:spikes}(b): tuyến tính (RMS $0{,}023$)
+$\approx$ LOCF ($0{,}032$) $\ll$ trung bình ($0{,}41$) $<$ trung vị $<$ gán $0$ ($0{,}71$), và nặng thêm một bậc khi trục thời gian bị phá
+(gán $0$ cho cả $(t,W)$). Với hai cách điền tốt, cả năm mô hình giữ nguyên mức sạch: khả năng chịu dữ liệu khuyết mà bài báo gán cho
+\logsigrnn{} thực chất là tính chất của \emph{cách điền} (bỏ điểm $=$ nội suy tuyến tính, Mệnh đề~\ref{prop:drop-linear}), không phải của
+kiến trúc.
+(2) Mô hình Signature nhạy với cách điền xấu hơn hẳn mô hình thô. Signature tích phân trên toàn bộ quỹ đạo nên mọi điểm điền đều để lại
+dấu vết (cặp xung, biến phân bậc hai tăng $12$--$27$ lần, diện tích Lévy đoạn lệch $12$--$100\%$, Bảng~\ref{tab:distortion}); mô hình thô
+chỉ đọc $51$ điểm, trong đó trung bình chỉ khoảng $2{,}5$ ($r=5\%$) hoặc $10$ ($r=20\%$) điểm rơi vào vị trí khuyết.
+(3) Một chi tiết ngược chiều: với mô hình thô, gán $0$ cho cả $(t,W)$ \emph{ít} hại hơn gán $0$ chỉ cho $W$ (ở $20\%$: \lstmz{} $33{,}6$ so với
+$74{,}2$; \rnnz{} $202$ so với $638$). Khi $t$ cũng về $0$, kênh thời gian đóng vai một cờ đánh dấu điểm khuyết mà mạng học được cách bỏ qua;
+khi chỉ $W$ về $0$, điểm điền trông như một quan sát thật. Với mô hình Signature thì ngược lại: trục thời gian đi lùi tạo ra những tam giác có
+diện tích khổng lồ (Mục~\ref{sec:lim-zero}).
+(4) Trong ba mô hình Signature, \logsigrnn{} suy giảm ít nhất dưới phép gán $0$ ($14{,}5\times$ so với $54\times$ và $67\times$ ở $5\%$), nhưng sai số
+tuyệt đối vẫn gấp $14$ lần mức sạch, nên không thể coi là ``bền''.
+(5) Về thống kê: vài ô của LOCF và tuyến tính có dấu sao (chẳng hạn \logsigrnn{} với LOCF ở $5\%$: $1{,}01\times$, còn ý nghĩa sau hiệu chỉnh
+Holm) là những khác biệt rất nhỏ nhưng nhất quán qua $5$ seed --- có ý nghĩa thống kê mà không có ý nghĩa thực tế.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{MSE kiểm tra ($\times10^{-6}$, $5$ seed) dưới sáu cách điền.}
+\label{tab:imputation6}
+\input{tables/imputation6}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Tỷ số MSE so với dữ liệu sạch của cùng mô hình. $^{*}$: $p<0{,}05$ (kiểm định $t$ bắt cặp), $^{**}$: còn ý nghĩa
+sau hiệu chỉnh Holm. \sigolr{} tất định nên không có kiểm định.}
+\label{tab:imputation6-ratio}
+\input{tables/imputation6_ratio}
+\end{table}
+
+\subsection{Thí nghiệm liều -- đáp ứng: ngưỡng biên độ sai số điền}
+\label{sec:yc1-dose}
+
+\paragraph{Cơ chế đưa sai số điền vào mô phỏng.} Tại các điểm khuyết ($r=5\%$, MCAR, giữ điểm cuối), giá trị được
+điền là giá trị thật cộng một sai số giả lập --- tức một ``bộ điền lý tưởng hóa'' có sai số đúng bằng $s\varepsilon_k$:
+\[
+  \widehat W_k=W_k+s\,\varepsilon_k,\qquad \varepsilon_k\overset{\text{iid}}{\sim}\mathcal N(0,1),\quad k\in\mathcal M,
+  \qquad e_k=s\,\varepsilon_k .
+\]
+$s$ là độ lệch chuẩn của sai số điền, đo theo đơn vị tuyệt đối của $W$: $s=0$ là điền hoàn hảo (trùng dữ liệu sạch),
+$s\approx0{,}022$ ứng với mức sai số của nội suy tuyến tính, $s\approx0{,}41$ và $0{,}71$ ứng với điền trung bình và gán $0$
+(Mệnh đề~\ref{prop:spikes}(b)), còn $s=2$ gấp hơn $60$ lần bước Brown $\sqrt\delta$. Như vậy trục $s$ đặt được mọi cách điền
+lên cùng một thang, dù sai số của các cách điền thật không phải nhiễu Gauss độc lập. Cùng một dãy $\varepsilon$ được dùng
+cho mọi mức $s$ (biến ngẫu nhiên chung), nên đường liều -- đáp ứng không bị nhiễu bởi việc rút lại $\varepsilon$, và mọi khác
+biệt giữa hai mức $s$ chỉ do biên độ.
+
+\begin{proposition}[Quy tắc ngưỡng cho mô hình đóng băng]\label{prop:threshold}
+Giả sử mô hình $f$ đã huấn luyện trên dữ liệu sạch, khả vi theo đầu vào, và các điểm khuyết thưa. Khi đó với $s$ nhỏ
+\[
+  \MSE(s)-\MSE(0)\approx c_f\,r\,s^2,\qquad
+  s^*\approx\sqrt{\frac{0{,}1\,\MSE(0)}{c_f\,r}},
+\]
+trong đó $s^*$ là mức làm MSE tăng $10\%$ và $c_f=\E\|\partial f/\partial W_k\|^2$ (trung bình theo vị trí và theo quỹ đạo).
+\end{proposition}
+\begin{proof}
+Khai triển bậc nhất $f(\widehat W)-f(W)\approx\sum_{k\in\mathcal M}\partial_kf\cdot s\varepsilon_k$. Các
+$\varepsilon_k$ độc lập với nhau và với dữ liệu, kỳ vọng $0$, nên số hạng chéo với sai số sẵn có của mô hình triệt tiêu
+trong kỳ vọng và $\E\big(\sum_k\partial_kf\,s\varepsilon_k\big)^2=s^2\sum_{k\in\mathcal M}\E(\partial_kf)^2\approx s^2\,rn\,\overline{\E(\partial_kf)^2}$.
+Gộp hằng số được $c_f$.
+\end{proof}
+
+Quy tắc ``$r\,s^{*2}\approx$ hằng số'' chỉ đúng cho mô hình \emph{đóng băng} và ở vùng $s$ nhỏ. Khi $s$ lớn, các số hạng
+bậc cao của Signature (đa thức bậc tới $5$ theo $s$, Mục~\ref{sec:q17}) chiếm ưu thế; khi mô hình được \emph{huấn luyện
+lại} trên dữ liệu nhiễu, nó học cách giảm trọng số của các tọa độ bị nhiễu, và đường đáp ứng có thể đi ngang thay vì
+tăng theo $s^2$. Vì vậy thí nghiệm đo cả hai chế độ.
+
+\begin{formexp}
+\baitoan{Đo đường liều -- đáp ứng: MSE kiểm tra theo biên độ sai số điền $s\in[0;2]$, và xác định ngưỡng $s^*$ từ đó
+sai số bắt đầu tăng có ý nghĩa cho từng mô hình.}
+\thietlap{$D_{\text{main}}$, $r=5\%$ MCAR giữ điểm cuối; $12$ mức $s\in\{0;\,0{,}02;\,0{,}05;\,0{,}1;\,0{,}2;\,0{,}3;\,0{,}45;\,
+0{,}6;\,0{,}8;\,1;\,1{,}4;\,2\}$; năm mô hình, $5$ seed ($3$ seed cho \rnnz{}, \lstmz{}). Hai chế độ: (i) \emph{huấn luyện lại} trên
+dữ liệu đã nhiễu ($11\times17=187$ lần huấn luyện); (ii) \emph{đóng băng}: mô hình đã huấn luyện trên dữ liệu sạch được đánh giá trên
+tập kiểm tra nhiễu (không tốn thêm lần huấn luyện). Ngưỡng $s^*$: mức nhỏ nhất mà MSE trung bình vượt mức sạch quá
+$10\%$ \emph{và} hiệu vượt hai lần sai số chuẩn gộp $\sqrt{\mathrm{SE}_s^2+\mathrm{SE}_0^2}$ (bảo thủ, vì bỏ qua tương quan dương giữa
+hai ô cùng seed). Độ biến dạng diện tích Lévy $\rho(A_{12})$ theo $s$ được đo trên cùng dữ liệu.}
+\ketqua{Bảng~\ref{tab:dose-retrain}, \ref{tab:dose-frozen}, \ref{tab:dose-threshold}, \ref{tab:dose-geometry}, Hình~\ref{fig:dose}.
+\emph{Huấn luyện lại}: ba mô hình Signature gần như phẳng tới $s\approx0{,}3$ (tỷ số $0{,}93$--$1{,}24\times$) và vượt ngưỡng ở
+$s^*=0{,}45$ (\sigolr{}), $0{,}8$ (\sigrnn{}), $1{,}0$ (\logsigrnn{}); tại $s=2$ các tỷ số là $4{,}0\times$, $8{,}8\times$ và $3{,}0\times$.
+\lstmz{} suy giảm sớm nhất ($s^*=0{,}2$; $7{,}6\times$ tại $s=2$); \rnnz{} dao động mạnh theo seed ($s^*=0{,}6$). \emph{Đóng băng}: mọi mô hình
+vượt ngưỡng ở $s^*=0{,}45$, trừ \lstmz{} ($0{,}2$). Sau ngưỡng, hai mạng trên Signature bùng nổ: tại $s=2$, \sigrnn{} lên $21.684$ và
+\logsigrnn{} lên $8.285$ (gấp khoảng $3.200$ và $790$ lần mức sạch), trong khi \sigolr{} chỉ lên $566$ ($79\times$), \rnnz{} và \lstmz{} lên
+$1.302$ và $515$. Các đại lượng hình học tăng đúng như Mệnh đề~\ref{prop:spikes}: biến phân bậc hai tăng $1+2rns^2/T$, $\rho(A_{12})$ tỷ lệ
+thuận với $s$ (Bảng~\ref{tab:dose-geometry}).}
+\phantich{(1) Hai chế độ trả lời hai câu hỏi khác nhau. Mô hình \emph{đóng băng} đo độ nhạy của hàm đã học: đường đáp ứng tăng đều
+theo $s$ và ở vùng $s$ nhỏ tăng theo $s^2$ như Mệnh đề~\ref{prop:threshold} (tỷ số $\Delta\MSE(0{,}2)/\Delta\MSE(0{,}1)$ của \rnnz{},
+\lstmz{}, \sigrnn{}, \logsigrnn{} là $3{,}0$--$4{,}3$, lý thuyết là $4$). Phân tích định lượng của quy tắc ngưỡng ở Mục~\ref{sec:q14}.
+(2) Sau ngưỡng, các mạng đóng băng trên Signature bùng nổ vì tọa độ bậc $k$ theo $W$ tăng như $s^k$ (Định lý~\ref{thm:polynomial}) và đẩy
+đầu vào ra khỏi miền mà LSTM đã thấy khi huấn luyện; \sigolr{} tuyến tính theo đặc trưng nên chỉ tăng theo một đa thức.
+(3) Mô hình \emph{huấn luyện lại} học trên chính dữ liệu nhiễu và giảm trọng số các tọa độ bị nhiễu, nên đường đáp ứng đi ngang rất lâu:
+\logsigrnn{} chịu được $s=0{,}8$ --- gấp $25$ lần bước Brown $\sqrt\delta$ --- mà không suy giảm có ý nghĩa, \sigrnn{} chịu được $s=0{,}6$.
+Khác biệt nhỏ ở các mức $s$ thấp ($1{,}04$--$1{,}09\times$) không do nhiễu mà do quỹ đạo huấn luyện đổi khi dữ liệu đổi một chút, cùng cỡ với
+dao động theo seed.
+(4) \lstmz{} nhạy nhất ở cả hai chế độ: nó đọc trực tiếp các giá trị $\widehat W_k$, và khi một trong $51$ điểm đọc là điểm điền thì sai số $s\varepsilon_k$
+đi thẳng vào đầu vào.
+(5) Đặt cạnh Bảng~\ref{tab:imputation6}: ngưỡng $0{,}2$--$0{,}45$ lớn hơn nhiều sai số của nội suy tuyến tính ($0{,}022$) và LOCF ($0{,}032$),
+nhưng xấp xỉ hoặc nhỏ hơn sai số của điền trung bình ($0{,}41$) và gán $0$ ($0{,}71$) --- đúng ranh giới giữa nhóm cách điền vô hại và nhóm
+cách điền gây hại của Mục~\ref{sec:yc1-impute}.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Chế độ huấn luyện lại: MSE kiểm tra ($\times10^{-6}$) và tỷ số so với $s=0$ theo biên độ sai số điền $s$ ($r=5\%$).}
+\label{tab:dose-retrain}
+\input{tables/dose_retrain}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Chế độ đóng băng: MSE kiểm tra ($\times10^{-6}$, trung bình $5$ seed của mô hình sạch) của mô hình huấn luyện trên dữ liệu sạch, đánh giá
+trên dữ liệu có sai số điền.}
+\label{tab:dose-frozen}
+\input{tables/dose_frozen}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Ngưỡng $s^*$ (vượt $10\%$ và vượt $2$ sai số chuẩn), $r=5\%$.}
+\label{tab:dose-threshold}
+\input{tables/dose_threshold}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Biến dạng hình học theo biên độ sai số điền $s$ ($r=5\%$, $D_{\text{main}}$); trong ngoặc là dự báo của Mệnh đề~\ref{prop:spikes}:
+biến phân bậc hai tăng $2s^2$ và diện tích Lévy lệch $\delta s\varepsilon_k$ tại mỗi điểm khuyết.}
+\label{tab:dose-geometry}
+\input{tables/dose_geometry}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/dose.pdf}
+\caption{Đường liều -- đáp ứng (thang log -- log; $s=0$ được vẽ tại $0{,}01$).}
+\label{fig:dose}
+\end{figure}

@@ -1,0 +1,163 @@
+% =======================================================================================
+\section{Nhiễu đo}
+\label{sec:noise}\label{sec:group3}
+% =======================================================================================
+
+Mục~\ref{sec:missing} giả định các giá trị quan sát được là chính xác. Mục này xét trường hợp dữ liệu bị nhiễu, theo hai kịch bản: sai số
+điền tại các vị trí khuyết đã biết (kịch bản A, mở rộng thí nghiệm liều--đáp ứng của Mục~\ref{sec:yc1-dose}) và nhiễu đo trắng tại mọi điểm,
+kể cả điểm cuối (kịch bản B). Mục~\ref{sec:q16} xây dựng quy trình ước lượng mù mức nhiễu rồi làm trơn Kalman--RTS trước khi tính đặc trưng;
+Mục~\ref{sec:q17} chứng minh rằng sai số của các tọa độ signature và log-signature là đa thức theo mức nhiễu, qua đó giải thích hình dạng của
+các đường đáp ứng đã quan sát.
+
+\subsection{Ước lượng mù mức nhiễu và làm trơn Kalman--RTS}
+\label{sec:q16}
+
+Khi không có quỹ đạo sạch để đối chiếu, mức nhiễu phải được ước lượng từ chính dữ liệu bị nhiễu. Mệnh đề sau cho các ước lượng mô men
+dùng được trong cả hai kịch bản.
+
+\begin{proposition}[Ước lượng mù]\label{prop:blind}
+Gọi $q$ là phương sai một bước Brown ($q=\delta$).
+(a) Nhiễu trắng tại mọi điểm: với $d_k=\widehat W_{k+1}-\widehat W_k$,
+\[
+  \E d_k^2=q+2s^2,\qquad \E d_kd_{k+1}=-s^2,
+\]
+nên $\hat s^2=-\overline{d_kd_{k+1}}$ và $\hat q=\overline{d_k^2}-2\hat s^2$ là ước lượng mô men không chệch, không cần quỹ đạo sạch.
+(b) Nhiễu chỉ tại các điểm điền đã biết vị trí: phần dư $\rho_k$ của $\widehat W_k$ quanh dây cung nối hai điểm sạch gần nhất (cách $a$ bước bên trái,
+$b$ bước bên phải) thỏa $\E\rho_k^2=q\,ab/(a+b)+s^2$.
+\end{proposition}
+\begin{proof}
+(a) $d_k=\Delta W_{k+1}+s(\varepsilon_{k+1}-\varepsilon_k)$ với các số hạng độc lập: $\E d_k^2=q+2s^2$; trong $\E d_kd_{k+1}$ chỉ còn
+$\E[s(\varepsilon_{k+1}-\varepsilon_k)\,s(\varepsilon_{k+2}-\varepsilon_{k+1})]=-s^2$. (b) $\rho_k=(W_k-\text{dây cung})+s\varepsilon_k$; số hạng đầu là cầu Brown
+với phương sai $q\,ab/(a+b)$ (Mệnh đề~\ref{prop:bridge}), độc lập với $\varepsilon_k$.
+\end{proof}
+
+Khi đã có $(\hat q,\hat s)$, quỹ đạo là một mô hình không gian trạng thái tuyến tính Gauss: $W_{k+1}=W_k+\eta_k$, $\Var\eta_k=q$, quan sát
+$\widehat W_k=W_k+\nu_k$, $\Var\nu_k=R_k$ ($R_k=\hat s^2$ ở điểm nhiễu, $0$ ở điểm chính xác). Lượt lọc Kalman~\cite{kalman1960} theo chiều tiến và lượt làm trơn Rauch--Tung--Striebel~\cite{rts1965} lùi
+cho đúng $\E[W_k\mid\text{mọi quan sát}]$, tức bộ ước lượng sai số bình phương nhỏ nhất (xem thêm~\cite{sarkka2013}).
+
+\begin{proposition}[Giới hạn ở điểm cuối]\label{prop:kalman-end}
+Với nhiễu trắng phương sai $R$ tại mọi điểm, phương sai hậu nghiệm của bộ lọc hội tụ về nghiệm dương của $P^2+qP-qR=0$,
+\[
+  P_\infty=\tfrac12\big(\sqrt{q^2+4qR}-q\big)\approx\sqrt{qR}\quad(R\gg q).
+\]
+Lượt làm trơn không cải thiện được điểm cuối (không có quan sát sau $T$), nên sai số còn lại tại $W_T$ có phương sai $P_\infty$, và theo lập luận của
+Mệnh đề~\ref{prop:endpoint}, sai số dự báo $Y_T$ tăng thêm xấp xỉ $\E[Y_T^2]\,P_\infty$. Đo lặp điểm cuối $m$ lần thay $R$ bằng $R/m$ tại riêng điểm đó.
+\end{proposition}
+\begin{proof}
+Một bước dự báo -- cập nhật: $P^-=P+q$, $P^+=P^-R/(P^-+R)$. Điểm bất động $P=(P+q)R/(P+q+R)$ tương đương $P^2+qP-qR=0$. Ở điểm cuối, phân phối làm trơn
+trùng phân phối lọc. Phần còn lại như chứng minh Mệnh đề~\ref{prop:endpoint} với $\xi\sim\mathcal N(0,P_\infty)$ thay cho số gia đoạn cuối.
+\end{proof}
+
+\exphead{Mục tiêu} Xây dựng quy trình hai bước khi không biết tín hiệu sạch: (1) ước lượng mù mức nhiễu $\hat s$; (2) làm trơn Kalman--RTS rồi mới tính đặc
+trưng; đo mức phục hồi sai số dự báo.
+
+\exphead{Thiết lập} $D_{\text{main}}$; \sigolr{}, \sigrnn{}, \logsigrnn{}, $5$ seed, huấn luyện lại trên dữ liệu đã xử lý. \emph{Kịch bản A} (sai số điền): $r=20\%$
+MCAR giữ điểm cuối, $\widehat W_k=W_k+s\varepsilon_k$ tại điểm khuyết, $s\in\{0{,}03;\,0{,}1;\,0{,}3;\,1\}$; năm cách xử lý: không lọc; bỏ giá trị điền
+và nối thẳng lại (biết vị trí); Kalman--RTS với $\hat s$ ước lượng mù theo Mệnh đề~\ref{prop:blind}(b); bộ lọc Hampel~\cite{hampel1974} (không cần biết vị trí: đánh dấu
+điểm có sai phân bậc hai vượt $4$ lần độ lệch chuẩn bền rồi nối thẳng lại); trung bình trượt $5$ điểm. \emph{Kịch bản B} (nhiễu đo trắng tại mọi điểm,
+kể cả điểm cuối): $s\in\{0{,}01;\,0{,}03;\,0{,}1\}$; không lọc, Kalman--RTS với $(\hat q,\hat s)$ theo Mệnh đề~\ref{prop:blind}(a), và Kalman--RTS khi điểm
+cuối được đo lặp $10$ lần.
+
+\exphead{Kết quả} Bảng~\ref{tab:denoise-a}, Bảng~\ref{tab:denoise-b}. \emph{Ước lượng mù} chính xác ở mọi mức: $\hat s=0{,}0300$; $0{,}1001$; $0{,}3003$;
+$1{,}0009$ (kịch bản A) và $\hat s=0{,}0101$; $0{,}0300$; $0{,}0999$ với $\hat q/\delta=1{,}000$--$1{,}012$ (kịch bản B). \emph{Kịch bản A}: không lọc thì
+vô hại tới $s=0{,}3$ nhưng ở $s=1$ sai số tăng $2{,}7$--$5{,}3$ lần (\sigolr{} $32{,}5$, \sigrnn{} $41{,}3$, \logsigrnn{} $27{,}9$); Kalman--RTS đưa
+cả ba về đúng mức của dữ liệu khuyết điền tuyến tính ($7{,}2$; $7{,}7$; $10{,}7$) ở mọi $s$; Hampel gần bằng Kalman ($\le11{,}5$ ở $s=1$); trung bình trượt
+gây hại ở mọi mức ($13$--$18$ ở $s=0{,}03$, $769$--$1.336$ ở $s=1$). \emph{Kịch bản B}: không lọc, sai số tăng nhanh theo $s$ ($12{,}7$; $72$; $455$ với
+\sigolr{}); Kalman--RTS giảm được $1{,}6$--$3{,}8$ lần ở $s\ge0{,}03$ ($43{,}7$ và $131$); đo lặp điểm cuối $10$ lần đưa sai số về gần mức sạch khi
+$s\le0{,}03$ ($7{,}5$ và $11{,}2$) và còn $37{,}5$ ở $s=0{,}1$.
+
+\exphead{Phân tích} (1) \emph{Ước lượng mù hoạt động đúng như Mệnh đề~\ref{prop:blind}}: chỉ từ dữ liệu bị nhiễu, các ước lượng mô men cho $\hat s$ lệch không quá
+$1\%$ và $\hat q$ lệch không quá $1{,}2\%$, nên bước làm trơn không cần biết trước mức nhiễu.
+(2) \emph{Kịch bản A}: khi vị trí điền đã biết và $s\gg\sqrt\delta$, bộ làm trơn tối ưu gần như bỏ qua giá trị điền và trở thành nội suy tuyến tính
+qua các điểm sạch (đúng như cầu Brown, Mệnh đề~\ref{prop:bridge}), nên kết quả trùng cách ``bỏ giá trị điền, nối thẳng lại''. Ở $s=0{,}03\approx\sqrt\delta$,
+giá trị điền còn mang chút thông tin và Kalman nhỉnh hơn nối thẳng lại một chút ($7{,}16$ so với $7{,}21$ với \sigolr{}). Hampel không cần biết vị trí mà
+gần bằng Kalman, vì sai số điền lớn hiện rõ như những gai trên sai phân bậc hai. Trung bình trượt làm mất chính độ nhám Brown mà nhãn phụ thuộc vào
+(biến phân bậc hai, diện tích Lévy), nên gây hại nhiều hơn bản thân sai số điền.
+(3) \emph{Kịch bản B}: phần sai số còn lại sau Kalman đến gần như hoàn toàn từ điểm cuối, đúng Mệnh đề~\ref{prop:kalman-end}. Công thức
+$\E[Y_T^2]\,P_\infty$ (với $\E[Y_T^2]=0{,}0508$) dự báo mức tăng $4{,}7$; $29$; $137$ ở $s=0{,}01$; $0{,}03$; $0{,}1$, và đo được với \sigolr{} là $5{,}3$;
+$36{,}6$; $124$. Khi đo lặp điểm cuối $10$ lần, cùng công thức với phương sai điểm cuối đã cập nhật dự báo $0{,}5$; $4{,}3$; $40$, đo được $0{,}4$; $4{,}1$;
+$30$. Không lọc thì điểm cuối mang trọn nhiễu $s$, và mức tăng xấp xỉ $\E[Y_T^2]s^2$ ($5{,}1$; $46$; $508$, đo được $5{,}6$; $65$; $447$).
+(4) Hệ quả: lọc nhiễu bên trong quỹ đạo là cần nhưng không đủ; khoản lời lớn nhất đến từ việc đo chính xác điểm cuối. Đây là cùng một thông điệp
+với Mục~\ref{sec:endpoint}: với bài toán này, chất lượng của $W_T$ quyết định sai số dự báo.
+
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Kịch bản A: sai số điền tại $20\%$ điểm. MSE kiểm tra ($\times10^{-6}$, $5$ seed); $\hat s$ là ước lượng mù (chỉ có ở cách xử lý Kalman).}
+\label{tab:denoise-a}
+\input{tables/denoise_a}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Kịch bản B: nhiễu đo trắng tại mọi điểm. MSE kiểm tra ($\times10^{-6}$, $5$ seed); $\hat s$, $\hat q/\delta$: ước lượng mù.}
+\label{tab:denoise-b}
+\input{tables/denoise_b}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/denoise.pdf}
+\caption{MSE kiểm tra ($\times10^{-6}$, thang log; trung bình $5$ seed) của ba mô hình signature theo độ lệch chuẩn nhiễu $s$. Trái: kịch bản A (sai số điền tại $20\%$ điểm), không lọc (đường liền, ký hiệu đặc) và sau khi làm trơn Kalman--RTS (đường đứt, ký hiệu rỗng). Phải: kịch bản B (nhiễu đo trắng tại mọi điểm), thêm trường hợp làm trơn Kalman--RTS khi điểm cuối được đo lặp $10$ lần (đường chấm). Số liệu như Bảng~\ref{tab:denoise-a} và Bảng~\ref{tab:denoise-b}.}
+\label{fig:denoise}
+\end{figure}
+
+Hình~\ref{fig:denoise} trình bày các số liệu của hai bảng trên theo mức nhiễu.
+
+\subsection{Cấu trúc đa thức của sai số đặc trưng theo mức nhiễu}
+\label{sec:q17}
+
+Các đường đáp ứng ở Mục~\ref{sec:yc1-dose} và ở trên tăng chậm khi biên độ nhiễu nhỏ rồi tăng nhanh khi biên độ lớn. Định lý sau giải
+thích hình dạng đó từ cấu trúc của chính các tọa độ đặc trưng.
+
+\begin{theorem}[Cấu trúc đa thức theo mức nhiễu]\label{thm:polynomial}
+Cho đường gấp khúc $X^s=(t,\,W+sE)$, trong đó $E$ là một đường nhiễu cố định (chẳng hạn $E_k=\varepsilon_k$ tại các điểm điền, $0$ ở nơi khác). Với một từ
+$w=i_1\cdots i_k$ trên bảng chữ $\{1,2\}$ ($1$ là $t$, $2$ là $W$), gọi $|w|_W$ là số chữ $2$ trong $w$.
+\begin{enumerate}[label=(\alph*)]
+\item $S^w(X^s)$ là đa thức theo $s$ bậc không quá $|w|_W$, với hệ số tự do $S^w(X^0)$ và hệ số bậc cao nhất là tích phân lặp có $E$ ở mọi vị trí chữ
+  $2$.
+\item Mọi tọa độ log-signature ứng với từ Lyndon $w$ cũng là đa thức theo $s$ bậc không quá $|w|_W$.
+\item Do đó, với $s\to0$ mọi tọa độ có hệ số bậc nhất khác $0$ biến thiên tuyến tính (độ dốc $1$ trên đồ thị log--log của độ lệch), còn với $s$ lớn độ
+  dốc tiến tới bậc thực sự của đa thức.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $S^w(X^s)=\int_{0<u_1<\dots<u_k<T}\dd X^{i_1}_{u_1}\cdots\dd X^{i_k}_{u_k}$ và tích phân lặp đa tuyến tính theo từng vi phân. Thay
+$\dd X^2=\dd W+s\,\dd E$ tại mỗi vị trí chữ $2$ và khai triển: mỗi tập con $J$ các vị trí chữ $2$ cho một số hạng $s^{|J|}$ nhân với tích phân lặp có $E$ ở
+các vị trí thuộc $J$ và $W$ ở các vị trí còn lại; $|J|\le|w|_W$. (b) Trong đại số tensor cắt bậc, $\log(1+a)=\sum_j(-1)^{j+1}a^{\otimes j}/j$, nên hệ số của
+$e_w$ trong $\log S$ là tổng các tích $S^{u_1}\cdots S^{u_j}$ với $u_1\cdots u_j=w$ (nối từ). Số chữ $2$ cộng lại đúng bằng $|w|_W$, nên theo (a) mỗi tích
+có bậc không quá $|w|_W$. Tọa độ theo cơ sở Lyndon là tổ hợp tuyến tính của các hệ số $e_v$ với $v$ có cùng số chữ $1$ và chữ $2$ như $w$ (phép đổi cơ
+sở bảo toàn đa bậc), nên kết luận giữ nguyên. (c) Với đa thức $p(s)-p(0)=c_1s+\dots+c_Ks^K$: khi $s\to0$, $|p(s)-p(0)|\sim|c_1|s$; khi $s\to\infty$,
+$\sim|c_K|s^K$.
+\end{proof}
+
+Kiểm chứng số (Bảng~\ref{tab:polynomial}): sai phân hữu hạn cấp $k+1$ của mọi tọa độ bậc $k$ theo $W$ triệt tiêu tới $10^{-15}$--$10^{-12}$ (tương
+đối), tức bậc đa thức đúng như định lý; ở vùng $s$ nhỏ độ dốc log--log của mọi nhóm tọa độ đều bằng $1{,}00$--$1{,}02$, ở vùng $s$ lớn độ dốc tăng theo
+bậc ($1{,}0$; $2{,}0$; $2{,}3$; $3{,}5$ với $|w|_W=1,2,3,4$ của signature toàn cục) nhưng chưa đạt bậc danh nghĩa vì ở $s=2$ các số hạng bậc thấp vẫn còn
+đóng góp. Riêng tọa độ $S^{22222}=(W_T-W_0)^5/120$ chỉ phụ thuộc điểm cuối (vốn được giữ) nên không đổi. Hai quan sát nữa: đặc trưng \emph{theo
+đoạn} nhạy hơn đặc trưng toàn cục rất nhiều (ở $s=2$, độ lệch tương đối của tọa độ tuyến tính là $108\%$ so với $1{,}9\%$), vì số gia của một đoạn ngắn
+cùng cỡ với nhiễu; và tọa độ log-signature lệch tương đối \emph{nhiều hơn} tọa độ signature cùng $|w|_W$ ($59\%$ so với $20\%$ với $|w|_W=2$), vì sau
+khi trừ các tích, giá trị của chúng nhỏ hơn.
+
+Ý nghĩa: log-signature \emph{không} biến sai số phi tuyến thành tuyến tính. Điều nó làm là bỏ các tọa độ dư thừa (các tích của tọa độ khác, thường có
+bậc theo $W$ cao). Ở bậc $M=4$, trong các tọa độ phụ thuộc $W$, tỷ lệ tọa độ \emph{đúng tuyến tính} ($|w|_W=1$) của log-signature cao hơn của signature
+(Bảng~\ref{tab:wcounts}), nên một bộ đọc tuyến tính hay gần tuyến tính trên log-signature ít bị khuếch đại sai số bậc cao hơn. Còn đường đáp ứng đi
+ngang khi huấn luyện lại (Mục~\ref{sec:yc1-dose}) là do mô hình học lại trọng số trên dữ liệu nhiễu, giảm trọng số của các tọa độ bị nhiễu nặng, chứ
+không phải do bản thân đặc trưng.
+
+\begin{table}[H]
+\centering\small
+\caption{Số tọa độ theo số chữ $W$ của từ ($d=2$, bậc $4$).}
+\label{tab:wcounts}
+\input{tables/wcounts}
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Kiểm chứng số Định lý~\ref{thm:polynomial} trên $400$ quỹ đạo kiểm tra với hướng nhiễu của thí nghiệm liều--đáp ứng ($r=5\%$): sai phân hữu hạn
+cấp $k+1$ (theo bước $s=0{,}5$) của các tọa độ bậc $k$ theo $W$, chia cho độ lớn của tọa độ; độ dốc log--log của độ lệch tương đối ở vùng $s$ nhỏ và $s$
+lớn; độ lệch tương đối trung vị tại $s=0{,}1$ và $s=2$.}
+\label{tab:polynomial}
+\input{tables/polynomial}
+\end{table}

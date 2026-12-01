@@ -1,0 +1,88 @@
+% ======================= 8. Thảo luận và kết luận =======================
+\section{Thảo luận và kết luận}
+
+\begin{frame}{Tổng hợp các phát hiện (1/2)}
+\small
+\textbf{Độ tin cậy của kết quả công bố}
+\begin{enumerate}
+\item Các con số của Bảng 2 không tái lập được: ba mô hình signature cho $6{,}8$--$10{,}5\times10^{-6}$, gấp $2$--$5$ lần; trên \olrN{} bộ dữ liệu
+  chỉ $0{,}5$--$1{,}5\%$ số bộ cho sai số thấp như $3{,}69$ của \sigolr{}.
+\item \logsigrnn{} không phải mô hình tốt nhất: với $5$ seed, \sigrnn{} và \sigolr{} tốt hơn; nguyên nhân chính là quy tắc dừng theo MSE của một lô.
+\item ``Sàn sai số'' của \sigolr{} là độ chệch của phép cắt bậc 5: bậc $7$--$8$ giảm khoảng $100$ lần; lưới 1k chứa gần trọn thông tin (sàn $0{,}0065\times10^{-6}$).
+\end{enumerate}
+\textbf{Thiết kế đặc trưng và mô hình}
+\begin{enumerate}\setcounter{enumi}{3}
+\item Lợi thế lớn của signature trong Bảng 2 đến chủ yếu từ việc \rnnz{} đọc chuỗi quá dài; \lstmz{} đọc $K=50$ chỉ kém \sigrnn{} khoảng $20\%$; $K^*\approx50$.
+\item Số đoạn và bậc cắt chọn theo hằng số thời gian ($\pi\Delta u\lesssim2$ với $m=4$): $(4,4)$ cho $10{,}1$ ở $T=1$ nhưng $866$ ở $T=10$, nơi cần $N\approx16$--$32$.
+  Ở cùng bậc, signature không kém log-signature.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Tổng hợp các phát hiện (2/2)}
+\small
+\textbf{Dữ liệu khuyết}
+\begin{enumerate}\setcounter{enumi}{5}
+\item Khả năng chịu dữ liệu khuyết là tính chất của phép điền: dưới nội suy tuyến tính hoặc LOCF cả năm mô hình giữ mức sạch; dưới phép gán $0$,
+  ba mô hình signature tăng $14$--$234$ lần; ngưỡng $s^*\approx0{,}2$--$0{,}45$ dự báo được bằng quy tắc bậc hai.
+\item Nội suy tuyến tính là phép điền nên dùng: sai số điền nhỏ nhất (cầu Brown), rẻ nhất; mọi phép điền cục bộ cho sai số dự báo như nhau tới $50\%$.
+\item Điểm cuối quyết định: khi $W_T$ được quan sát, sai số không đổi tới $70\%$ khuyết; khi $W_T$ có thể mất, sai số tăng theo $\E[Y_T^2]\,\delta\,r/(1-r)$,
+  giải thích $88$--$106\%$ mức suy giảm.
+\item Cơ chế khuyết quan trọng hơn tỷ lệ khuyết: MNAR bão hòa làm sai số tăng $24$--$40$ lần với mọi mô hình.
+\end{enumerate}
+\textbf{Nhiễu đo}
+\begin{enumerate}\setcounter{enumi}{9}
+\item Ước lượng mù lệch không quá $1\%$; Kalman--RTS khử nhiễu bên trong quỹ đạo; phần còn lại khớp $\E[Y_T^2]P_\infty$ ở điểm cuối, và đo lặp điểm cuối
+  $10$ lần đưa sai số về gần mức sạch khi $s\le0{,}03$.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Khuyến nghị thực hành}
+\begin{enumerate}
+\item \textbf{Báo cáo trên nhiều seed và nhiều bộ dữ liệu}, kèm độ lệch chuẩn, kiểm định bắt cặp và hiệu chỉnh cho nhiều so sánh; với sai số đuôi nặng,
+  báo cáo thêm trung vị và khoảng tin cậy bootstrap.
+\item \textbf{Điền khuyết bằng nội suy tuyến tính (hoặc LOCF)} trước khi tính signature; tránh mọi phép gán hằng số, đặc biệt là gán $0$ cho kênh thời gian.
+\item \textbf{Bảo vệ điểm cuối}: quan sát $W_T$ là đầu vào quan trọng nhất; nếu có nhiễu, đo lặp hoặc làm trơn có kiểm soát.
+\item \textbf{Kiểm tra cơ chế khuyết} trước khi kết luận về độ bền; nghi MNAR thì phải mô hình hóa cơ chế khuyết, không chỉ điền.
+\item \textbf{Chọn bậc cắt theo cỡ mẫu} bằng kiểm định chéo (kèm ridge khi số tọa độ gần cỡ mẫu), thay vì cố định bậc $5$.
+\item \textbf{Thay quy tắc dừng theo MSE của một lô} bằng dừng sớm trên tập kiểm định, hoặc ít nhất là trung bình trượt của MSE lô.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Hạn chế của nghiên cứu}
+\small
+\begin{itemize}
+\item \textbf{Một phương trình, dữ liệu mô phỏng}: SDE một chiều với một chuyển động Brown; chưa kiểm chứng cho SDE nhiều chiều hay dữ liệu thật.
+\item \textbf{Chân trời}: phần lớn thí nghiệm ở $T=1$; $T=10$ chỉ có trong lưới $(N,m)$ và phân tích sàn sai số; kịch bản lưới $50$k dùng lại kết quả sẵn có.
+\item \textbf{Số seed}: $5$ seed cho mỗi cấu hình mạng ($3$ seed cho hai mô hình chuỗi thô trong bốn thí nghiệm phụ); khác biệt nhỏ hơn dao động theo seed không phân giải được.
+\item \textbf{Giao thức huấn luyện}: giữ quy tắc dừng của bài báo gốc để so sánh được, nên mức sai số tuyệt đối của các mạng phụ thuộc vào nó.
+\item \textbf{Mô hình sai số}: sai số điền và nhiễu đo mô phỏng là Gauss độc lập; khuyết chỉ xảy ra trên kênh $W$.
+\item \textbf{Phạm vi}: các thí nghiệm PenDigits, NTU RGB+D 120 và ChaLearn 2013 của bài báo gốc không thuộc phạm vi báo cáo.
+\item \textbf{Bản ghi kết quả}: một phần các lần chạy được khôi phục từ nhật ký; hệ quả duy nhất là một số ô MSE huấn luyện để trống.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kết luận và hướng phát triển}
+\small
+\begin{block}{Kết luận}
+Các con số của Bảng 2 không tái lập được và \logsigrnn{} không phải mô hình tốt nhất trên dữ liệu sạch. Ưu thế của signature so với mô hình chuỗi thô có
+thật nhưng nhỏ hơn nhiều so với Bảng 2, và phụ thuộc vào việc chọn số đoạn và bậc cắt theo thang thời gian của nghiệm. Độ bền trước dữ liệu khuyết là
+tính chất của phép điền và của việc quan sát được điểm cuối, không phải của kiến trúc.
+\end{block}
+\textbf{Hướng phát triển}
+\begin{enumerate}
+\item \textbf{Đưa mặt nạ khuyết vào mô hình}: signature của đường tăng cường $(t,W,M)$ để tự học cách xử lý MNAR.
+\item \textbf{Cận dưới cho từng kịch bản}: rủi ro Bayes của mọi kịch bản khuyết và nhiễu, tách phần sai số do dữ liệu và do mô hình.
+\item \textbf{Mở rộng ra ngoài bài toán một chiều}: dữ liệu thật có khuyết và SDE nhiều chiều.
+\item \textbf{Đặc trưng bền với nhiễu}: signature của đường đã làm trơn Kalman--RTS, hoặc signature kỳ vọng theo phân phối hậu nghiệm của quỹ đạo.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[noframenumbering]
+\vfill
+\centering
+{\usebeamercolor[fg]{title}\Large\bfseries Cảm ơn quý thầy cô và các bạn đã lắng nghe!\par}
+\bigskip
+{\large Câu hỏi và thảo luận\par}
+\vfill
+{\footnotesize\color{softgray}Bảng số liệu đầy đủ của mọi thí nghiệm nằm ở phần Phụ lục phía sau.\par}
+\end{frame}

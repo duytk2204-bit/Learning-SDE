@@ -1,0 +1,117 @@
+\section{Đặc trưng log-signature}
+\label{sec:logsig}
+
+Vector signature dư thừa về mặt đại số (Mệnh đề~\ref{prop:shuffle}). Mục này trình bày log-signature, biểu
+diễn khử phần dư thừa đó bằng đại số Lie tự do. Thứ tự trình bày gồm định nghĩa và định lý Chen về phần tử
+Lie, cơ sở Lyndon cùng công thức Witt cho số chiều, mức tăng số chiều theo bậc cắt, công thức
+Baker--Campbell--Hausdorff cho việc ghép đoạn, và ba lưu ý đại số khi sử dụng log-signature làm đặc trưng.
+
+\subsection{Hoán tử Lie và định nghĩa log-signature}
+
+Với $a,b$ trong đại số tensor, hoán tử (móc) Lie là $[a,b]=a\tens b-b\tens a$. Không gian con sinh bởi
+$e_1,\dots,e_d$ cùng mọi móc lồng nhau $[e_i,e_j]$, $[e_i,[e_j,e_k]]$, \ldots{} là \emph{đại số Lie tự do}
+$\mathcal L(\R^d)$; phần cắt bậc $M$ của nó ký hiệu $\mathcal L^{(M)}$.
+
+\begin{definition}[Log-signature]
+Viết $S(X)=1+\tilde S(X)$ với $\tilde S$ gồm các bậc dương. Log-signature cắt bậc $M$ là
+\[
+  \log_\tens S(X)=\tilde S-\tfrac12\tilde S^{\tens2}+\tfrac13\tilde S^{\tens3}-\cdots+\tfrac{(-1)^{M-1}}{M}\tilde S^{\tens M}
+  \quad(\text{cắt ở bậc } M).
+\]
+\end{definition}
+
+\begin{theorem}[Chen: log-signature là phần tử Lie]\label{thm:chen-lie}
+Với mọi đường biến phân bị chặn, $\log_\tens S(X)\in\mathcal L^{(M)}$, và $\exp_\tens$ là song ánh từ $\mathcal L^{(M)}$ lên
+tập các signature cắt bậc $M$ (nhóm các phần tử ``giống nhóm''); nói riêng $S=\exp_\tens(\log_\tens S)$.
+\end{theorem}
+\begin{proof}[Phác thảo chứng minh]
+Trang bị cho đại số tensor phép đối tích $\Delta$ là đồng cấu đại số với $\Delta(e_i)=e_i\tens1+1\tens e_i$. Đẳng thức
+xáo trộn (Mệnh đề~\ref{prop:shuffle}) tương đương với $\Delta S(X)=S(X)\tens S(X)$ (phần tử giống nhóm). Lấy
+logarit hai vế: vì $\log$ biến tích của các phần tử giao hoán $S\tens1$ và $1\tens S$ thành tổng, ta có
+$\Delta\log S=\log S\tens1+1\tens\log S$, tức $\log S$ là phần tử nguyên thủy. Tiêu chuẩn Friedrichs nói phần tử
+nguyên thủy của đại số tensor chính là các phần tử Lie. Chiều ngược lại: nếu $\ell$ là phần tử Lie thì
+$\exp\ell$ giống nhóm, và mọi phần tử giống nhóm cắt bậc $M$ đều là signature của một đường gấp khúc (định lý
+Chow), nên $\exp_\tens$ là song ánh giữa hai tập.
+\end{proof}
+
+Như vậy ở cùng bậc $M$, signature và log-signature chứa \emph{cùng một lượng thông tin} về đường (khôi phục
+được lẫn nhau). Ở bậc 1, log-signature bằng $(S^1,S^2)$; ở bậc 2, hệ số của $[e_1,e_2]$ chính là diện tích Lévy
+$A_{12}$, còn các thành phần đối xứng $S^{11}$, $S^{22}$, $S^{12}+S^{21}$ triệt tiêu.
+
+
+\subsection{Cơ sở Lyndon và công thức Witt}
+Các kết quả đại số của tiểu mục này có thể tham khảo trong~\cite{reutenauer1993}.
+
+Để biểu diễn $\log_\tens S$ thành vector tọa độ cần một cơ sở của $\mathcal L$. Một \emph{từ Lyndon} là một từ khác
+rỗng nhỏ hơn thực sự (theo thứ tự từ điển) mọi hậu tố thật sự của nó. Với bảng chữ cái $\{1,2\}$, các từ Lyndon
+độ dài $\le4$ là $1,2$; $12$; $112, 122$; $1112, 1122, 1222$. Mỗi từ Lyndon $w$ (độ dài $\ge2$) có phân tích chuẩn
+$w=uv$ với $v$ là hậu tố Lyndon dài nhất; các móc $P_w=[P_u,P_v]$ (với $P_i=e_i$) tạo thành một cơ sở của
+$\mathcal L$, gọi là cơ sở Lyndon. Đây cũng là cơ sở mà \texttt{iisignature} và kho mã nguồn của báo cáo sử dụng.
+
+\begin{theorem}[Công thức Witt]\label{thm:witt}
+Số chiều thành phần bậc $m$ của $\mathcal L(\R^d)$ bằng số từ Lyndon độ dài $m$:
+\[
+  \ell_d(m)=\frac1m\sum_{k\mid m}\mu(k)\,d^{m/k},
+\]
+với $\mu$ là hàm Möbius. Số chiều của log-signature cắt bậc $M$ là $\sum_{m=1}^M\ell_d(m)$.
+\end{theorem}
+\begin{proof}
+Theo định lý Chen--Fox--Lyndon, mọi từ phân tích duy nhất thành tích không tăng các từ Lyndon. Từ đó các từ
+độ dài $m$ tương ứng một--một với các \emph{vòng cổ} (lớp tương đương quay vòng) và mỗi vòng cổ không tuần
+hoàn với chu kỳ nhỏ nhất $k$ chứa đúng một từ Lyndon. Đếm các từ độ dài $m$ theo chu kỳ nhỏ nhất của chúng:
+$d^m=\sum_{k\mid m}k\,\ell_d(k)$ (mỗi từ Lyndon độ dài $k$ sinh ra $k$ từ có chu kỳ $k$ bằng quay vòng, lặp lại
+$m/k$ lần). Nghịch đảo Möbius cho $m\,\ell_d(m)=\sum_{k\mid m}\mu(k)d^{m/k}$. Số chiều của thành phần bậc $m$ của
+$\mathcal L$ bằng $\ell_d(m)$ vì các móc $P_w$ ($w$ Lyndon) là một cơ sở (định lý Lyndon--Shirshov).
+\end{proof}
+
+
+\subsection{Sự tăng số chiều theo bậc cắt}
+\label{sec:dimension}
+
+Bảng~\ref{tab:dims} so sánh số chiều của hai đặc trưng theo số kênh $d$ và bậc cắt $M$.
+
+\begin{table}[H]
+\centering\small
+\caption{Số chiều của signature (tổng $d(d^M-1)/(d-1)$) và log-signature (công thức Witt). Cột $d=31$ ứng với
+đường $30$ kênh sau tầng biến đổi đường cộng kênh thời gian của bài toán ChaLearn.}
+\label{tab:dims}
+\input{tables/dims}
+\end{table}
+
+Log-signature gọn hơn signature nhiều ở cùng bậc (với $d=2$, $M=5$: $14$ so với $62$), nhưng số chiều của hai
+đặc trưng vẫn tăng lần lượt cỡ $d^M/M$ và $d^M$. Khi $d$ lớn, ngay bậc 2 hoặc 3 đã cho hàng trăm đến hàng chục
+nghìn tọa độ. Đó là lý do bài báo gốc~\cite{liao2019} bổ sung \emph{tầng biến đổi đường} (\emph{path
+transformation}): một tầng tuyến tính/tích chập học được, chiếu số kênh $d$ xuống $d'$ nhỏ trước khi tính
+log-signature. Với dữ liệu SDE của báo cáo ($d=2$), tầng này không cần thiết.
+
+
+\subsection{Công thức Baker--Campbell--Hausdorff và việc ghép đoạn}
+
+Từ Định lý~\ref{thm:chen} và~\ref{thm:chen-lie}, log-signature của đường nối tiếp là
+$\log(\exp\ell\tens\exp\ell')$, cho bởi công thức Baker--Campbell--Hausdorff (BCH):
+\[
+  \log\big(e^{x}e^{y}\big)=x+y+\tfrac12[x,y]+\tfrac1{12}\big([x,[x,y]]+[y,[y,x]]\big)+\cdots
+\]
+Chứng minh tới bậc 2: $e^xe^y=1+(x+y)+\tfrac12(x^2+2xy+y^2)+\cdots$, nên
+$\log(e^xe^y)=(x+y)+\tfrac12(x^2+2xy+y^2)-\tfrac12(x+y)^2+O(3)=x+y+\tfrac12(xy-yx)+O(3)$. Áp dụng cho hai đoạn
+thẳng $v_1,v_2$ ta có ngay diện tích Lévy của Ví dụ~\ref{ex:two-segments}:
+$\tfrac12[v_1,v_2]$ có hệ số $\tfrac12(v_1^1v_2^2-v_1^2v_2^1)=\tfrac12(1-4)=-1{,}5$ tại $[e_1,e_2]$.
+
+
+\subsection{Ba lưu ý đại số khi sử dụng log-signature}
+\label{sec:logsig-remarks}
+
+Ba tính chất sau chi phối cách dùng log-signature trong các mô hình của báo cáo.
+
+\begin{enumerate}
+\item \textbf{Cùng thông tin, khác tọa độ.} Log-signature và signature cùng bậc khôi phục được lẫn nhau
+  (Định lý~\ref{thm:chen-lie}); log-signature bỏ các tọa độ là đa thức của tọa độ khác.
+\item \textbf{Hàm tuyến tính của log-signature không có tính phổ quát.} Phép nhân không đóng trong không gian
+  hàm tuyến tính của log-signature (không có đẳng thức xáo trộn), nên Định lý~\ref{thm:universal} không áp
+  dụng. Log-signature phải đi kèm một bộ đọc phi tuyến (mạng hồi quy, mạng truyền thẳng). Thực nghiệm ở
+  Mục~\ref{sec:replication} (Bảng~\ref{tab:universality}) xác nhận điều này: hồi quy tuyến tính trên
+  log-signature toàn cục bậc 5 có sai số lớn gấp hơn trăm lần hồi quy trên signature cùng bậc.
+\item \textbf{Biến đổi đa thức.} Mỗi tọa độ log-signature là một đa thức của các tọa độ signature (và ngược
+  lại), bảo toàn bậc theo từng kênh. Tính chất này quyết định cách nhiễu truyền qua đặc trưng
+  (Mục~\ref{sec:q17}).
+\end{enumerate}

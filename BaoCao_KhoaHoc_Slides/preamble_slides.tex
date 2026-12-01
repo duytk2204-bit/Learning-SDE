@@ -1,0 +1,102 @@
+% Preamble cho bộ slide (XeLaTeX)
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usefonttheme[onlymath]{serif}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx,adjustbox,multirow}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% ---------- Màu và theme ----------
+\definecolor{mainblue}{RGB}{0,51,102}
+\definecolor{accent}{RGB}{196,78,0}
+\definecolor{softgray}{RGB}{110,110,110}
+\setbeamercolor{structure}{fg=mainblue}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{frametitle}{fg=white,bg=mainblue}
+\setbeamercolor{title}{fg=mainblue}
+\setbeamercolor{subtitle}{fg=softgray}
+\setbeamercolor{block title}{fg=white,bg=mainblue}
+\setbeamercolor{block body}{bg=mainblue!6}
+\setbeamercolor{block title alerted}{fg=white,bg=accent}
+\setbeamercolor{block body alerted}{bg=accent!7}
+\setbeamercolor{block title example}{fg=white,bg=mainblue!70!black}
+\setbeamercolor{block body example}{bg=mainblue!4}
+\setbeamercolor{footline}{fg=softgray}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.55cm,rightskip=0.55cm,ht=3.0ex,dp=1.3ex]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}\vspace{0.2ex}}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.32\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=0.55cm]{footline}%
+    \usebeamerfont{footline}\insertshortauthor\end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.53\paperwidth,ht=2.6ex,dp=1.1ex,center]{footline}%
+    \usebeamerfont{footline}\insertshorttitle\end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.15\paperwidth,ht=2.6ex,dp=1.1ex,right,rightskip=0.55cm]{footline}%
+    \usebeamerfont{footline}\slidenumber\end{beamercolorbox}}%
+  \vskip0pt}
+
+% Trang chuyển mục: mục lục với mục hiện tại được tô đậm
+\AtBeginSection[]{%
+  \begin{frame}[noframenumbering]{Nội dung}
+    \tableofcontents[currentsection,hideallsubsections]
+  \end{frame}}
+
+% Đánh số trang cho phần dự phòng: không cộng vào tổng số trang chính
+\newcounter{finalframe}
+\newif\ifbackup
+\newcommand{\backupbegin}{\setcounter{finalframe}{\value{framenumber}}\backuptrue}
+\newcommand{\backupend}{\setcounter{framenumber}{\value{finalframe}}}
+% Số trang ở chân slide: phần chính "n/tổng", phụ lục "PL n", trang chưa đánh số thì để trống
+\newcommand{\slidenumber}{\ifbackup PL~\the\numexpr\value{framenumber}-\value{finalframe}\relax
+  \else\ifnum\value{framenumber}>0 \insertframenumber/\inserttotalframenumber\fi\fi}
+% Chú thích bảng/hình ở đầu khung (không dùng cặp ngoặc trần ngay sau tiêu đề: beamer coi đó là phụ đề khung)
+\newcommand{\tabcap}[1]{{\scriptsize #1\par}}
+
+% ---------- Ký hiệu (giống báo cáo) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\Sig}{\mathrm{S}}
+\newcommand{\LogSig}{\log_{\otimes}\!\mathrm{S}}
+\newcommand{\tens}{\otimes}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\what}{\widehat{W}}
+\newcommand{\shuffle}{\mathbin{\sqcup\mathchoice{\mkern-7mu}{\mkern-7mu}{\mkern-3.2mu}{\mkern-3.8mu}\sqcup}}
+\newcommand{\sigolr}{Sig-OLR}
+\newcommand{\sigrnn}{Sig-RNN}
+\newcommand{\logsigrnn}{Logsig-RNN}
+\newcommand{\rnnz}{RNN\textsubscript{0}}
+\newcommand{\lstmz}{LSTM\textsubscript{0}}
+\input{tables/numbers}
+\input{report_refs}
+% \rref{nhãn}: số mục/mệnh đề/bảng tương ứng trong báo cáo khoa học
+\newcommand{\rref}[1]{\ifcsname rl@#1\endcsname\csname rl@#1\endcsname\else??\fi}
+% Ghi chú nguồn ở cuối slide
+\newcommand{\nguon}[1]{\par\vfill{\scriptsize\color{softgray}Nguồn: #1\par}}
+% Bảng vừa khung: co theo cả chiều rộng và chiều cao
+\newcommand{\fittable}[2][0.78]{\begin{adjustbox}{max width=\linewidth,max totalheight=#1\textheight,center}\input{tables/#2}\end{adjustbox}}
+\renewcommand{\arraystretch}{1.12}

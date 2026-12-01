@@ -1,0 +1,26 @@
+% =======================================================================================
+\section{Kết luận và hướng phát triển}
+\label{sec:conclusion}
+% =======================================================================================
+
+Báo cáo đã kiểm chứng độc lập các kết quả về bài toán học SDE của Logsig-RNN~\cite{liao2019} và phân tích độ bền của các mô hình dựa trên
+signature trước dữ liệu khuyết và nhiễu đo. Về lý thuyết, báo cáo hệ thống hóa các tính chất của signature và log-signature cùng các mệnh đề
+cần cho phân tích: tương đương giữa bỏ điểm và nội suy tuyến tính, cơ chế xung nhọn của các phép điền, tính tối ưu của cầu Brown, sai số do
+mất điểm cuối, cấu trúc đa thức theo mức nhiễu và điều kiện về bậc cắt. Về thực nghiệm, các con số của Bảng 2 trong bài báo gốc không tái lập
+được và Logsig-RNN không phải mô hình tốt nhất trên dữ liệu sạch; ưu thế của đặc trưng signature so với mô hình chuỗi thô có thật nhưng nhỏ hơn
+nhiều so với Bảng 2, và phụ thuộc vào việc chọn số đoạn và bậc cắt theo thang thời gian của nghiệm. Độ bền trước dữ liệu khuyết là tính chất
+của phép điền và của việc quan sát được điểm cuối, không phải của kiến trúc: nội suy tuyến tính là phép điền nên dùng, cơ chế MNAR là trường
+hợp gây hại, và phần sai số còn lại sau khi khử nhiễu tập trung ở điểm cuối.
+
+Các hướng phát triển tiếp theo gồm:
+\begin{enumerate}
+\item \textbf{Đưa mặt nạ khuyết vào mô hình}: signature của đường tăng cường $(t,W,M)$ với kênh chỉ báo khuyết, để mô hình tự học cách xử lý MNAR
+  thay vì phải chọn trước một phép điền, tương tự cách các mô hình phương trình vi phân có điều khiển nơ-ron đưa thông tin về
+  thời điểm quan sát vào đường đầu vào~\cite{kidger2020ncde}.
+\item \textbf{Cận dưới cho từng kịch bản}: tính rủi ro Bayes của mọi kịch bản khuyết và nhiễu (đã làm cho lấy mẫu thưa, khuyết MCAR và mất điểm
+  cuối) để tách bạch phần sai số do dữ liệu và phần do mô hình.
+\item \textbf{Mở rộng ra ngoài bài toán một chiều}: kiểm tra các kết luận trên với dữ liệu thật có khuyết (chữ viết tay, khung xương) và trên SDE
+  nhiều chiều, nơi diện tích Lévy giữa các kênh giá trị (không chỉ giữa $t$ và $W$) mang thông tin.
+\item \textbf{Đặc trưng bền với nhiễu}: signature của đường đã làm trơn theo Kalman--RTS, hoặc signature kỳ vọng theo phân phối hậu nghiệm của
+  quỹ đạo (lấy mẫu cầu Brown có điều kiện), thay cho signature của một đường điền duy nhất.
+\end{enumerate}

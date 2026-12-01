@@ -1,0 +1,113 @@
+% =======================================================================================
+\section{Cơ sở giải tích: vì sao tích phân lặp chi phối nghiệm phương trình vi phân}
+\label{sec:analysis}
+% =======================================================================================
+
+\subsection{Khai triển Picard -- Taylor cho phương trình vi phân có điều khiển}
+
+Xét phương trình có điều khiển $\dd Y_t=\sum_{i=1}^d V_i(Y_t)\dd X^i_t$ với $X$ biến phân bị chặn và các trường
+vector $V_i$ trơn. Đồng nhất $V_i$ với toán tử đạo hàm theo hướng $V_if=\nabla f\cdot V_i$ và đặt
+$V_w=V_{i_1}\cdots V_{i_m}$ cho từ $w=(i_1\dots i_m)$.
+
+\begin{proposition}[Khai triển Taylor theo Signature]\label{prop:taylor}
+Với mọi hàm trơn $f$ và mọi $M\ge1$,
+\[
+  f(Y_T)=\sum_{|w|\le M} \big(V_w f\big)(Y_0)\,S^{w}(X)\ +\ R_M,\qquad
+  |R_M|\le C_M\,\frac{\|X\|_{1\text{-var}}^{M+1}}{(M+1)!},
+\]
+trong đó $C_M$ chỉ phụ thuộc chặn của các đạo hàm của $V_i$ và $f$ trên miền mà $Y$ đi qua.
+\end{proposition}
+\begin{proof}
+Theo quy tắc hàm hợp, $f(Y_t)=f(Y_0)+\sum_i\int_0^t(V_if)(Y_u)\dd X^i_u$. Áp dụng lại công thức này cho
+$(V_if)(Y_u)$ và lặp lại $M$ lần (phép lặp Picard), ta được tổng các tích phân lặp
+$\int_{0<u_1<\cdots<u_m<T}(V_{i_1}\cdots V_{i_m}f)(Y_0)\dd X^{i_1}_{u_1}\cdots\dd X^{i_m}_{u_m}$ với $m\le M$, cộng một
+phần dư là tích phân lặp bậc $M+1$ của $(V_wf)(Y_{u_1})$. Chặn phần dư bằng $C_M$ nhân tích phân lặp của
+$\|\dot X\|$ và dùng Mệnh đề~\ref{prop:factorial}.
+\end{proof}
+
+Với $f$ là ánh xạ đồng nhất, mệnh đề nói rằng trên một khoảng ngắn, \emph{nghiệm là một hàm tuyến tính của
+Signature} (hệ số là các đạo hàm lặp của trường vector tại điểm đầu), với sai số giảm theo giai thừa của bậc.
+Đối với phương trình~\eqref{eq:sde}, đường điều khiển là $X=(t,W)$ với $V_1=(-\pi y+\sin\pi t)\partial_y$ (kèm
+$\partial_t$ để làm phương trình ôtônôm) và $V_2=y\,\partial_y$. Hoán tử
+\[
+  [V_1,V_2]=\big(\partial_t+(-\pi y+\sin\pi t)\partial_y\big)(y)\,\partial_y-\big(y\partial_y\big)(-\pi y+\sin\pi t)\,\partial_y
+  =\sin(\pi t)\,\partial_y
+\]
+khác 0, nên hệ số của diện tích Lévy trong khai triển khác 0: thứ tự giữa thời gian và nhiễu ảnh hưởng tới
+nghiệm (Mục~\ref{sec:yc5}).
+
+\subsection{Sơ đồ giải số SDE và sự xuất hiện tự nhiên của tích phân lặp}
+
+Cắt khai triển ở bậc 1 cho sơ đồ Euler: $Y_{k+1}=Y_k+\sum_iV_i(Y_k)\Delta X^i_k$. Bậc 2 cho sơ đồ Milstein: thêm
+$\sum_{i,j}(V_iV_j\mathrm{id})(Y_k)\,S^{ij}_k$. Với một kênh nhiễu, $S^{22}_k=\tfrac12(\Delta W_k)^2$, và với
+$V_2=y\partial_y$ ta có $V_2V_2\mathrm{id}=y$, tức số hạng $\tfrac12Y_k\Delta W_k^2$ của sơ đồ Milstein Stratonovich
+(Mục~\ref{sec:ito-strat}); các tích phân lặp chéo $S^{12}_k,S^{21}_k$ có bậc $\Delta t^{3/2}$ nên được bỏ trong
+Milstein. Tổng quát hơn, \emph{phương pháp log-ODE} thay mỗi bước bằng nghiệm của phương trình vi phân thường
+\[
+  \dot z_u=\sum_{w\ \text{Lyndon},\ |w|\le M}\big(\log_\tens S(X|_{[t_k,t_{k+1}]})\big)_w\,V_{[w]}(z_u),\qquad z_0=Y_k,\ u\in[0,1],
+\]
+trong đó $V_{[w]}$ là trường vector ứng với móc Lie của từ $w$. Phương pháp này chỉ cần Log-signature của từng
+đoạn, và là khung sườn trực tiếp của kiến trúc Logsig-RNN: mỗi bước RNN đóng vai trò ``ánh xạ một bước'' của
+log-ODE với đầu vào là Log-signature của đoạn.
+
+\subsection{Lý thuyết đường thô và định lý xấp xỉ phổ quát của Logsig-RNN}
+
+Khi $X$ chỉ có biến phân $p$ hữu hạn với $p\ge2$ (như chuyển động Brown, $p>2$), tích phân Riemann--Stieltjes
+không còn xác định và ánh xạ nghiệm không liên tục theo $X$ trong chuẩn đều. Lyons~\cite{lyons1998} (xem thêm~\cite{lyons2007,friz2010}) chỉ ra cách
+khắc phục: nâng $X$ thành một \emph{đường thô} gồm $X$ cùng các tích phân lặp tới bậc $\lfloor p\rfloor$.
+
+\begin{theorem}[Định lý mở rộng, Lyons 1998]
+Mọi đường thô $p$ có duy nhất một mở rộng tới mọi bậc với biến phân $p$ hữu hạn; tức các tích phân lặp bậc
+cao được xác định duy nhất bởi $\lfloor p\rfloor$ bậc đầu.
+\end{theorem}
+
+\begin{theorem}[Định lý giới hạn phổ quát, Lyons 1998]
+Nếu các trường vector $V_i$ đủ trơn ($\mathrm{Lip}(\gamma)$ với $\gamma>p$) thì phương trình có điều khiển bởi
+một đường thô $p$ có nghiệm duy nhất, và ánh xạ ``đường thô $\mapsto$ nghiệm'' liên tục theo khoảng cách biến
+phân $p$.
+\end{theorem}
+
+Với chuyển động Brown, tích phân lặp Stratonovich chính là đường thô ``hình học'', và nghiệm của
+\eqref{eq:sde} là ảnh của nó qua ánh xạ liên tục trên. Đây là lý do Signature/Log-signature là đặc trưng
+``đúng'' cho bài toán học ánh xạ nghiệm.
+
+\begin{theorem}[Tính phổ quát của Logsig-RNN, Định lý 4.1 của~\cite{liao2019}]\label{thm:logsig-rnn}
+Cho $K$ là tập compact các đường thô hình học trên $[0,T]$ và ánh xạ nghiệm $I_f$ của một phương trình có điều khiển
+với trường vector đủ trơn. Với mọi $\varepsilon>0$ tồn tại phân hoạch $\{u_k\}_{k=0}^N$ của $[0,T]$, bậc $M$ và một
+RNN $\mathcal R_\sigma$ sao cho
+$\sup_{X\in K}\big|I_f(X)-\mathcal R_\sigma\big((\log_\tens S(X|_{[u_{k-1},u_k]}))_{k=1}^N\big)\big|<\varepsilon$.
+\end{theorem}
+\begin{proof}[Ba bước của chứng minh]
+\emph{Bước 1 (xấp xỉ cục bộ):} trên mỗi đoạn, phương pháp log-ODE bậc $M$ có sai số một bước cỡ
+$\omega(u_{k-1},u_k)^{(M+1)/p}$, với $\omega$ là hàm điều khiển của biến phân $p$. \emph{Bước 2 (sai số toàn
+cục):} nhờ tính ổn định Lipschitz của dòng nghiệm, sai số toàn cục bị chặn bởi tổng các sai số cục bộ, tức cỡ
+$\max_k\omega(u_{k-1},u_k)^{(M+1)/p-1}\,\omega(0,T)$, tiến về 0 khi lưới mịn dần nếu $M+1>p$. \emph{Bước 3 (xấp xỉ
+bằng RNN):} lời giải gần đúng có dạng đệ quy $z_k=\Phi(z_{k-1},\ell_k)$ với $\ell_k$ là Log-signature của đoạn $k$ và
+$\Phi$ liên tục; trên tập compact, một RNN với số nơ-ron đủ lớn xấp xỉ đều được phép đệ quy hữu hạn bước này
+(định lý xấp xỉ phổ quát cho mạng truyền thẳng áp dụng cho ánh xạ một bước, cộng tính liên tục để kiểm soát lan
+truyền sai số qua $N$ bước).
+\end{proof}
+
+\subsection{Động cơ giải tích số khác với bảo chứng học máy (câu hỏi 2.1)}
+\label{sec:numerics-vs-ml}
+
+Các kết quả trên chứng minh rằng tích phân lặp chứa \emph{đủ thông tin} để xấp xỉ nghiệm với bậc hội tụ cao.
+Chúng không bảo đảm rằng một mạng nơ-ron cụ thể (số tham số hữu hạn, huấn luyện bằng gradient trên hữu hạn
+mẫu) sẽ tối ưu thành công hay tổng quát hóa tốt. Định lý~\ref{thm:logsig-rnn} là một định lý \emph{tồn tại}: nó
+không cho biết $N$, $M$, số nơ-ron, số mẫu hay số bước huấn luyện cần thiết. Giữa ``có một RNN xấp xỉ tốt'' và
+``thuật toán học tìm ra RNN đó từ 1.600 mẫu'' còn ba khoảng cách: sai số xấp xỉ (lớp mô hình), sai số ước lượng
+(hữu hạn mẫu, đuôi nặng của nhãn) và sai số tối ưu (gradient descent dừng ở đâu). Thực nghiệm của báo cáo đo cả
+ba: sàn sai số của \sigolr{} theo cỡ mẫu (Mục~\ref{sec:yc3-floor}, Mục~\ref{sec:yc4-u}), độ dao động theo seed
+và tập dữ liệu (Mục~\ref{sec:critique}), và trở ngại tối ưu trên chuỗi dài (Mục~\ref{sec:q13}). Động cơ giải tích
+số vì vậy chỉ \emph{gợi ý} cấu trúc đặc trưng; nó không thay được kiểm chứng thực nghiệm.
+
+\subsection{Mô hình thay thế khác phương pháp giải số trực tiếp (câu hỏi 2.4)}
+\label{sec:surrogate}
+
+Mô hình học máy ở đây là một \emph{mô hình thay thế} (surrogate) thuần dữ liệu. Khi phương trình và hệ số đã
+biết, giải số trực tiếp (Milstein, nghiệm đóng~\eqref{eq:closed-form}) luôn tốt hơn về tốc độ, độ chính xác và có
+bảo chứng sai số: sơ đồ Milstein của báo cáo khớp nghiệm đóng với sai số bình phương trung bình cỡ
+$10^{-10}$ (Bảng~\ref{tab:baselines}), nhỏ hơn hàng chục nghìn lần mọi mô hình học. Giá trị của mô hình thay thế
+chỉ xuất hiện khi (i) động lực học chưa biết tường minh nhưng có dữ liệu quỹ đạo kèm nhãn quan sát, hoặc (ii) cần
+suy diễn rất nhanh một phiếm hàm phức tạp mà giải số cho mỗi đầu vào quá tốn kém. Bài toán SDE của bài báo là một
+bài toán kiểm chuẩn: nó đo khả năng học ánh xạ nghiệm từ dữ liệu, không phải một cách giải phương trình tốt hơn.

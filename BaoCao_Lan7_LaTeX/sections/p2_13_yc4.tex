@@ -1,0 +1,131 @@
+% =======================================================================================
+\section{YC4: Lựa chọn bậc cắt $m$ và số đoạn $N$}
+\label{sec:yc4}
+% =======================================================================================
+
+\subsection{Đường chữ U theo bậc cắt và hạng của ma trận đặc trưng}
+\label{sec:yc4-u}
+
+Với Signature toàn cục bậc $m$ của đường $(t,W)$, số cột của ma trận thiết kế (kể cả hằng số) là $2^{m+1}-1$, nhưng theo
+Mệnh đề~\ref{prop:rank} chỉ có $2^m$ cột độc lập tuyến tính: kênh thời gian đơn điệu sinh ra các quan hệ tuyến tính
+(xáo trộn với các từ chỉ gồm chữ $t$) giữa các tọa độ. Khi $m$ tăng, độ chệch của hàm tuyến tính giảm (Định
+lý~\ref{thm:universal}), còn phương sai ước lượng tăng theo số tham số hiệu dụng $p_m=2^m$. Với hồi quy bình phương tối
+thiểu trên $n$ mẫu, nếu phần dư xấp xỉ đồng phương sai $\sigma_m^2$ thì
+\[
+  \E\,\MSE_{\text{kiểm tra}}(m)\approx\sigma_m^2\Big(1+\frac{p_m}{n-p_m-1}\Big),
+\]
+nên tồn tại bậc tối ưu $m^*(n)$ tăng theo $n$, và khi $p_m$ tiến sát $n$ sai số bùng nổ (đỉnh của hiện tượng
+\emph{double descent}~\cite{belkin2019} ở $p_m\approx n$). Công thức trên chỉ là định hướng: phần dư ở đây có đuôi nặng và phụ thuộc $S$.
+
+\begin{formexp}
+\baitoan{Khảo sát MSE huấn luyện và kiểm tra của \sigolr{} theo bậc cắt $m\in[1;10]$ ở các cỡ mẫu huấn luyện
+$n\in[100;8.000]$, kiểm chứng hạng $2^m$ và giải thích đường chữ U.}
+\thietlap{$10.000$ quỹ đạo $T=1$ (lưới 1k, nhãn (S), seed mô phỏng riêng); $2.000$ quỹ đạo cuối làm tập kiểm tra cố định; tập
+huấn luyện là $n$ quỹ đạo đầu, $n\in\{100,200,400,800,1.600,8.000\}$; Signature toàn cục bậc $m=1,\dots,10$ ($3$ tới $2.047$ cột kể
+cả hằng số). Hồi quy bình phương tối thiểu (nghiệm chuẩn nhỏ nhất khi thiếu hạng); hạng số của ma trận thiết kế đã chuẩn
+hóa cột, tính bằng SVD với ngưỡng tương đối $10^{-10}$. Đối chứng: ridge với $\lambda\in\{10^{-8},\dots,10^{2}\}$ chọn bằng kiểm
+định chéo $5$ phần trên tập huấn luyện.}
+\ketqua{Bảng~\ref{tab:truncation}, Bảng~\ref{tab:ridge}, Hình~\ref{fig:truncation}. Hạng số đúng bằng $2^m$ với mọi $m\le10$ ở cả
+$n=1.600$ và $n=8.000$, tức một nửa số cột là dư thừa. Với $n=1.600$, MSE kiểm tra giảm từ $6.157$ ($m=1$) qua $12$ ($m=5$) xuống khoảng
+$0{,}1$ ($m=8$) rồi tăng vọt ở $m=10$; bậc tối ưu $m^*$ là $7$ khi $n\le400$, $8$ khi $n=800$--$1.600$ và $9$ khi $n=8.000$ (MSE $\approx0{,}01$).
+Ridge xóa đỉnh: ở $m=9$, $n=800$ và $m=10$, $n=1.600$ sai số giảm hàng chục lần so với bình phương tối thiểu.}
+\phantich{(1) Hạng $2^m$ xác nhận Mệnh đề~\ref{prop:rank}: số tham số hiệu dụng là $p_m=2^m$, không phải $2^{m+1}-1$. (2) Đường chữ U là
+đánh đổi kinh điển: độ chệch giảm rất nhanh theo $m$ (hệ số Signature suy giảm theo giai thừa, Mệnh đề~\ref{prop:factorial}), phương sai ước
+lượng tăng theo $p_m/n$; $m^*$ tăng theo $n$. Khi $p_m$ vượt qua $n$ xuất hiện đỉnh nội suy của \emph{double descent} (ở $n=400$: $3{,}4\to7{,}7\to2{,}9$
+khi $p$ đi qua $256\to512\to1.024$), và chính quy hóa ridge san phẳng đỉnh đó. (3) Hệ quả quan trọng nhất: bậc $5$ mà bài báo dùng cho \sigolr{}
+nằm xa bậc tối ưu. Cùng một mô hình tuyến tính, cùng $1.600$ mẫu, chỉ tăng bậc lên $7$--$8$ đã giảm sai số khoảng $100$ lần (từ $\approx12$ xuống
+$\approx0{,}1$--$0{,}3$), thấp hơn mọi con số của Bảng 2; với $8.000$ mẫu sai số còn $\approx0{,}01$, sát sàn thông tin $0{,}0065$ của lưới 1k
+(Mệnh đề~\ref{prop:bayes-k}). ``Sàn sai số'' của \sigolr{} ở Mục~\ref{sec:yc3-floor} vì vậy là độ chệch của phép cắt bậc 5, không phải giới hạn
+của phương pháp hồi quy trên Signature.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{\sigolr{} theo bậc cắt $m$: số cột, hạng số ($n=1.600$), MSE huấn luyện và MSE kiểm tra ($\times10^{-6}$) theo cỡ mẫu $n$.}
+\label{tab:truncation}
+\input{tables/truncation}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Bình phương tối thiểu so với ridge (MSE kiểm tra $\times10^{-6}$) ở các cấu hình gần đỉnh của đường cong.}
+\label{tab:ridge}
+\input{tables/ridge}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/truncation.pdf}
+\caption{MSE kiểm tra của \sigolr{} theo bậc cắt $m$ với các cỡ mẫu huấn luyện $n$.}
+\label{fig:truncation}
+\end{figure}
+
+\subsection{Đánh đổi giữa số đoạn $N$ và bậc cắt $m$ ở $T=1$ và $T=10$}
+\label{sec:yc4-grid}
+
+Nghiệm~\eqref{eq:closed-form} cho thấy $Y_T$ ``nhớ'' quá khứ với trọng số $e^{-\pi(T-s)}$, hằng số thời gian $1/\pi\approx0{,}32$.
+Một đoạn dài $\Delta u=T/N$ được tóm tắt bởi Log-signature bậc $m$, tức một khai triển Taylor -- Picard cục bộ bậc $m$ của
+luồng nghiệm trên đoạn (Mệnh đề~\ref{prop:taylor}). Sai số cục bộ của khai triển này tăng theo $\Delta u$ (và theo độ
+lớn của các hoán tử bậc cao), nên khi $\Delta u$ lớn so với $1/\pi$ cần $m$ cao, còn khi $\Delta u$ nhỏ thì $m=2$ (số
+gia và diện tích Lévy) đã đủ và tăng $N$ có lợi hơn tăng $m$. Ở $T=10$ với $N=4$, mỗi đoạn dài $2{,}5\approx8$ hằng số thời
+gian: không bậc cắt vừa phải nào tóm tắt đủ một đoạn như vậy.
+
+\begin{formexp}
+\baitoan{Quét lưới $(N,m)$ ở hai chân trời $T=1$ và $T=10$ để tìm quy luật chọn số đoạn và bậc cắt.}
+\thietlap{$N\in\{1,2,4,8,16,32,40\}$, $m\in\{1,\dots,5\}$; \logsigrnn{} (LSTM $64$) với seed $\{0,1\}$ cho mọi ô; \sigrnn{}
+với $m\ge2$, seed $0$. Dữ liệu: $D_{\text{main}}$ ở $T=1$; ở $T=10$ là $2.000$ quỹ đạo lưới 1k cùng seed mô phỏng. Seed $0$ của
+\logsigrnn{} ở $T=10$ tại $14$ ô ($N\in\{4,8,16\}$, $m\in\{2,\dots,5\}$ và $N=32$, $m\in\{2,3\}$) dùng lại kết quả đã có của
+bản tái lập (cùng dữ liệu, cùng mô hình); mọi ô còn lại chạy mới. Giao thức huấn luyện của bài báo (tối đa $25.000$
+bước).}
+\ketqua{Bảng~\ref{tab:grid-T1}, \ref{tab:grid-T10}, \ref{tab:grid-sig}, Hình~\ref{fig:grid}. \emph{$T=1$}: nhiều tổ hợp đạt mức sàn
+$6$--$10$; với $m=1$ cần $N\ge32$ ($8{,}6$), với $m=2$ cần $N\ge8$, với $m=3$ chỉ cần $N=2$--$4$, còn $m=5$ đạt sai số thấp nhất ngay với
+$N=1$ ($5{,}39$; \sigrnn{} cùng cấu hình $4{,}12$). Cấu hình $(N,m)=(4,4)$ của bài báo cho $10{,}1$. \emph{$T=10$}: cấu hình $(4,4)$ cho $866$; sai số chỉ
+xuống dưới $30$ ở sáu ô $(N,m)=(8,5)$, $(16,4)$, $(16,5)$, $(32,3)$, $(32,4)$, $(32,5)$; tốt nhất là $(32,5)$ với $17{,}2$. Ở cả hai chân trời, $N=40$ tệ hơn
+$N=32$ với mọi $m\ge2$ (ở $T=10$: khoảng $50$ so với $17$--$34$), trong khi MSE huấn luyện vẫn chỉ $8$--$10$.}
+\phantich{(1) \emph{Quy luật chọn $(N,m)$.} Gọi $\pi\Delta u$ là độ dài đoạn tính theo hằng số thời gian của nghiệm. Sai số đạt mức sàn khi
+$\pi\Delta u\lesssim4$ với $m=5$, $\lesssim2$ với $m=4$, $\lesssim1$--$1{,}5$ với $m=3$, $\lesssim0{,}4$ với $m=2$ và $\lesssim0{,}1$ với $m=1$, ở \emph{cả
+hai} chân trời: độ dài đoạn cho phép giảm ít nhất một nửa mỗi khi bậc giảm một. Đây là hệ quả của Mệnh đề~\ref{prop:taylor}: Log-signature bậc $m$
+cho khai triển Taylor -- Picard bậc $m$ của luồng nghiệm trên đoạn, với phần dư tăng theo $\Delta u$ nhanh hơn khi $m$ nhỏ. Quy tắc thực hành: chọn
+$N$ sao cho mỗi đoạn dài không quá hai hằng số thời gian, rồi dùng $m=3$--$5$; chỉ dùng $m\le2$ khi chấp nhận đoạn rất ngắn, tức chuỗi dài.
+(2) \emph{Vì sao $(4,4)$ đúng ở $T=1$ mà sai ở $T=10$.} Ở $T=1$, $\pi\Delta u=0{,}79$, nằm trong vùng an toàn của $m=4$. Ở $T=10$, mỗi đoạn dài
+$\pi\Delta u\approx7{,}9$ hằng số thời gian, và không bậc cắt vừa phải nào tóm tắt đủ một đoạn như vậy. Một cấu hình tối ưu cho chân trời này không
+chuyển được sang chân trời khác: $N$ phải tăng tỷ lệ với $T$.
+(3) \emph{Quá nhiều đoạn cũng có hại.} Ở $T=10$, nhãn chỉ phụ thuộc thực sự vào một hai đơn vị thời gian cuối (trọng số $e^{-\pi(T-s)}$); các đoạn
+đầu là đầu vào gần như không mang thông tin. Khi $N$ tăng từ $32$ lên $40$, MSE huấn luyện vẫn thấp ($8$--$10$) nhưng MSE kiểm tra tăng lên khoảng
+$50$: mạng khớp cả những đầu vào vô ích của $1.600$ quỹ đạo huấn luyện. Ở $T=1$ hiện tượng nhẹ hơn ($10$--$13$ ở $N=40$).
+(4) \emph{Signature hay Log-signature ở cùng bậc.} Ở cùng $(N,m)$, \sigrnn{} tốt ngang hoặc hơn \logsigrnn{} ở $T=1$ (chẳng hạn $N=4$:
+$6{,}9$; $8{,}5$; $5{,}7$ so với $8{,}1$; $10{,}1$; $10{,}7$ với $m=3,4,5$) và tương đương ở $T=10$. So sánh của bài báo đặt \sigrnn{} bậc $3$ cạnh
+\logsigrnn{} bậc $4$ (Mục~\ref{sec:crit-degree}); ở cùng bậc, lợi thế của Log-signature là \emph{gọn} ($8$ so với $30$ chiều ở $m=4$), không phải
+chính xác hơn.
+(5) Mỗi ô chỉ có $2$ seed (\sigrnn{} $1$ seed): khác biệt dưới khoảng $30\%$ giữa các ô ở mức sàn nằm trong dao động theo seed và không nên diễn giải.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{\logsigrnn{} ở $T=1$: MSE kiểm tra ($\times10^{-6}$, trung bình seed $0,1$) theo số đoạn $N$ và bậc $m$; $\Delta u=T/N$.}
+\label{tab:grid-T1}
+\input{tables/grid_logsig_rnn_T1}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{\logsigrnn{} ở $T=10$: MSE kiểm tra ($\times10^{-6}$) theo $N$ và $m$.}
+\label{tab:grid-T10}
+\input{tables/grid_logsig_rnn_T10}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{\sigrnn{} (seed $0$): MSE kiểm tra ($\times10^{-6}$) theo $N$ và $m$ ở $T=1$ (trái) và $T=10$ (phải) --- đối chiếu cùng bậc với
+\logsigrnn{} (Mục~\ref{sec:crit-degree}).}
+\label{tab:grid-sig}
+\input{tables/grid_sig_rnn_T1}\hfill\input{tables/grid_sig_rnn_T10}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/grid.pdf}
+\caption{MSE kiểm tra của \logsigrnn{} theo số đoạn $N$ với từng bậc $m$ (thang log -- log).}
+\label{fig:grid}
+\end{figure}
