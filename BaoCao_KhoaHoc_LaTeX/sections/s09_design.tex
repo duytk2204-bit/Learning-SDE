@@ -7,7 +7,7 @@
 Mục này khảo sát ba tham số thiết kế quyết định lượng thông tin mà mỗi mô hình nhận được từ quỹ đạo: bậc cắt $m$ của
 signature, số đoạn $N$ của \logsigrnn{} và số bước đọc $K$ của mô hình chuỗi thô. Trước hết, sai số của \sigolr{} được khảo
 sát theo bậc cắt (Mục~\ref{sec:yc4}) và sự đánh đổi giữa $N$ và $m$ được xác định ở hai chân trời thời gian
-(Mục~\ref{sec:yc4-grid}). Tiếp theo, Mục~\ref{sec:steps} tách phần sai số do lấy mẫu thưa khỏi phần sai số do mô hình và
+(Mục~\ref{sec:yc4-grid}), rồi theo chân trời $T$ với cấu hình cố định của bài báo gốc (Mục~\ref{sec:ext-horizon}). Tiếp theo, Mục~\ref{sec:steps} tách phần sai số do lấy mẫu thưa khỏi phần sai số do mô hình và
 xác định số bước đọc tốt nhất của \rnnz{} và \lstmz{}; trên cơ sở đó, Mục~\ref{sec:q9} lượng hóa mức giảm sai số có thể quy
 cho đặc trưng signature. Cuối cùng, Mục~\ref{sec:yc5} phân tích cơ chế giúp signature phân biệt các quỹ đạo có cùng số gia
 và điều kiện về bậc cắt đi kèm.
@@ -147,8 +147,7 @@ chiếu cùng bậc với \logsigrnn{} (Mục~\ref{sec:crit-degree}).}
   không quá hai hằng số thời gian, rồi dùng $m=3$--$5$; chỉ dùng $m\le2$ khi chấp nhận đoạn rất ngắn, tức chuỗi dài.
 \item \emph{Cấu hình $(4,4)$ phù hợp ở $T=1$ nhưng không phù hợp ở $T=10$.} Ở $T=1$, $\pi\Delta u=0{,}79$, nằm trong vùng an
   toàn của $m=4$. Ở $T=10$, mỗi đoạn dài $\pi\Delta u\approx7{,}9$ hằng số thời gian, và không bậc cắt vừa phải nào tóm tắt
-  đủ một đoạn như vậy. Một cấu hình tối ưu cho chân trời này không chuyển được sang chân trời khác: $N$ phải tăng tỷ lệ với
-  $T$.
+  đủ một đoạn như vậy. Một cấu hình tối ưu cho chân trời này không chuyển được sang chân trời khác: $N$ phải tăng tỷ lệ với $T$; ngưỡng chuyển tiếp giữa hai chân trời được xác định ở Mục~\ref{sec:ext-horizon}.
 \item \emph{Quá nhiều đoạn cũng làm tăng sai số.} Ở $T=10$, nhãn chỉ phụ thuộc thực sự vào một đến hai đơn vị thời gian cuối
   (trọng số $e^{-\pi(T-s)}$); các đoạn đầu là đầu vào gần như không mang thông tin. Khi $N$ tăng từ $32$ lên $40$, MSE huấn
   luyện vẫn thấp ($8$--$10$) nhưng MSE kiểm tra tăng lên khoảng $50$: mạng khớp cả những đầu vào không mang thông tin của
@@ -162,6 +161,42 @@ chiếu cùng bậc với \logsigrnn{} (Mục~\ref{sec:crit-degree}).}
 \end{enumerate}
 
 % ---------------------------------------------------------------------------------------
+\subsection{Chân trời thời gian với cấu hình cố định}
+\label{sec:ext-horizon}\label{sec:ext-followup}
+
+Lưới $(N,m)$ ở Mục~\ref{sec:yc4-grid} chỉ xét hai chân trời $T=1$ và $T=10$. Vì nhãn chủ yếu phụ thuộc vài đoạn cuối với trọng số $e^{-\pi(T-s)}$, mục con này xác định chân trời $T$ từ đó cấu hình cố định $(N,m)=(4,4)$ của bài báo gốc bắt đầu gây hại, và kiểm tra cách khắc phục bằng số đoạn tăng theo $T$.
+
+\exphead{Mục tiêu} Xác định chân trời $T$ từ đó cấu hình cố định $(N,m)=(4,4)$ của bài báo gốc bắt đầu suy giảm, và kiểm tra rằng tăng $N$ theo $T$ khắc phục được.
+
+\exphead{Thiết lập} Phương trình gốc ở $T\in\{1;\,1{,}5;\,2;\,2{,}5;\,3;\,4;\,5;\,7;\,10\}$ (mỗi $T$ một bộ $2.000$ quỹ đạo, lưới 1k, mô phỏng như $D_{\text{main}}$); \sigolr{}
+bậc 5; \logsigrnn{} với $(N,m)=(4,4)$ và với $N=\lceil\pi T/2\rceil$ (tức $\pi\Delta u\le2$), $m=4$; seed $\{0,1\}$; giao thức huấn luyện như các mục trước.
+
+\exphead{Kết quả} Bảng~\ref{tab:ext-horizon}. \logsigrnn{} với $(N,m)=(4,4)$ giữ mức sàn ($10$--$15$) tới $T=2{,}5$ ($\pi\Delta u=1{,}96$), rồi tăng dần: $20$ ở $T=3$,
+$27$ ở $T=4$, $75$ ở $T=5$, $212$ ở $T=7$ và $866$ ở $T=10$. Tăng số đoạn theo $T$ ($N=\lceil\pi T/2\rceil$) đưa sai số về $13$ ở $T=5$, $10$ ở $T=7$ và $24$ ở
+$T=10$; ở $T=3$--$4$ cả hai cấu hình đều chỉ tăng nhẹ ($20$--$33$). \sigolr{} bậc 5 trên signature toàn cục suy giảm mạnh ngay từ $T=1{,}5$ ($80$) và lên $5.107$ ở $T=10$.
+Phương sai của nhãn trên tập kiểm tra dao động theo $T$ (khoảng $3.700$--$3.900$ khi $T$ là số bán nguyên ($1{,}5$; $2{,}5$), $10.700$--$13.500$ ở các $T$ còn lại, do pha của thừa số $\sin\pi t$ ở cuối khoảng) nhưng không phân kỳ; tính theo tỷ lệ với phương sai đó, sai số của $(4,4)$ là $0{,}1$--$0{,}4\%$ tới $T=4$, rồi
+$0{,}7\%$, $2\%$ và $7\%$ ở $T=5$, $7$, $10$.
+
+\exphead{Phân tích} (1) Câu trả lời cho câu hỏi ngưỡng: cấu hình $(4,4)$ giữ mức sàn tới $T=2{,}5$, tức khi mỗi đoạn dài không quá khoảng hai hằng số thời gian
+($\pi\Delta u=\pi T/4\lesssim2$, đúng mép vùng an toàn của $m=4$ ở Mục~\ref{sec:yc4-grid}). Ở $T=3$--$4$ sai số tăng nhẹ, nhưng tăng $N$ không cải thiện ($32$--$33$),
+nên phần tăng này chưa phải do đoạn quá dài. Từ $T=5$ ($\pi\Delta u\approx3{,}9$) mới suy giảm thật sự: sai số của $(4,4)$ gấp $6$, $22$ và $36$ lần cấu hình có $N$ tăng theo
+$T$ ở $T=5$, $7$, $10$. Vậy ngưỡng gây hại nằm giữa $T=4$ và $T=5$, khi một đoạn dài hơn khoảng ba hằng số thời gian. Tác hại không phải do bản thân $T$ lớn (nhãn không phân kỳ và vẫn chỉ phụ thuộc vào đoạn cuối) mà do một đoạn log-signature bậc $4$ phải tóm tắt một quãng quá dài, trong đó phần thông tin quý (cuối đoạn)
+bị trộn với phần vô ích (đầu đoạn).
+(2) Vì vậy cách sửa là cho $N$ tăng tuyến tính theo $T$, giữ $\pi\Delta u\le2$: với $T=10$ chỉ cần $N=16$ đoạn, sai số giảm từ $866$ xuống $24$. Mô hình tuyến
+tính trên signature toàn cục thì không có cách sửa tương tự: muốn biểu diễn trọng số $e^{-\pi(T-s)}$ trên khoảng dài cần bậc cắt tăng theo $\pi T$, nên nó suy giảm sớm
+hơn nhiều ($T=1{,}5$).
+(3) Quy tắc thực hành: cấu hình cố định của bài báo gốc an toàn khi $T\lesssim2{,}5$ và gây hại rõ từ $T\approx5$ (với $\lambda=\pi$); tổng quát, chọn $N\gtrsim\lambda T/2$
+khi $m=4$, tức số đoạn tăng tuyến tính theo chân trời.
+
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Phương trình gốc theo chân trời $T$ (MSE kiểm tra $\times10^{-6}$, $2$ seed; phương sai của nhãn trên tập kiểm tra khoảng $3.700$--$3.900$ ở $T=1{,}5$
+và $2{,}5$, $10.700$--$13.500$ ở các $T$ khác). $\pi\Delta u$: độ dài một đoạn tính theo hằng số thời gian.}
+\label{tab:ext-horizon}
+\input{tables/ext_horizon}
+\end{table}
+
 \subsection{Số bước đọc của mô hình chuỗi thô}
 \label{sec:steps}\label{sec:group2}
 

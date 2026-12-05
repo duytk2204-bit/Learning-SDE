@@ -13,8 +13,10 @@ $88$--$106\%$ mức suy giảm khi điểm cuối có thể khuyết; MNAR là c
 trong công trình gốc đến từ việc mô hình chuỗi thô đọc chuỗi quá dài: LSTM đọc chuỗi ngắn chỉ kém \sigrnn{} khoảng $20\%$.
 Nhiễu đo bên trong quỹ đạo khử được bằng làm trơn Kalman--RTS.
 
-Do đó, so sánh mô hình cần dựa trên nhiều seed, dữ liệu khuyết nên được điền bằng nội suy tuyến tính, và điểm cuối cần
-được quan sát chính xác.
+Lặp lại bộ thí nghiệm trên tám phương trình khác và năm phép thử ngoài các giả thiết chung ($1.444$ và $908$ lần huấn luyện) cho thấy các kết luận về dữ liệu khuyết là tính chất chung của phương pháp: mất điểm cuối tốn $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ ở mọi phương trình với nhãn $Y_T$ và nhiễu Brown. Ngược lại, thứ hạng mô hình và các cấu hình $(N,m)$, $K$ phải chọn theo thang thời gian $\lambda T$, kiểu nhãn và độ thô của nhiễu; cấu hình $(4,4)$ của bài báo gốc gây hại từ $T\approx5$, và với hai nhiễu không giao hoán sàn thông tin chỉ giảm theo $K^{-1}$.
+
+Do đó, so sánh mô hình cần dựa trên nhiều seed, dữ liệu khuyết nên được điền bằng nội suy tuyến tính, điểm cuối cần
+được quan sát chính xác, và cấu hình mô hình cần chọn theo thang thời gian của bài toán.
 \end{abstract}
 
 \keywords{phương trình vi phân ngẫu nhiên; signature; log-signature; mạng nơ-ron hồi quy; dữ liệu khuyết; nhiễu đo; tính tái lập}

@@ -1,0 +1,23 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Phương trình & Cách điền & \rnnz{} & \lstmz{} & \sigolr{} & \sigrnn{} & \logsigrnn{} \\
+\midrule
+Phân thứ, $H=0{,}3$ & Gán 0 $(t,W)$ & 0,30$\times$$^{*}$ & 2,38$\times$ & 107,72$\times$ & 328,34$\times$$^{**}$ & 238,61$\times$$^{**}$ \\
+ & Gán 0 ($W$) & 0,71$\times$ & 5,30$\times$$^{*}$ & 1,10$\times$ & 3,40$\times$$^{**}$ & 4,26$\times$ \\
+ & Trung bình & 0,23$\times$$^{*}$ & 2,74$\times$ & 0,91$\times$ & 1,04$\times$ & 0,87$\times$ \\
+ & Trung vị & 0,16$\times$$^{*}$ & 2,16$\times$ & 0,89$\times$ & 1,87$\times$$^{**}$ & 1,80$\times$ \\
+ & LOCF & 0,97$\times$ & 1,53$\times$ & 0,97$\times$ & 1,50$\times$ & 1,28$\times$ \\
+ & Tuyến tính & 0,39$\times$ & 0,83$\times$ & 1,00$\times$ & 0,98$\times$ & 1,36$\times$ \\
+ & Kriging & 1,37$\times$ & 0,87$\times$ & 1,01$\times$ & 0,99$\times$ & 1,30$\times$$^{**}$ \\
+\midrule
+Phân thứ, $H=0{,}7$ & Gán 0 $(t,W)$ & 1,00$\times$ & 1,20$\times$ & 22,05$\times$ & 9,10$\times$$^{**}$ & 4,00$\times$$^{**}$ \\
+ & Gán 0 ($W$) & 0,85$\times$ & 3,69$\times$ & 2,13$\times$ & 3,31$\times$ & 2,15$\times$ \\
+ & Trung bình & 0,97$\times$ & 2,30$\times$ & 1,18$\times$ & 1,01$\times$ & 2,66$\times$$^{*}$ \\
+ & Trung vị & 0,99$\times$ & 3,53$\times$$^{*}$ & 2,32$\times$ & 1,52$\times$ & 1,32$\times$ \\
+ & LOCF & 0,34$\times$ & 1,21$\times$ & 1,00$\times$ & 1,01$\times$ & 1,00$\times$ \\
+ & Tuyến tính & 0,70$\times$ & 1,17$\times$ & 1,00$\times$ & 0,95$\times$ & 1,01$\times$ \\
+ & Kriging & 8,34$\times$ & 1,36$\times$ & 1,00$\times$ & 0,95$\times$ & 1,01$\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

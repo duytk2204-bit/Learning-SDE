@@ -10,7 +10,7 @@ mất điểm cuối, cấu trúc đa thức theo mức nhiễu và điều ki�
 được và Logsig-RNN không phải mô hình tốt nhất trên dữ liệu sạch; ưu thế của đặc trưng signature so với mô hình chuỗi thô có thật nhưng nhỏ hơn
 nhiều so với Bảng 2, và phụ thuộc vào việc chọn số đoạn và bậc cắt theo thang thời gian của nghiệm. Độ bền trước dữ liệu khuyết là tính chất
 của phép điền và của việc quan sát được điểm cuối, không phải của kiến trúc: nội suy tuyến tính là phép điền nên dùng, cơ chế MNAR là trường
-hợp gây hại, và phần sai số còn lại sau khi khử nhiễu tập trung ở điểm cuối.
+hợp gây hại, và phần sai số còn lại sau khi khử nhiễu tập trung ở điểm cuối. Lặp lại trên tám phương trình khác và năm phép thử cho thấy các kết luận về dữ liệu khuyết là tính chất chung của phương pháp, còn thứ hạng mô hình và các cấu hình $(N,m)$, $K$ phải chọn theo thang thời gian, kiểu nhãn và độ thô của nhiễu; hai nhiễu không giao hoán là trường hợp duy nhất mà đặc trưng signature trở thành cần thiết.
 
 Các hướng phát triển tiếp theo gồm:
 \begin{enumerate}
@@ -19,8 +19,8 @@ Các hướng phát triển tiếp theo gồm:
   thời điểm quan sát vào đường đầu vào~\cite{kidger2020ncde}.
 \item \textbf{Cận dưới cho từng kịch bản}: tính rủi ro Bayes của mọi kịch bản khuyết và nhiễu (đã làm cho lấy mẫu thưa, khuyết MCAR và mất điểm
   cuối) để tách bạch phần sai số do dữ liệu và phần do mô hình.
-\item \textbf{Mở rộng ra ngoài bài toán một chiều}: kiểm tra các kết luận trên với dữ liệu thật có khuyết (chữ viết tay, khung xương) và trên SDE
-  nhiều chiều, nơi diện tích Lévy giữa các kênh giá trị (không chỉ giữa $t$ và $W$) mang thông tin.
+\item \textbf{Mở rộng ra ngoài bài toán một chiều}: Mục~\ref{sec:ext} đã thử một hệ hai nhiễu không giao hoán và đối chứng giao hoán của nó; cần kiểm tra thêm trên dữ liệu thật có khuyết (chữ viết tay, khung xương) và trên hệ nhiều chiều hơn, nơi diện tích Lévy giữa các kênh giá trị mang thông tin và khuyết bên trong không còn vô hại.
+\item \textbf{Hai giả thiết chung chưa được thử}: hệ có nhiều thang thời gian (một thành phần nhanh, một thành phần chậm), nơi quy tắc $\lambda\Delta u\lesssim2$ không còn một $\lambda$ duy nhất, và hệ số không trơn (chẳng hạn quá trình CIR với $\sigma(y)=\sqrt y$), nơi chứng minh của Mệnh đề~\ref{prop:ext-gap}(a) không áp dụng. Với nhãn kiểu cực trị, cần những đặc trưng đọc được giá trị tại từng điểm, chẳng hạn signature của các đoạn rất ngắn hay kết hợp với cực đại cục bộ.
 \item \textbf{Đặc trưng bền với nhiễu}: signature của đường đã làm trơn theo Kalman--RTS, hoặc signature kỳ vọng theo phân phối hậu nghiệm của
   quỹ đạo (lấy mẫu cầu Brown có điều kiện), thay cho signature của một đường điền duy nhất.
 \end{enumerate}

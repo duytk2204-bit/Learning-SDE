@@ -77,8 +77,8 @@ một tầng biến đổi đường học được để giảm số kênh trư
 
 Báo cáo có hai mục tiêu song song: (i) kiểm chứng độc lập các kết luận của bài báo gốc, cả về lý thuyết lẫn thực nghiệm;
 (ii) phân tích sâu bài toán dữ liệu khuyết và nhiễu đo trên các mô hình dùng signature, từ cơ chế gây sai số tới cách
-ước lượng và lọc nhiễu. Hai mục tiêu này được cụ thể hóa thành sáu câu hỏi nghiên cứu. Ba câu hỏi đầu thuộc mục tiêu
-kiểm chứng, ba câu hỏi sau thuộc mục tiêu phân tích độ bền.
+ước lượng và lọc nhiễu. Hai mục tiêu này được cụ thể hóa thành bảy câu hỏi nghiên cứu. Ba câu hỏi đầu thuộc mục tiêu
+kiểm chứng, ba câu hỏi tiếp theo thuộc mục tiêu phân tích độ bền, và câu hỏi cuối xác định phạm vi đúng của các kết luận khi phương trình thay đổi.
 
 \begin{enumerate}
 \item \textbf{Tính tái lập.} Các kết quả công bố của bài báo gốc trên bài toán phương trình vi phân ngẫu nhiên có tái lập
@@ -96,6 +96,7 @@ kiểm chứng, ba câu hỏi sau thuộc mục tiêu phân tích độ bền.
 \item \textbf{Nhiễu đo.} Khi không biết tín hiệu sạch, mức nhiễu đo có ước lượng được từ chính dữ liệu hay không, phép làm
   trơn phục hồi được bao nhiêu sai số dự báo, và sai số truyền qua các tọa độ signature và log-signature theo cấu trúc nào
   (Mục~\ref{sec:noise}).
+\item \textbf{Tổng quát hóa.} Kết luận nào là tính chất chung của phương pháp và kết luận nào chỉ đúng cho phương trình của bài báo gốc, khi lần lượt thay đổi tính tuyến tính, kiểu nhiễu, số nhiễu, hằng số thời gian, kiểu nhãn và độ thô của nhiễu (Mục~\ref{sec:ext}).
 \end{enumerate}
 
 \subsection{Đóng góp chính}
@@ -131,6 +132,7 @@ Các đóng góp của báo cáo, cùng mục nơi từng kết quả được t
   (Mục~\ref{sec:yc2-mechanism}).
 \item \textbf{Nhiễu đo.} Ước lượng mù và làm trơn Kalman--RTS khử được nhiễu bên trong quỹ đạo; phần sai số còn lại nằm
   ở điểm cuối và giảm mạnh khi điểm cuối được đo lặp (Mục~\ref{sec:noise}).
+\item \textbf{Tổng quát hóa sang các phương trình khác.} Công thức mất điểm cuối và lượng thông tin mất trên một khoảng trống được tổng quát hóa cho phương trình bất kỳ (một và hai nhiễu, nhiễu giao hoán, nhãn phụ thuộc cả quỹ đạo, nhiễu Brown phân thứ) và được kiểm chứng trên tám phương trình khác cùng năm phép thử: các kết luận về dữ liệu khuyết là tính chất chung của phương pháp, còn thứ hạng mô hình và cấu hình $(N,m)$, $K$ phải đọc theo thang thời gian $\lambda T$, kiểu nhãn và độ thô của nhiễu (Mục~\ref{sec:ext}). Với phương trình gốc, cấu hình $(4,4)$ của bài báo gốc gây hại từ $T\approx5$ (Mục~\ref{sec:ext-horizon}).
 \item \textbf{Mã nguồn chạy lại được.} Mọi thí nghiệm được thiết lập lại trên một kho mã nguồn duy nhất; lệnh chạy lại và
   tài nguyên tính toán được liệt kê ở Phụ lục~\ref{app:code}.
 \end{itemize}
@@ -143,7 +145,7 @@ Mục~\ref{sec:signature}, \ref{sec:logsig} và~\ref{sec:analysis} hệ thống 
 và tích phân lặp, kèm chứng minh. Mục~\ref{sec:methods} mô tả các mô hình, dữ liệu, giao thức huấn luyện và quy ước đọc số
 liệu (Mục~\ref{sec:protocol}). Các kết quả thực nghiệm được trình bày theo chủ đề: tái lập và đánh giá bài báo gốc
 (Mục~\ref{sec:replication}); bậc cắt, số đoạn và số bước đọc (Mục~\ref{sec:design}); dữ liệu khuyết và phép điền
-(Mục~\ref{sec:missing}); nhiễu đo (Mục~\ref{sec:noise}). Mỗi thí nghiệm được mô tả theo bốn phần, gồm mục tiêu, thiết lập,
+(Mục~\ref{sec:missing}); nhiễu đo (Mục~\ref{sec:noise}); tổng quát hóa sang các phương trình khác (Mục~\ref{sec:ext}). Mỗi thí nghiệm được mô tả theo bốn phần, gồm mục tiêu, thiết lập,
 kết quả và phân tích, kèm bảng số liệu tương ứng. Mục~\ref{sec:discussion} tổng hợp các phát hiện, nêu khuyến nghị thực
 hành và các hạn chế của nghiên cứu; Mục~\ref{sec:conclusion} kết luận và nêu hướng phát triển. Phụ lục~\ref{app:code} mô
 tả mã nguồn, lệnh chạy lại và tài nguyên tính toán; Phụ lục~\ref{app:notation} tập hợp các ký hiệu; Bảng~\ref{tab:map}

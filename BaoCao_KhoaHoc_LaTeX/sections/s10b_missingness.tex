@@ -203,6 +203,44 @@ $\E[Y_T^2]\,\delta\,\overline g$, và tỷ trọng giải thích (trong ngoặc)
 \end{figure}
 
 
+\subsubsection{Mất trọn một đoạn cuối}
+\label{sec:ext-tail}
+
+Công thức của Mệnh đề~\ref{prop:endpoint} là xấp xỉ bậc nhất khi đoạn cuối bị mất ngắn. Vì nhãn chủ yếu phụ thuộc vài đoạn cuối, mục con này đo sai số khi mất trọn một đoạn cuối dài dần, tới cả quỹ đạo, để xác định mức mất mà từ đó mọi mô hình suy giảm mạnh.
+
+\exphead{Mục tiêu} Đo sai số khi mất đúng $g$ bước cuối của mọi quỹ đạo ($h=g\delta$), từ $1$ bước tới cả quỹ đạo, và xác định mức mất mà từ đó mô hình suy giảm mạnh.
+
+\exphead{Thiết lập} Phương trình gốc, $T=1$, $D_{\text{main}}$. (1) Sàn thông tin $R(h)=\E\Var(Y_1\mid W\text{ trên }[0,1-h])$ bằng Monte Carlo lồng nhau ($1.000$ quỹ đạo
+ngoài, $16$ quỹ đạo trong, lưới mịn $10.000$ bước), là cận dưới cho \emph{mọi} mô hình. (2) \sigolr{} và \logsigrnn{} ($2$ seed) huấn luyện lại trên dữ liệu
+mà $g$ điểm cuối được điền bằng giá trị quan sát cuối, $g\in\{1,2,5,\dots,750\}$.
+
+\exphead{Kết quả} Bảng~\ref{tab:ext-tail}. Sàn thông tin tăng đúng theo xấp xỉ bậc nhất $\E[Y_1^2]\,h$ khi $h\le0{,}02$ ($57$ so với $55$ khi mất $1$ bước, $1.044$ so với
+$1.099$ khi mất $20$ bước), rồi bão hòa dần: mất $50$ bước ($h=0{,}05$) tốn khoảng $21\%$ phương sai của nhãn, $100$ bước tốn $40\%$, đúng đoạn cuối của
+$N=4$ ($h=0{,}25$) tốn $80\%$; từ hai đoạn cuối ($h\ge0{,}5$) trở đi, sàn đã bằng phương sai của nhãn trong phạm vi sai số Monte Carlo (khoảng $\pm3\%$).
+\sigolr{} huấn luyện lại bám sàn ở mọi mức, trong phạm vi dao động của tập kiểm tra $400$ quỹ đạo (khoảng $\pm20\%$): $68$ so với $57$ khi mất $1$ bước, $620$ so
+với $532$ khi mất $10$ bước, $11.815$ so với $10.900$ khi mất $300$ bước. \logsigrnn{} bám sàn tới khoảng $20$ bước rồi tách xa dần, và từ $200$ bước ($h=0{,}2$)
+sai số vượt cả phương sai của nhãn trên tập kiểm tra ($14.354$--$19.154$ so với $13.500$).
+
+\exphead{Phân tích} (1) Không có một ngưỡng gãy: sai số tăng liên tục, đầu tiên tuyến tính theo độ dài đoạn mất (mỗi bước cuối tốn khoảng $55\times10^{-6}$, gấp $8$ lần sai số
+của mô hình trên dữ liệu đủ), rồi bão hòa khi đoạn mất dài cỡ một hằng số thời gian. Mốc $50\%$ phương sai rơi vào $h\approx0{,}13$ ($\pi h\approx0{,}4$),
+mốc $90\%$ vào $h\approx0{,}35$ ($\pi h\approx1{,}1$).
+(2) Nhận xét ``nhãn gần như chỉ phụ thuộc hai đoạn cuối'' được xác nhận định lượng: mất đoạn cuối của $N=4$ đã mất bốn phần năm thông tin, mất hai đoạn cuối thì không
+mô hình nào làm tốt hơn dự báo bằng trung bình ($13.707$ của \sigolr{} so với $13.499$ của hằng số). Nửa đầu quỹ đạo giữ không quá vài phần trăm thông tin về $Y_1$
+(không phân biệt được với $0$ ở độ chính xác Monte Carlo), phù hợp với trọng số $e^{-2\pi\cdot0{,}5}\approx4\%$ của nó trong phương sai.
+(3) Với mạng nơ-ron, sự suy giảm đến sớm hơn và nặng hơn sàn thông tin: khi nhãn gần như không dự đoán được, quy tắc dừng không bao giờ được kích hoạt, mạng học
+$25.000$ bước trên $1.600$ mẫu và khớp vào nhiễu, cho sai số kém hơn cả hằng số. Mô hình tuyến tính \sigolr{} không có vấn đề này. Khi biết trước phần cuối quỹ đạo có
+thể mất, cần chính quy hóa hoặc dừng sớm theo tập kiểm định.
+
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mất $g$ bước cuối ($h=g\delta$) với phương trình gốc ($T=1$, $\times10^{-6}$): sàn thông tin ($\pm$ sai số chuẩn Monte Carlo), phần phương sai đã
+mất (so với $\Var Y_1=12.658$, Bảng~\ref{tab:labels}), xấp xỉ bậc nhất của Mệnh đề~\ref{prop:endpoint} (tính trên cùng $1.000$ quỹ đạo ngoài), và MSE kiểm tra
+của hai mô hình huấn luyện lại trên đúng dữ liệu đó.}
+\label{tab:ext-tail}
+\input{tables/ext_tail}
+\end{table}
+
 \subsection{Cơ chế khuyết}
 \label{sec:yc2-mechanism}\label{sec:q19}
 

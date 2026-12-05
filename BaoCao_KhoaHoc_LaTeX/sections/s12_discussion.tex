@@ -3,7 +3,7 @@
 \label{sec:discussion}
 % =======================================================================================
 
-Mục này tổng hợp các phát hiện của Mục~\ref{sec:replication}--\ref{sec:noise} theo bốn chủ đề, rút ra khuyến nghị thực hành và nêu
+Mục này tổng hợp các phát hiện của Mục~\ref{sec:replication}--\ref{sec:ext} theo năm chủ đề, rút ra khuyến nghị thực hành và nêu
 các hạn chế của chính nghiên cứu này.
 
 \subsection{Tổng hợp các phát hiện}
@@ -62,6 +62,30 @@ hơn là bởi kiến trúc.
   thức $\E[Y_T^2]P_\infty$; đo lặp điểm cuối $10$ lần đưa sai số về gần mức sạch khi $s\le0{,}03$ (Mục~\ref{sec:q16}).
 \end{enumerate}
 
+\paragraph{Tổng quát hóa.} Bốn phát hiện cuối xác định phạm vi đúng của các kết luận trên khi phương trình thay đổi (Mục~\ref{sec:ext}).
+\begin{enumerate}[resume]
+\item \textbf{Các kết luận về dữ liệu khuyết là tính chất chung của phương pháp; thứ hạng mô hình thì không.} Trên tám phương trình khác (Ornstein -- Uhlenbeck,
+  giếng đôi, hệ hai nhiễu không giao hoán, phương trình gốc với $\lambda\in\{1,10,30\}$), công thức tổng quát $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ giải thích
+  $98$--$104\%$ mức suy giảm do mất điểm cuối, nội suy tuyến tính vẫn an toàn và MCAR, MAR vẫn vô hại. Ngược lại, thứ hạng năm mô hình đổi theo phương trình:
+  \sigolr{} dẫn đầu khi nhãn gần tuyến tính theo signature và trí nhớ dài, các mô hình phân đoạn chỉ có lợi thế khi $\lambda T$ lớn (Mục~\ref{sec:ext-summary}).
+  Các quy tắc về cơ chế khuyết và phép điền vẫn giữ nguyên khi nhãn phụ thuộc cả quỹ đạo hay nhiễu là Brown phân thứ (Mục~\ref{sec:ext-general}).
+\item \textbf{Mọi quy tắc cấu hình đo bằng số hằng số thời gian $\lambda T$.} \logsigrnn{} cần $N\gtrsim\lambda T/2$ đoạn với $m=4$, LSTM trên chuỗi thô cần
+  $K\gtrsim16\lambda T$ bước; với Ornstein -- Uhlenbeck, cận dưới thứ hai có dạng đóng $R(K)\approx(\lambda T)^2\Var Y_T/(12K^2)$ (Hệ quả~\ref{cor:ext-ou}). Với
+  phương trình gốc, cấu hình $(4,4)$ an toàn tới $T\approx2{,}5$ và gây hại từ $T\approx5$ (Mục~\ref{sec:ext-horizon}); mất hai đoạn cuối của nó ($h=0{,}5$) là
+  mất gần như toàn bộ thông tin về $Y_1$ (Mục~\ref{sec:ext-tail}). Các quy tắc này đúng với nhãn $Y_T$ và nhiễu Brown: với cùng $\lambda=\pi$, số bước tốt nhất
+  của LSTM đổi từ $10$ (nhiễu phân thứ $H=0{,}7$) tới $100$ (nhãn trung bình, nhãn cực đại), và chọn $K$ theo sàn thông tin $R(K)$ là quy tắc chung hơn
+  (Mục~\ref{sec:ext-general}).
+\item \textbf{Hai nhiễu không giao hoán là ranh giới của các kết luận trên.} Sàn thông tin của lưới thưa chỉ giảm theo $K^{-1}$ thay vì $K^{-2}$, mỗi khoảng trống
+  làm mất thông tin ở bậc nhất (diện tích Lévy), và mô hình chuỗi thô không còn dùng được: đây là trường hợp duy nhất mà đặc trưng signature là cần thiết chứ
+  không chỉ tiện lợi (Mệnh đề~\ref{prop:ext-gap}). Một hệ đối chứng chỉ khác ở chỗ hai trường vector giao hoán cho lại $K^{-2}$, nên nguyên nhân là giao hoán tử
+  chứ không phải số nhiễu (Mệnh đề~\ref{prop:gen-commute}).
+\item \textbf{Vai trò quyết định của điểm cuối là tính chất của nhãn $Y_T$; nhãn kiểu cực trị là điểm yếu chung của các mô hình.} Chi phí của một đoạn khuyết bằng
+  độ nhạy của nhãn với đoạn đó nhân với phần không dự báo được của nó. Trên cùng các quỹ đạo, điểm cuối không mang thông tin riêng khi nhãn là trung bình theo thời
+  gian (chi phí bậc $h^3$, đo được bằng $0$); với nhiễu Brown phân thứ, chi phí của một bước cuối là $\E[Y_T^2]\kappa_H\delta^{2H}$, gấp $14$ lần nhiễu Brown khi
+  $H=0{,}3$ và chỉ bằng $1/19$ khi $H=0{,}7$ (Mệnh đề~\ref{prop:gen-path}, \ref{prop:gen-fbm}). Với nhãn cực đại, sàn thông tin của lưới 1k chỉ là $9$ nhưng cả năm
+  mô hình có sai số $661$--$1.356$: sai số đến từ cách biểu diễn quỹ đạo, không từ dữ liệu.
+\end{enumerate}
+
 \subsection{Khuyến nghị thực hành}
 \label{sec:recommendations}
 
@@ -79,6 +103,7 @@ quả thực nghiệm.
 \item \textbf{Kiểm tra cơ chế khuyết} trước khi kết luận về độ bền: so sánh phân phối giá trị gần các khoảng trống với phần còn lại; nghi
   MNAR thì phải mô hình hóa cơ chế khuyết (mô hình chọn lọc, đưa mặt nạ vào mô hình) chứ không chỉ điền.
 \item \textbf{Chọn bậc cắt theo cỡ mẫu} bằng kiểm định chéo (kèm ridge khi số tọa độ gần cỡ mẫu), thay vì cố định bậc $5$.
+\item \textbf{Chọn cấu hình theo thang thời gian của bài toán}, không sao chép cấu hình của bài báo gốc: ước lượng hằng số thời gian $1/\lambda$ của hệ, rồi chọn $N\gtrsim\lambda T/2$ (với $m=4$) cho \logsigrnn{} và $K\gtrsim\max(50,16\lambda T)$ cho mô hình chuỗi thô; chọn lại mỗi khi đổi chân trời $T$ (Mục~\ref{sec:ext-horizon}, \ref{sec:ext-experiments}).
 \item \textbf{Thay quy tắc dừng theo MSE của một lô} bằng dừng sớm (\emph{early stopping}) trên tập kiểm định, hoặc ít nhất là trung bình trượt của MSE lô.
 \end{enumerate}
 
@@ -87,12 +112,9 @@ quả thực nghiệm.
 
 Các kết luận trên cần được đọc trong phạm vi thiết kế của nghiên cứu này.
 \begin{enumerate}
-\item \emph{Một phương trình, dữ liệu mô phỏng.} Mọi thí nghiệm dùng một phương trình vi phân ngẫu nhiên một chiều với một chuyển động Brown
-  điều khiển (phương trình~\eqref{eq:sde}) và dữ liệu mô phỏng. Các kết luận về điểm cuối và về phép điền dựa trên tính chất Markov của chuyển
-  động Brown và trên cấu trúc của nghiệm, nên chưa được kiểm chứng cho SDE nhiều chiều hay cho dữ liệu thật.
-\item \emph{Chân trời thời gian.} Phần lớn thí nghiệm ở $T=1$; chân trời $T=10$ chỉ được xét trong lưới $(N,m)$ và trong phân tích sàn sai
-  số của \sigolr{}. Kịch bản lưới $50$k của Bảng 2 chỉ dùng lại kết quả sẵn có của bản tái lập, không chạy lại.
-\item \emph{Số seed.} Mỗi cấu hình mạng có $5$ seed ($3$ seed cho hai mô hình chuỗi thô trong bốn thí nghiệm phụ); thiết kế bắt cặp làm
+\item \emph{Dữ liệu mô phỏng, phạm vi phương trình.} Các Mục~\ref{sec:replication}--\ref{sec:noise} dùng một phương trình vi phân ngẫu nhiên một chiều với một chuyển động Brown điều khiển (phương trình~\eqref{eq:sde}). Mục~\ref{sec:ext} mở rộng sang tám phương trình khác và năm phép thử, nhưng vẫn trên dữ liệu mô phỏng, nhãn một chiều và một đại diện cho mỗi cấu trúc mới; hai giả thiết chung chưa được thử là nhiều thang thời gian và hệ số không trơn. Các kết luận chưa được kiểm chứng trên dữ liệu thật.
+\item \emph{Chân trời thời gian.} Phần lớn thí nghiệm ở $T=1$; chân trời $T=10$ chỉ được xét trong lưới $(N,m)$, trong phân tích sàn sai số của \sigolr{} và trong thí nghiệm theo chân trời của Mục~\ref{sec:ext-horizon} ($T\le10$). Kịch bản lưới $50$k của Bảng 2 chỉ dùng lại kết quả sẵn có của bản tái lập, không chạy lại.
+\item \emph{Số seed.} Mỗi cấu hình mạng có $5$ seed ($3$ seed cho hai mô hình chuỗi thô trong bốn thí nghiệm phụ và trong Mục~\ref{sec:ext}, $2$ seed cho các lưới $(N,m)$ và cho Mục~\ref{sec:ext-horizon}, \ref{sec:ext-tail}); thiết kế bắt cặp làm
   giảm phương sai của các phép so sánh, nhưng các khác biệt nhỏ hơn dao động theo seed vẫn không phân giải được.
 \item \emph{Giao thức huấn luyện.} Quy tắc dừng của bài báo gốc được giữ để kết quả so sánh được; vì quy tắc này dừng trước khi hội tụ, mức
   sai số tuyệt đối của các mạng phụ thuộc vào nó.
@@ -100,6 +122,5 @@ Các kết luận trên cần được đọc trong phạm vi thiết kế của
   phép điền thật không có dạng đó; dữ liệu khuyết chỉ xảy ra trên kênh $W$, với các cơ chế MCAR, MAR, khuyết theo khối và MNAR bão hòa.
 \item \emph{Phạm vi so với bài báo gốc.} Các thí nghiệm trên PenDigits, NTU RGB+D 120 và ChaLearn 2013 của bài báo gốc không thuộc phạm vi
   báo cáo này (Mục~\ref{sec:five-models}).
-\item \emph{Bản ghi kết quả.} Một phần các lần chạy được khôi phục từ nhật ký thí nghiệm sau khi máy tính toán bị thu hồi; hệ quả duy nhất
-  với số liệu là một số ô MSE huấn luyện để trống (Phụ lục~\ref{app:compute}).
+\item \emph{Bản ghi kết quả.} Một phần các lần chạy được khôi phục từ nhật ký thí nghiệm sau khi máy tính toán bị thu hồi; hệ quả duy nhất với số liệu là một số ô MSE huấn luyện để trống (Phụ lục~\ref{app:compute}). Ở Mục~\ref{sec:ext}, $19$ lần chạy được khôi phục từ nhật ký theo cùng cách.
 \end{enumerate}

@@ -35,6 +35,8 @@ def num(x, d=2):
     if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
         return "--"
     s = f"{x:,.{d}f}"
+    if s.startswith("-") and not s.strip("-0.,"):
+        s = s[1:]  # a value that rounds to zero is printed without a sign
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
@@ -837,6 +839,38 @@ def main():
     t_bayes(optional["bayes"], main_s)
     if not args.no_figures:
         figures(main_s, grid, an["olr_floor"], an["truncation"], an["interpolation"])
+    # extension chapter: the same experiments on other equations
+    ext_path = sem("summary", "ext.json")
+    if os.path.exists(ext_path):
+        import build_ext
+        eb = next((c for c in [sem("analytic", "ext_bayes.json")] + ([os.path.join(args.extra, "ext_bayes.json")] if args.extra else [])
+                   if os.path.exists(c)), None)
+        eqs, order = build_ext.t_ext(load(ext_path), load(eb) if eb else None, main_s, grid, an["baselines"]["labels"]["strat"])
+        if not args.no_figures:
+            build_ext.ext_figures(eqs, order, load(eb) if eb else None)
+    follow = sem("summary", "followup.json")
+    tails = [c for c in [sem("analytic", "tail_floor.json")] + ([os.path.join(args.extra, "tail_floor.json")] if args.extra else [])
+             if os.path.exists(c)]
+    if os.path.exists(follow) or tails:
+        import build_ext
+        build_ext.t_followup(load(follow) if os.path.exists(follow) else None, load(tails[0]) if tails else None,
+                             an["baselines"]["labels"]["theory"]["strat"]["variance"])
+    # generality tests: commuting noises, path-dependent labels, fractional noise
+    gen_path = sem("summary", "general.json")
+    gen_floor = next((c for c in [sem("analytic", "gen_floor.json")] + ([os.path.join(args.extra, "gen_floor.json")] if args.extra else [])
+                      if os.path.exists(c)), None)
+    if os.path.exists(gen_path) or gen_floor:
+        import build_ext
+        import build_gen
+        ref_eqs = {"paper_pi": build_ext.reference(main_s, grid, an["baselines"]["labels"]["strat"])}
+        eb = next((c for c in [sem("analytic", "ext_bayes.json")] + ([os.path.join(args.extra, "ext_bayes.json")] if args.extra else [])
+                   if os.path.exists(c)), None)
+        gk = sem("analytic", "gen_kriging.json")
+        floors = load(gen_floor) if gen_floor else None
+        build_gen.t_gen(load(gen_path) if os.path.exists(gen_path) else None, floors, load(gk) if os.path.exists(gk) else None,
+                        ref_eqs, load(eb) if eb else None, load(tails[0]) if tails else None)
+        if not args.no_figures:
+            build_gen.gen_figures(floors, load(eb) if eb else None)
     print(f"tables written to {TABLES}" + ("" if args.no_figures else f", figures to {FIGURES}"))
 
 
