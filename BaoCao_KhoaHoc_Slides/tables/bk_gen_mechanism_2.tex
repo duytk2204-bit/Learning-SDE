@@ -1,0 +1,17 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Phương trình & Cơ chế ($r=20\%$) & \rnnz{} & \lstmz{} & \sigolr{} & \sigrnn{} & \logsigrnn{} \\
+\midrule
+Phân thứ, $H=0{,}3$ & MCAR & 0,39$\times$ & 0,83$\times$ & 1,00$\times$ & 0,98$\times$ & 1,36$\times$ \\
+ & MAR & 0,73$\times$$^{*}$ & 0,74$\times$ & 1,03$\times$ & 1,07$\times$ & 1,02$\times$ \\
+ & Khối 20 & 0,61$\times$$^{*}$ & 1,16$\times$ & 1,12$\times$ & 1,08$\times$ & 1,57$\times$$^{*}$ \\
+ & MNAR & 2,13$\times$ & 12,32$\times$$^{*}$ & 5,14$\times$ & 88,89$\times$$^{*}$ & 87,51$\times$$^{*}$ \\
+\midrule
+Phân thứ, $H=0{,}7$ & MCAR & 0,70$\times$ & 1,17$\times$ & 1,00$\times$ & 0,95$\times$ & 1,01$\times$ \\
+ & MAR & 0,25$\times$ & 1,26$\times$ & 1,00$\times$ & 0,99$\times$ & 1,04$\times$ \\
+ & Khối 20 & 0,64$\times$ & 2,10$\times$ & 1,03$\times$ & 0,63$\times$ & 1,04$\times$ \\
+ & MNAR & 2,00$\times$ & 13,40$\times$ & 13,64$\times$ & 34,33$\times$$^{*}$ & 13,02$\times$$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

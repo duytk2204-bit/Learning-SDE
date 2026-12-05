@@ -1,0 +1,17 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Ký hiệu & Phương trình & \begin{tabular}[b]{@{}c@{}}Số\\ nhiễu\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\lambda$\end{tabular} & \begin{tabular}[b]{@{}c@{}}Hệ số\\ $c$\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\Var Y_1$\\ ($10^{-6}$)\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\E\,\sigma(1,Y_1)^2$\end{tabular} \\
+\midrule
+Gốc, $\lambda=\pi$ & $dY=(-\pi Y+\sin\pi t)\,dt+Y\circ dW$ & 1 & $\pi$ & 1,000 & 12.198 & 0,0508 \\
+Gốc, $\lambda=1$ & $dY=(-Y+c\sin\pi t)\,dt+Y\circ dW$ & 1 & 1 & 0,3432 & 12.438 & 0,0406 \\
+Gốc, $\lambda=10$ & $dY=(-10Y+c\sin\pi t)\,dt+Y\circ dW$ & 1 & 10 & 9,985 & 12.450 & 0,109 \\
+Gốc, $\lambda=30$ & $dY=(-30Y+c\sin\pi t)\,dt+Y\circ dW$ & 1 & 30 & 151,7 & 12.177 & 0,303 \\
+OU, $\lambda=1$ & $dY=-Y\,dt+c\,dW$ & 1 & 1 & 0,1725 & 12.983 & 0,0298 \\
+OU, $\lambda=\pi$ & $dY=-\pi Y\,dt+c\,dW$ & 1 & $\pi$ & 0,2837 & 12.806 & 0,0805 \\
+OU, $\lambda=10$ & $dY=-10Y\,dt+c\,dW$ & 1 & 10 & 0,5067 & 12.431 & 0,257 \\
+Giếng đôi & $dY=(Y-Y^3/c^2)\,dt+0{,}5\,c\,dW$ & 1 & -- & 0,1794 & 12.661 & 0,00805 \\
+Hai nhiễu & $dY=(-\pi Y+c\sin(\pi t)e_1)\,dt+\tfrac12(AY\circ dW^1+BY\circ dW^2)$ & 2 & $\pi$ & 2,677 & 12.959 & 0,0552 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

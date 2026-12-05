@@ -97,6 +97,7 @@ Logsig-RNN có sai số thấp nhất trong mọi kịch bản, huấn luyện n
 
 \begin{frame}{Câu hỏi nghiên cứu}
 Hai mục tiêu: (i) kiểm chứng độc lập các kết luận của bài báo gốc; (ii) phân tích dữ liệu khuyết và nhiễu đo trên các mô hình dùng signature.
+Câu hỏi cuối xác định phạm vi đúng của các kết luận khi phương trình thay đổi.
 \medskip
 \begin{enumerate}
 \item \textbf{Tính tái lập.} Kết quả công bố có tái lập được trên nhiều seed và nhiều bộ dữ liệu? Bài báo có khớp mã nguồn công khai? (Mục \rref{sec:replication})
@@ -105,11 +106,13 @@ Hai mục tiêu: (i) kiểm chứng độc lập các kết luận của bài b�
 \item \textbf{Phép điền.} Cơ chế gây sai số, phép điền tối ưu cho chuyển động Brown, và ngưỡng biên độ sai số điền. (Mục \rref{sec:missing})
 \item \textbf{Tỷ lệ khuyết, điểm cuối, cơ chế khuyết.} Yếu tố nào quyết định mức suy giảm? (Mục \rref{sec:yc2-rate}--\rref{sec:yc2-mechanism})
 \item \textbf{Nhiễu đo.} Ước lượng mức nhiễu từ chính dữ liệu, phục hồi bằng làm trơn, và cấu trúc truyền sai số qua đặc trưng. (Mục \rref{sec:noise})
+\item \textbf{Tổng quát hóa.} Kết luận nào là tính chất chung của phương pháp, kết luận nào chỉ đúng cho phương trình gốc, khi đổi tính tuyến tính, kiểu và số
+  nhiễu, hằng số thời gian, kiểu nhãn và độ thô của nhiễu? (Mục \rref{sec:ext})
 \end{enumerate}
 \end{frame}
 
 \begin{frame}{Đóng góp chính}
-\small
+\footnotesize
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.49\textwidth}
 \begin{itemize}
@@ -129,6 +132,7 @@ Hai mục tiêu: (i) kiểm chứng độc lập các kết luận của bài b�
 \item \textbf{Điểm cuối}: mất $W_T$ làm sai số tăng $\E[Y_T^2]\,\delta\,r/(1-r)$, giải thích $88$--$106\%$ mức suy giảm.
 \item \textbf{Cơ chế khuyết}: MNAR là cơ chế duy nhất gây hại ($24$--$40$ lần).
 \item \textbf{Nhiễu đo}: ước lượng mù và Kalman--RTS khử nhiễu bên trong quỹ đạo; phần còn lại nằm ở điểm cuối.
+\item \textbf{Tổng quát hóa} (tám phương trình, năm phép thử): quy tắc về dữ liệu khuyết là tính chất chung; cấu hình phải chọn theo $\lambda T$.
 \item \textbf{Mã nguồn chạy lại được} trên một kho duy nhất (Phụ lục \rref{app:code} của báo cáo).
 \end{itemize}
 \end{column}

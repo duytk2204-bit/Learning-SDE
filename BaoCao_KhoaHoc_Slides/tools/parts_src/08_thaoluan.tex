@@ -1,7 +1,7 @@
 % ======================= 8. Thảo luận và kết luận =======================
 \section{Thảo luận và kết luận}
 
-\begin{frame}{Tổng hợp các phát hiện (1/2)}
+\begin{frame}{Tổng hợp các phát hiện (1/3)}
 \small
 \textbf{Độ tin cậy của kết quả công bố}
 \begin{enumerate}
@@ -18,7 +18,7 @@
 \end{enumerate}
 \end{frame}
 
-\begin{frame}{Tổng hợp các phát hiện (2/2)}
+\begin{frame}{Tổng hợp các phát hiện (2/3)}
 \small
 \textbf{Dữ liệu khuyết}
 \begin{enumerate}\setcounter{enumi}{5}
@@ -36,7 +36,24 @@
 \end{enumerate}
 \end{frame}
 
+\begin{frame}{Tổng hợp các phát hiện (3/3)}
+\small
+\textbf{Tổng quát hóa} (Mục \rref{sec:ext})
+\begin{enumerate}\setcounter{enumi}{10}
+\item Các kết luận về dữ liệu khuyết là tính chất chung của phương pháp; thứ hạng mô hình thì không. Trên tám phương trình khác, công thức
+  $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ giải thích $98$--$104\%$ mức suy giảm, nội suy tuyến tính vẫn an toàn, MCAR và MAR vẫn vô hại; \sigolr{} dẫn đầu
+  khi nhãn gần tuyến tính theo signature và trí nhớ dài, các mô hình phân đoạn chỉ có lợi thế khi $\lambda T$ lớn.
+\item Mọi quy tắc cấu hình đo bằng số hằng số thời gian $\lambda T$: \logsigrnn{} cần $N\gtrsim\lambda T/2$ với $m=4$, LSTM cần $K\gtrsim16\lambda T$; với phương
+  trình gốc, $(4,4)$ an toàn tới $T\approx2{,}5$ và gây hại từ $T\approx5$. Các quy tắc này đúng với nhãn $Y_T$ và nhiễu Brown.
+\item Hai nhiễu không giao hoán là ranh giới: sàn thông tin chỉ giảm theo $K^{-1}$; đối chứng giao hoán cho lại $K^{-2}$, nên nguyên nhân là giao hoán tử
+  (diện tích Lévy), và đây là trường hợp duy nhất signature là cần thiết.
+\item Vai trò quyết định của điểm cuối là tính chất của nhãn $Y_T$: nhãn trung bình không cần điểm cuối; nhiễu phân thứ đổi chi phí thành
+  $\E[Y_T^2]\kappa_H\delta^{2H}$ ($14\times$ khi $H=0{,}3$, $1/19$ khi $H=0{,}7$). Nhãn cực đại là điểm yếu chung: sàn $9$, nhưng mọi mô hình cho $661$--$1.356$.
+\end{enumerate}
+\end{frame}
+
 \begin{frame}{Khuyến nghị thực hành}
+\small
 \begin{enumerate}
 \item \textbf{Báo cáo trên nhiều seed và nhiều bộ dữ liệu}, kèm độ lệch chuẩn, kiểm định bắt cặp và hiệu chỉnh cho nhiều so sánh; với sai số đuôi nặng,
   báo cáo thêm trung vị và khoảng tin cậy bootstrap.
@@ -45,19 +62,22 @@
 \item \textbf{Kiểm tra cơ chế khuyết} trước khi kết luận về độ bền; nghi MNAR thì phải mô hình hóa cơ chế khuyết, không chỉ điền.
 \item \textbf{Chọn bậc cắt theo cỡ mẫu} bằng kiểm định chéo (kèm ridge khi số tọa độ gần cỡ mẫu), thay vì cố định bậc $5$.
 \item \textbf{Thay quy tắc dừng theo MSE của một lô} bằng dừng sớm trên tập kiểm định, hoặc ít nhất là trung bình trượt của MSE lô.
+\item \textbf{Chọn cấu hình theo thang thời gian của bài toán}, không sao chép cấu hình của bài báo gốc: ước lượng hằng số thời gian $1/\lambda$, chọn
+  $N\gtrsim\lambda T/2$ (với $m=4$) cho \logsigrnn{} và $K\gtrsim\max(50,16\lambda T)$ cho mô hình chuỗi thô; chọn lại mỗi khi đổi chân trời $T$.
 \end{enumerate}
 \end{frame}
 
 \begin{frame}{Hạn chế của nghiên cứu}
 \small
 \begin{itemize}
-\item \textbf{Một phương trình, dữ liệu mô phỏng}: SDE một chiều với một chuyển động Brown; chưa kiểm chứng cho SDE nhiều chiều hay dữ liệu thật.
-\item \textbf{Chân trời}: phần lớn thí nghiệm ở $T=1$; $T=10$ chỉ có trong lưới $(N,m)$ và phân tích sàn sai số; kịch bản lưới $50$k dùng lại kết quả sẵn có.
-\item \textbf{Số seed}: $5$ seed cho mỗi cấu hình mạng ($3$ seed cho hai mô hình chuỗi thô trong bốn thí nghiệm phụ); khác biệt nhỏ hơn dao động theo seed không phân giải được.
+\item \textbf{Dữ liệu mô phỏng, phạm vi phương trình}: Mục \rref{sec:replication}--\rref{sec:noise} dùng một SDE một chiều; Mục \rref{sec:ext} thêm tám phương trình và năm
+  phép thử, vẫn trên dữ liệu mô phỏng, nhãn một chiều, một đại diện cho mỗi cấu trúc; nhiều thang thời gian và hệ số không trơn chưa được thử; chưa có dữ liệu thật.
+\item \textbf{Chân trời}: phần lớn thí nghiệm ở $T=1$; $T=10$ chỉ có trong lưới $(N,m)$, phân tích sàn sai số và thí nghiệm theo chân trời ($T\le10$); kịch bản lưới $50$k dùng lại kết quả sẵn có.
+\item \textbf{Số seed}: $5$ seed cho mỗi cấu hình mạng ($3$ seed cho hai mô hình chuỗi thô trong bốn thí nghiệm phụ và trong Mục \rref{sec:ext}, $2$ seed cho các lưới $(N,m)$); khác biệt nhỏ hơn dao động theo seed không phân giải được.
 \item \textbf{Giao thức huấn luyện}: giữ quy tắc dừng của bài báo gốc để so sánh được, nên mức sai số tuyệt đối của các mạng phụ thuộc vào nó.
 \item \textbf{Mô hình sai số}: sai số điền và nhiễu đo mô phỏng là Gauss độc lập; khuyết chỉ xảy ra trên kênh $W$.
 \item \textbf{Phạm vi}: các thí nghiệm PenDigits, NTU RGB+D 120 và ChaLearn 2013 của bài báo gốc không thuộc phạm vi báo cáo.
-\item \textbf{Bản ghi kết quả}: một phần các lần chạy được khôi phục từ nhật ký; hệ quả duy nhất là một số ô MSE huấn luyện để trống.
+\item \textbf{Bản ghi kết quả}: một phần các lần chạy được khôi phục từ nhật ký ($19$ lần ở Mục \rref{sec:ext}); hệ quả duy nhất là một số ô MSE huấn luyện để trống.
 \end{itemize}
 \end{frame}
 
@@ -66,13 +86,15 @@
 \begin{block}{Kết luận}
 Các con số của Bảng 2 không tái lập được và \logsigrnn{} không phải mô hình tốt nhất trên dữ liệu sạch. Ưu thế của signature so với mô hình chuỗi thô có
 thật nhưng nhỏ hơn nhiều so với Bảng 2, và phụ thuộc vào việc chọn số đoạn và bậc cắt theo thang thời gian của nghiệm. Độ bền trước dữ liệu khuyết là
-tính chất của phép điền và của việc quan sát được điểm cuối, không phải của kiến trúc.
+tính chất của phép điền và của việc quan sát được điểm cuối, không phải của kiến trúc; trên tám phương trình khác và năm phép thử, đây là tính chất chung
+của phương pháp, còn thứ hạng mô hình và cấu hình $(N,m)$, $K$ phải chọn theo thang thời gian, kiểu nhãn và độ thô của nhiễu.
 \end{block}
 \textbf{Hướng phát triển}
 \begin{enumerate}
 \item \textbf{Đưa mặt nạ khuyết vào mô hình}: signature của đường tăng cường $(t,W,M)$ để tự học cách xử lý MNAR.
 \item \textbf{Cận dưới cho từng kịch bản}: rủi ro Bayes của mọi kịch bản khuyết và nhiễu, tách phần sai số do dữ liệu và do mô hình.
-\item \textbf{Mở rộng ra ngoài bài toán một chiều}: dữ liệu thật có khuyết và SDE nhiều chiều.
+\item \textbf{Mở rộng ra ngoài bài toán một chiều}: dữ liệu thật có khuyết và hệ nhiều chiều hơn hệ hai nhiễu đã thử.
+\item \textbf{Hai giả thiết chung chưa được thử}: nhiều thang thời gian và hệ số không trơn (chẳng hạn CIR).
 \item \textbf{Đặc trưng bền với nhiễu}: signature của đường đã làm trơn Kalman--RTS, hoặc signature kỳ vọng theo phân phối hậu nghiệm của quỹ đạo.
 \end{enumerate}
 \end{frame}

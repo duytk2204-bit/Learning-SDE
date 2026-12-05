@@ -1,0 +1,21 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Phương trình & Cách điền & \rnnz{} & \lstmz{} & \sigolr{} & \sigrnn{} & \logsigrnn{} \\
+\midrule
+Giếng đôi & Gán 0 $(t,W)$ & 10,23$\times$ & 1,60$\times$ & 6,82$\times$ & 11,94$\times$$^{**}$ & 11,77$\times$$^{**}$ \\
+ & Gán 0 ($W$) & 3,89$\times$$^{**}$ & 1,32$\times$ & 1,02$\times$ & 1,18$\times$$^{*}$ & 1,22$\times$ \\
+ & Trung bình & 4,56$\times$ & 1,63$\times$$^{**}$ & 0,99$\times$ & 1,42$\times$ & 0,96$\times$ \\
+ & Trung vị & 4,73$\times$ & 1,46$\times$ & 1,14$\times$ & 0,88$\times$ & 0,95$\times$ \\
+ & LOCF & 1,09$\times$ & 1,33$\times$ & 1,00$\times$ & 1,01$\times$ & 1,01$\times$ \\
+ & Tuyến tính & 2,27$\times$ & 1,08$\times$ & 1,00$\times$ & 1,00$\times$ & 1,01$\times$ \\
+\midrule
+Hai nhiễu & Gán 0 $(t,W)$ & 1,60$\times$$^{*}$ & 2,04$\times$ & 279,19$\times$ & 74,17$\times$$^{**}$ & 64,31$\times$$^{**}$ \\
+ & Gán 0 ($W$) & 2,31$\times$$^{*}$ & 2,82$\times$$^{**}$ & 11,77$\times$ & 7,61$\times$$^{**}$ & 6,70$\times$$^{**}$ \\
+ & Trung bình & 1,25$\times$ & 3,32$\times$$^{**}$ & 5,33$\times$ & 3,39$\times$$^{**}$ & 2,55$\times$$^{**}$ \\
+ & Trung vị & 1,18$\times$ & 3,81$\times$$^{**}$ & 9,28$\times$ & 5,58$\times$$^{**}$ & 4,90$\times$$^{**}$ \\
+ & LOCF & 0,70$\times$ & 1,01$\times$ & 1,03$\times$ & 1,01$\times$ & 0,96$\times$ \\
+ & Tuyến tính & 0,86$\times$ & 0,98$\times$ & 1,02$\times$ & 0,99$\times$ & 0,93$\times$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}

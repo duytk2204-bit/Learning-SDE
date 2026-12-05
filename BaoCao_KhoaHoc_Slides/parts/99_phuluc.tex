@@ -187,3 +187,103 @@
 \fittable[0.74]{polynomial}
 \end{frame}
 
+\begin{frame}{Bảng \rref{tab:ext-fills} (phần 1/2)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới sáu phép điền ($r=20\%$). Ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}.}\medskip
+\fittable[0.74]{bk_ext_fills_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-fills} (phần 2/2)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới sáu phép điền ($r=20\%$). Ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}.}\medskip
+\fittable[0.74]{bk_ext_fills_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-mechanism}}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới bốn cơ chế khuyết ($r=20\%$, nội suy tuyến tính); $^{*}$: $p<0{,}05$.}\medskip
+\fittable[0.74]{ext_mechanism}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-rate} (phần 1/2)}
+\tabcap{Mất điểm cuối trên chín phương trình ($\times10^{-6}$): MSE của \sigolr{} ở hai chế độ, hiệu (b)$-$(a) của ba mô hình signature, công thức của Mệnh đề~\rref{prop:ext-endpoint}, và tỷ trọng mức suy giảm (mô hình \sigolr{} đóng băng) giải thích được chỉ bằng điểm cuối.}\medskip
+\fittable[0.74]{bk_ext_rate_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-rate} (phần 2/2)}
+\tabcap{Mất điểm cuối trên chín phương trình ($\times10^{-6}$): MSE của \sigolr{} ở hai chế độ, hiệu (b)$-$(a) của ba mô hình signature, công thức của Mệnh đề~\rref{prop:ext-endpoint}, và tỷ trọng mức suy giảm (mô hình \sigolr{} đóng băng) giải thích được chỉ bằng điểm cuối.}\medskip
+\fittable[0.74]{bk_ext_rate_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-steps} (phần 1/2)}
+\tabcap{Mô hình chuỗi thô theo số bước đọc $K$ (MSE kiểm tra $\times10^{-6}$, $3$ seed; phương trình gốc ở $\lambda=\pi$: $5$ seed). $K^*$: số bước có MSE trung bình nhỏ nhất trong các mức đã thử; cột cuối: dự báo $16\lambda T$ của giả thuyết.}\medskip
+\fittable[0.74]{bk_ext_steps_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-steps} (phần 2/2)}
+\tabcap{Mô hình chuỗi thô theo số bước đọc $K$ (MSE kiểm tra $\times10^{-6}$, $3$ seed; phương trình gốc ở $\lambda=\pi$: $5$ seed). $K^*$: số bước có MSE trung bình nhỏ nhất trong các mức đã thử; cột cuối: dự báo $16\lambda T$ của giả thuyết.}\medskip
+\fittable[0.74]{bk_ext_steps_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-grid} (phần 1/2)}
+\tabcap{\logsigrnn{} theo số đoạn $N$ và bậc $m$ (MSE kiểm tra $\times10^{-6}$, trung bình seed $0,1$).}\medskip
+\fittable[0.74]{bk_ext_grid_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-grid} (phần 2/2)}
+\tabcap{\logsigrnn{} theo số đoạn $N$ và bậc $m$ (MSE kiểm tra $\times10^{-6}$, trung bình seed $0,1$).}\medskip
+\fittable[0.74]{bk_ext_grid_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:ext-bayes}}
+\tabcap{Sàn thông tin của chín phương trình ($\times10^{-6}$): theo số điểm quan sát $K$, độ dốc log -- log, mức tăng do khuyết bên trong (so với lưới 1k đầy đủ) và khi mất một bước cuối (trong ngoặc: $\E|\sigma(1,Y_1)|^2\delta$).}\medskip
+\fittable[0.74]{ext_bayes}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-bayes}}
+\tabcap{Sàn thông tin của các phép thử ($\times10^{-6}$), cạnh hai phương trình tham chiếu (hệ không giao hoán và phương trình gốc, từ Bảng~\rref{tab:ext-bayes}): theo số điểm quan sát $K$, độ dốc log -- log đo được và dự báo của các mệnh đề, mức tăng do khuyết bên trong so với lưới 1k đầy đủ.}\medskip
+\fittable[0.74]{gen_bayes}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-tail}}
+\tabcap{Mất $g$ bước cuối ($h=g\delta$, $\times10^{-6}$): sàn thông tin và, trong ngoặc, xấp xỉ bậc nhất của nhãn tương ứng (Mệnh đề~\rref{prop:endpoint}, \rref{prop:gen-path}(a), \rref{prop:gen-fbm}(a)); nhãn cực đại không có công thức. Cột phương trình gốc lấy từ Bảng~\rref{tab:ext-tail}.}\medskip
+\fittable[0.74]{gen_tail}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-kappa}}
+\tabcap{Hệ số dự báo của nhiễu phân thứ: $v_H(h)/h^{2H}$ khi quan sát lưới 1k trên $[0,1-h]$, công thức đóng $\kappa_H$ của Mệnh đề~\rref{prop:gen-fbm}(a) và tỷ số chi phí mất một bước cuối so với nhiễu Brown, $\kappa_H\delta^{2H-1}$ ($\delta=10^{-3}$).}\medskip
+\fittable[0.74]{gen_kappa}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-rate}}
+\tabcap{Mất điểm cuối ($\times10^{-6}$): MSE của \sigolr{} ở hai chế độ, hiệu (b)$-$(a) của ba mô hình signature, công thức bậc nhất và tỷ trọng mức suy giảm (mô hình \sigolr{} đóng băng) giải thích được chỉ bằng điểm cuối; ``--'': không có công thức, hoặc mức suy giảm không dương. Hàng đầu từ Bảng~\rref{tab:ext-rate}.}\medskip
+\fittable[0.74]{gen_rate}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-mechanism} (phần 1/2)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới bốn cơ chế khuyết ($r=20\%$, nội suy tuyến tính); $^{*}$: $p<0{,}05$. Hàng đầu từ Bảng~\rref{tab:ext-mechanism}. Tỷ số của \rnnz{} với nhãn trung bình không có ý nghĩa vì sai số sạch của nó dao động rất mạnh theo seed.}\medskip
+\fittable[0.74]{bk_gen_mechanism_1}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-mechanism} (phần 2/2)}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới bốn cơ chế khuyết ($r=20\%$, nội suy tuyến tính); $^{*}$: $p<0{,}05$. Hàng đầu từ Bảng~\rref{tab:ext-mechanism}. Tỷ số của \rnnz{} với nhãn trung bình không có ý nghĩa vì sai số sạch của nó dao động rất mạnh theo seed.}\medskip
+\fittable[0.74]{bk_gen_mechanism_2}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-fills}}
+\tabcap{Tỷ số MSE so với dữ liệu sạch dưới bảy phép điền (nhiễu phân thứ, MCAR $20\%$ giữ điểm cuối). Ký hiệu sao như Bảng~\rref{tab:imputation6-ratio}.}\medskip
+\fittable[0.74]{gen_fills}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-kriging}}
+\tabcap{Sai số khôi phục các giá trị khuyết ($\times10^{-6}$, trung bình bình phương trên $500$ quỹ đạo): nội suy tuyến tính, kỳ vọng có điều kiện chỉ theo hai điểm quan sát kề (cùng $B_0=0$) và kriging theo mọi điểm quan sát; ``lợi'': mức giảm của kriging so với nội suy tuyến tính. Hàng Brown dùng quỹ đạo của $D_{\text{main}}$.}\medskip
+\fittable[0.74]{gen_kriging}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-steps}}
+\tabcap{Mô hình chuỗi thô theo số bước đọc $K$ (MSE kiểm tra $\times10^{-6}$, $3$ seed; hàng đầu từ Bảng~\rref{tab:ext-steps}). $K^*$: số bước có MSE trung bình nhỏ nhất trong các mức đã thử.}\medskip
+\fittable[0.74]{gen_steps}
+\end{frame}
+
+\begin{frame}{Bảng \rref{tab:gen-grid}}
+\tabcap{\logsigrnn{} theo số đoạn $N$ và bậc $m$ (MSE kiểm tra $\times10^{-6}$, trung bình seed $0,1$; hàng đầu từ Bảng~\rref{tab:ext-grid}).}\medskip
+\fittable[0.74]{gen_grid}
+\end{frame}
+

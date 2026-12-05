@@ -4,7 +4,8 @@ Biên dịch: `xelatex main.tex` (chạy hai lượt để mục lục và tổn
 
 - `main.tex`: trang bìa, mục lục, thứ tự các phần.
 - `preamble_slides.tex`: theme (màu, chân trang, khối), ký hiệu dùng chung với báo cáo.
-- `parts/01_gioithieu.tex` ... `parts/08_thaoluan.tex`: 55 slide chính theo các mục của báo cáo.
+- `parts/01_gioithieu.tex` ... `parts/08_thaoluan.tex`: 69 slide chính theo các mục của báo cáo (bản 05/12/2026); `parts/07b_tongquat.tex`
+  là phần tổng quát hóa sang tám phương trình khác và ba phép thử (Mục 12 của báo cáo).
 - `parts/99_phuluc.tex`: phụ lục gồm các bảng số liệu của báo cáo chưa xuất hiện ở phần chính (đánh số PL 1, PL 2, ...).
 - `tables/`, `figures/`: chép nguyên từ báo cáo khoa học (bảng sinh tự động và 13 hình); `tables/bk_*.tex` là phần tách của các bảng dài.
 - `report_refs.tex`: số mục, mệnh đề, bảng của báo cáo; slide dẫn số bằng lệnh `\rref{nhãn}` để khớp đánh số của báo cáo.

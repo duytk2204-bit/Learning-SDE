@@ -10,7 +10,7 @@ các thí nghiệm mở rộng cho seminar, cùng báo cáo và slide viết b�
 |---|---|
 | [`Logsiq-RNN/`](Logsiq-RNN/) | Code PyTorch (log-signature, các mô hình, thí nghiệm), config, test và kết quả nhẹ (`results/`). Chi tiết ở [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md). |
 | [`BaoCao_KhoaHoc_LaTeX/`](BaoCao_KhoaHoc_LaTeX/) | Báo cáo khoa học (bản chính, bố cục theo chủ đề, 109 trang, cập nhật 05/12/2026) — [`BaoCao_KhoaHoc.pdf`](BaoCao_KhoaHoc_LaTeX/BaoCao_KhoaHoc.pdf). Ghi chú kiểm chứng của lần cập nhật: [`kiem_tra_nguon_0512.md`](BaoCao_KhoaHoc_LaTeX/kiem_tra_nguon_0512.md). |
-| [`BaoCao_KhoaHoc_Slides/`](BaoCao_KhoaHoc_Slides/) | Slide beamer dựng từ báo cáo khoa học — [`BaoCao_KhoaHoc_Slides.pdf`](BaoCao_KhoaHoc_Slides/BaoCao_KhoaHoc_Slides.pdf). **Chưa cập nhật theo bản 05/12** của báo cáo: theo bản 30/11, nên số mục/bảng mà slide dẫn tới có thể lệch. |
+| [`BaoCao_KhoaHoc_Slides/`](BaoCao_KhoaHoc_Slides/) | Slide beamer dựng từ báo cáo khoa học (69 slide chính + phụ lục bảng số liệu, theo bản 05/12) — [`BaoCao_KhoaHoc_Slides.pdf`](BaoCao_KhoaHoc_Slides/BaoCao_KhoaHoc_Slides.pdf). |
 | [`BaoCao_Lan7_LaTeX/`](BaoCao_Lan7_LaTeX/) | Báo cáo seminar lần 7 (bố cục theo yêu cầu; phần mở rộng sang 8 phương trình khác và 3 phép thử tính tổng quát) — [`main.pdf`](BaoCao_Lan7_LaTeX/main.pdf). |
 
 Chỉ muốn đọc thì mở các file PDF ở trên, không cần cài gì.
@@ -59,7 +59,7 @@ latexmk -xelatex main.tex            # hoặc chạy: xelatex main.tex  (ba lầ
   khi `results/seminar` có các file kết quả tương ứng.
 - `BaoCao_Lan7_LaTeX`: giống hệt, chỉ cần `tools/build_assets.py`.
 - `BaoCao_KhoaHoc_Slides`: chỉ cần `xelatex main.tex` hai lần. Bảng và hình đã chép sẵn từ báo cáo; chỉ chạy
-  `tools/build_slides.py` khi báo cáo thay đổi (xem [`BaoCao_KhoaHoc_Slides/README.md`](BaoCao_KhoaHoc_Slides/README.md)).
+  `tools/build_slides.py` khi báo cáo thay đổi; script cần `main.aux` của báo cáo, nên biên dịch báo cáo trước (xem [`BaoCao_KhoaHoc_Slides/README.md`](BaoCao_KhoaHoc_Slides/README.md)).
 
 ## Chạy lại thí nghiệm
 

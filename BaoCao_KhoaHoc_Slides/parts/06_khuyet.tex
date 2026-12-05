@@ -216,6 +216,27 @@ cho năm mô hình sạch trên biến thể (c) (chỉ thay đoạn cuối) và
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Mất trọn một đoạn cuối}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\tabcap{Bảng \rref{tab:ext-tail}: mất đúng $g$ bước cuối ($h=g\delta$, $\times10^{-6}$): sàn thông tin, phần phương sai đã mất, xấp xỉ bậc nhất và MSE kiểm
+tra của hai mô hình huấn luyện lại.\par}
+\fittable[0.62]{ext_tail}
+\end{column}
+\begin{column}{0.42\textwidth}\small
+\begin{itemize}
+\item Sàn tăng đúng theo $\E[Y_1^2]\,h$ khi $h\le0{,}02$ ($57$ so với $55$ khi mất $1$ bước), rồi bão hòa: $50$ bước tốn $21\%$, $100$ bước $40\%$ phương sai của nhãn.
+\item Mất đúng đoạn cuối của $N=4$ ($h=0{,}25$) tốn $80\%$; từ hai đoạn cuối ($h\ge0{,}5$) mất gần như toàn bộ thông tin về $Y_1$.
+\item \sigolr{} huấn luyện lại bám sàn ở mọi mức; \logsigrnn{} tách xa từ khoảng $20$ bước và từ $200$ bước kém cả dự báo hằng số (mạng khớp vào nhiễu).
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{alertblock}{Không có ngưỡng gãy}\small
+Sai số tăng liên tục: tuyến tính theo độ dài đoạn mất, rồi bão hòa khi đoạn mất dài cỡ một hằng số thời gian (mốc $50\%$ ở $\pi h\approx0{,}4$, mốc $90\%$ ở
+$\pi h\approx1{,}1$). Nhãn gần như chỉ phụ thuộc hai đoạn cuối (Mục \rref{sec:ext-tail}).
+\end{alertblock}
+\end{frame}
+
 \begin{frame}{Cơ chế khuyết: MCAR, MAR, khuyết theo khối và MNAR}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.55\textwidth}
