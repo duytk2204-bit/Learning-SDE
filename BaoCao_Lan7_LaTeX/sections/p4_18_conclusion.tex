@@ -44,13 +44,21 @@
   giếng đôi, hệ hai nhiễu không giao hoán, phương trình gốc với $\lambda\in\{1,10,30\}$), công thức tổng quát $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ giải thích
   $98$--$104\%$ mức suy giảm do mất điểm cuối, nội suy tuyến tính vẫn an toàn và MCAR, MAR vẫn vô hại. Ngược lại, thứ hạng năm mô hình đổi theo phương trình:
   \sigolr{} dẫn đầu khi nhãn gần tuyến tính theo Signature và trí nhớ dài, các mô hình phân đoạn chỉ có lợi thế khi $\lambda T$ lớn (Mục~\ref{sec:ext-summary}).
+  Các quy tắc về cơ chế khuyết và cách điền vẫn giữ nguyên khi nhãn phụ thuộc cả quỹ đạo hay nhiễu là Brown phân thứ (Mục~\ref{sec:ext-general}).
 \item \textbf{Mọi quy tắc cấu hình đo bằng số hằng số thời gian $\lambda T$.} \logsigrnn{} cần $N\gtrsim\lambda T/2$ đoạn với $m=4$, LSTM trên chuỗi thô cần
   $K\gtrsim16\lambda T$ bước; với OU, cận dưới thứ hai có dạng đóng $R(K)\approx(\lambda T)^2\Var Y_T/(12K^2)$ (Hệ quả~\ref{cor:ext-ou}). Với phương trình gốc,
   cấu hình $(4,4)$ an toàn tới $T\approx2{,}5$ và gây hại từ $T\approx5$; mất hai đoạn cuối của nó ($h=0{,}5$) là mất gần như toàn bộ thông tin về $Y_1$
-  (Mục~\ref{sec:ext-followup}).
+  (Mục~\ref{sec:ext-followup}). Các quy tắc này đúng với nhãn $Y_T$ và nhiễu Brown: với cùng $\lambda=\pi$, số bước tốt nhất của LSTM đổi từ $10$ (nhiễu phân thứ
+  $H=0{,}7$) tới $100$ (nhãn trung bình, nhãn cực đại), và chọn $K$ theo sàn thông tin $R(K)$ là quy tắc chung hơn (Mục~\ref{sec:ext-general}).
 \item \textbf{Hai nhiễu không giao hoán là ranh giới của các kết luận trên.} Sàn thông tin của lưới thưa chỉ giảm theo $K^{-1}$ thay vì $K^{-2}$, mỗi khoảng trống
   làm mất thông tin ở bậc nhất (diện tích Lévy), và mô hình chuỗi thô hỏng: đây là trường hợp duy nhất mà đặc trưng Signature là cần thiết chứ không chỉ tiện lợi
-  (Mệnh đề~\ref{prop:ext-gap}).
+  (Mệnh đề~\ref{prop:ext-gap}). Một hệ đối chứng chỉ khác ở chỗ hai trường vector giao hoán cho lại $K^{-2}$, nên nguyên nhân là giao hoán tử chứ không phải số
+  nhiễu (Mệnh đề~\ref{prop:gen-commute}).
+\item \textbf{``Điểm cuối quyết định'' là tính chất của nhãn $Y_T$; nhãn kiểu cực trị là điểm yếu chung của các mô hình.} Chi phí của một đoạn khuyết bằng độ nhạy
+  của nhãn với đoạn đó nhân với phần không dự báo được của nó. Trên cùng các quỹ đạo, điểm cuối không mang thông tin riêng khi nhãn là trung bình theo thời gian
+  (chi phí bậc $h^3$, đo được bằng $0$); với nhiễu Brown phân thứ, chi phí của một bước cuối là $\E[Y_T^2]\kappa_H\delta^{2H}$, gấp $14$ lần nhiễu Brown khi
+  $H=0{,}3$ và chỉ bằng $1/19$ khi $H=0{,}7$ (Mệnh đề~\ref{prop:gen-path}, \ref{prop:gen-fbm}). Với nhãn cực đại, sàn thông tin của lưới 1k chỉ là $9$ nhưng cả năm
+  mô hình có sai số $661$--$1.356$: sai số đến từ cách biểu diễn quỹ đạo, không từ dữ liệu.
 \end{enumerate}
 
 \subsection{Khuyến nghị thực hành}
@@ -78,9 +86,12 @@
   thay vì phải chọn trước một cách điền.
 \item \textbf{Cận dưới cho từng kịch bản}: tính rủi ro Bayes của mọi kịch bản khuyết và nhiễu (đã làm cho lấy mẫu thưa, khuyết MCAR và mất điểm
   cuối) để tách bạch phần sai số do dữ liệu và phần do mô hình.
-\item \textbf{Mở rộng ra ngoài bài toán một chiều}: chương mở rộng mới thử một hệ hai nhiễu không giao hoán (Mục~\ref{sec:ext}); cần kiểm tra thêm trên dữ liệu
-  thật có khuyết (chữ viết tay, khung xương) và trên hệ nhiều chiều hơn, nơi diện tích Lévy giữa các kênh giá trị mang thông tin và khuyết bên trong không còn
-  vô hại.
+\item \textbf{Mở rộng ra ngoài bài toán một chiều}: chương mở rộng mới thử một hệ hai nhiễu không giao hoán và đối chứng giao hoán của nó (Mục~\ref{sec:ext},
+  \ref{sec:ext-general}); cần kiểm tra thêm trên dữ liệu thật có khuyết (chữ viết tay, khung xương) và trên hệ nhiều chiều hơn, nơi diện tích Lévy giữa các kênh
+  giá trị mang thông tin và khuyết bên trong không còn vô hại.
+\item \textbf{Hai giả thiết chung chưa được thử}: hệ có nhiều thang thời gian (một thành phần nhanh, một thành phần chậm), nơi quy tắc $\lambda\Delta u\lesssim2$ không
+  còn một $\lambda$ duy nhất, và hệ số không trơn (ví dụ quá trình CIR với $\sigma(y)=\sqrt y$), nơi chứng minh của Mệnh đề~\ref{prop:ext-gap}(a) không áp dụng.
+  Với nhãn kiểu cực trị, cần những đặc trưng đọc được giá trị tại từng điểm, chẳng hạn Signature của các đoạn rất ngắn hay kết hợp với cực đại cục bộ.
 \item \textbf{Đặc trưng bền với nhiễu}: Signature của đường đã làm trơn theo Kalman -- RTS, hoặc Signature kỳ vọng theo phân phối hậu nghiệm của
   quỹ đạo (lấy mẫu cầu Brown có điều kiện), thay cho Signature của một đường điền duy nhất.
 \end{enumerate}

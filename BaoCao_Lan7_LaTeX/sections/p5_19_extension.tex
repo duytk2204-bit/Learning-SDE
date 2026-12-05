@@ -6,7 +6,8 @@
 Bài báo chỉ thử nghiệm trên một phương trình, và nhiều kết luận của các phần trước gắn với bốn đặc điểm riêng của nó: (i) tuyến tính theo $Y$;
 (ii) nhiễu \emph{nhân tính} $\sigma(y)=y$, nên nghiệm chứa thừa số $e^{W_T}$ (Mục~\ref{sec:three-levels}); (iii) chỉ \emph{một} chuyển động Brown
 điều khiển; (iv) hằng số thời gian $1/\pi$. Chương này chạy lại bộ thí nghiệm cốt lõi trên tám phương trình khác, mỗi họ thay đổi đúng một hay hai
-đặc điểm đó, để tách kết luận nào là tính chất chung của phương pháp và kết luận nào chỉ đúng cho phương trình của bài báo.
+đặc điểm đó, để tách kết luận nào là tính chất chung của phương pháp và kết luận nào chỉ đúng cho phương trình của bài báo. Mục~\ref{sec:ext-general} thêm năm
+phương trình để thử chính các giả thiết chung của tám phương trình này: nhiễu là chuyển động Brown và nhãn là giá trị cuối.
 
 \subsection{Các phương trình và cách sinh dữ liệu}
 \label{sec:ext-equations}
@@ -377,36 +378,56 @@ và $2{,}5$, $10.700$--$13.500$ ở các $T$ khác). $\pi\Delta u$: độ dài m
 \input{tables/ext_horizon}
 \end{table}
 
+\input{sections/p5_20_general}
+
 \subsection{Kết luận nào chung, kết luận nào riêng}
 \label{sec:ext-summary}
 
-Bốn đặc điểm riêng của phương trình gốc (tuyến tính, nhiễu nhân tính, một nhiễu, hằng số thời gian $1/\pi$) được thay đổi lần lượt; kết luận của các phần
-trước chia thành hai nhóm rõ rệt.
+Bốn đặc điểm riêng của phương trình gốc (tuyến tính, nhiễu nhân tính, một nhiễu, hằng số thời gian $1/\pi$) được thay đổi lần lượt, rồi hai giả thiết chung của
+tám phương trình đó (nhiễu Brown, nhãn là giá trị cuối) cũng được thay đổi (Mục~\ref{sec:ext-general}). Kết luận của các phần trước chia thành ba nhóm.
 
 \paragraph{Đúng với mọi phương trình đã thử --- tính chất của phương pháp.}
 \begin{enumerate}
-\item Dưới MCAR, mất điểm cuối là nguồn suy giảm chính ($98$--$104\%$ ở cả chín phương trình), với độ lớn $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$
-  (Mệnh đề~\ref{prop:ext-endpoint}); chi phí này tăng theo tốc độ quên $\lambda$.
-\item Nội suy tuyến tính và LOCF an toàn, gán $0$ cho cả $(t,W)$ là thảm họa, MCAR và MAR vô hại: các quy tắc này đến từ hình học của phép điền và của cơ chế,
-  không từ động lực học.
-\item Với một nhiễu --- tuyến tính hay phi tuyến, cộng hay nhân tính, trí nhớ dài hay ngắn --- sàn thông tin của lưới thưa giảm theo $K^{-2}$ và khuyết bên trong gần
-  như không làm mất thông tin (Mệnh đề~\ref{prop:ext-gap}(a), Hệ quả~\ref{cor:ext-ou}).
-\item Các quy tắc cấu hình đúng khi viết theo số hằng số thời gian chứ không theo con số tuyệt đối: \logsigrnn{} cần $\lambda\Delta u\lesssim2$ với $m=4$, tức
-  $N\gtrsim\lambda T/2$; LSTM trên chuỗi thô cần $K\gtrsim16\lambda T$.
+\item Nội suy tuyến tính và LOCF an toàn, gán $0$ cho cả $(t,W)$ là thảm họa, MCAR và MAR vô hại, MNAR gây hại. Các quy tắc này đến từ hình học của phép điền và của cơ
+  chế, không từ động lực học, và giữ nguyên với nhãn phụ thuộc quỹ đạo và nhiễu phân thứ --- kể cả khi nội suy tuyến tính không còn là kỳ vọng có điều kiện (kriging
+  chỉ giảm sai số khôi phục vài phần trăm và không đổi sai số dự báo).
+\item Chi phí của một đoạn khuyết bằng độ nhạy của nhãn với đoạn đó nhân với phần của đoạn đó mà phần còn lại của quỹ đạo không dự báo được; các định luật định
+  lượng của chương là trường hợp riêng. Với nhãn $Y_T$ và nhiễu Brown, mất điểm cuối tốn $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ (Mệnh đề~\ref{prop:ext-endpoint}) và
+  giải thích $98$--$104\%$ mức suy giảm dưới MCAR ở cả chín phương trình; với nhiễu phân thứ, $\delta$ được thay bằng $\kappa_H\delta^{2H}$ và phần giải thích vẫn là
+  $98$--$100\%$; với nhãn trung bình, chi phí có bậc $h^3$ và bằng $0$ trong thực nghiệm.
+\item Bậc giảm của sàn thông tin theo số điểm quan sát do độ trơn của nhiễu và kiểu nhãn quyết định, không do dạng phương trình. Với nhiễu Brown (một nhiễu, hay nhiều
+  nhiễu có trường vector giao hoán) và nhãn là giá trị cuối hay trung bình theo thời gian, sàn giảm theo $K^{-2}$ và khuyết bên trong gần như không làm mất thông tin
+  (Mệnh đề~\ref{prop:ext-gap}(a), \ref{prop:gen-commute}, Hệ quả~\ref{cor:ext-ou}); với nhiễu phân thứ, sàn giảm theo $K^{-(2H+1)}$; với nhãn cực đại hay hai nhiễu
+  không giao hoán, chỉ theo $K^{-1}$.
+\end{enumerate}
+
+\paragraph{Đúng với nhãn $Y_T$ và nhiễu Brown, phải đọc lại khi đổi nhãn hay độ thô của nhiễu.}
+\begin{enumerate}
+\item ``Điểm cuối quyết định'' là tính chất của nhãn $Y_T$. Với nhãn trung bình, điểm cuối không mang thông tin riêng; với nhãn cực đại, thông tin nằm rải rác ở mọi
+  điểm có thể là cực đại. Với nhiễu phân thứ, chi phí của điểm cuối gấp $14$ lần nhiễu Brown khi $H=0{,}3$ và chỉ bằng $1/19$ khi $H=0{,}7$.
+\item Các quy tắc cấu hình viết theo số hằng số thời gian: \logsigrnn{} cần $\lambda\Delta u\lesssim2$ với $m=4$, tức $N\gtrsim\lambda T/2$; LSTM trên chuỗi thô cần
+  $K\gtrsim16\lambda T$. Với cùng $\lambda$, số bước tốt nhất đổi từ $10$ ($H=0{,}7$) tới $100$ (nhãn trung bình, nhãn cực đại). Quy tắc chung hơn: chọn $K$ để sàn
+  thông tin $R(K)$ xuống dưới sai số học, biết rằng việc học khó dần theo độ dài chuỗi và khó nhanh hơn khi đầu vào thô. Nhãn cực đại cần đoạn ngắn hơn nhiều; với
+  nhiễu thô, chia mịn lại có hại.
 \end{enumerate}
 
 \paragraph{Chỉ đúng với một số phương trình.}
 \begin{enumerate}
 \item Thứ hạng của năm mô hình. \sigolr{} dẫn đầu khi nhãn gần tuyến tính theo Signature bậc thấp và trí nhớ dài (OU, hệ hai nhiễu, gốc $\lambda=1$), nhưng hỏng khi
-  trí nhớ ngắn hoặc khi nhãn phi tuyến bão hòa (giếng đôi). Lợi thế của các mô hình phân đoạn (\logsigrnn{}, \sigrnn{}) chỉ rõ khi $\lambda T\gtrsim5$--$10$.
-\item Mức hại của MNAR và của các phép điền xấu phụ thuộc vào chỗ thông tin của nhãn nằm trên quỹ đạo: nặng khi nhãn phụ thuộc đoạn cuối (OU, hệ hai nhiễu), nhẹ khi
-  nhãn được quyết định sớm (giếng đôi).
-\item Với hai nhiễu không giao hoán, sàn thông tin chỉ giảm theo $K^{-1}$ và mỗi khoảng trống làm mất thông tin ở bậc nhất (diện tích Lévy); mô hình chuỗi thô hỏng,
-  và đặc trưng Signature trở thành cần thiết chứ không chỉ tiện lợi.
+  trí nhớ ngắn, khi nhãn phi tuyến bão hòa (giếng đôi) hay khi nhiễu thô. Lợi thế của các mô hình phân đoạn (\logsigrnn{}, \sigrnn{}) chỉ rõ khi $\lambda T\gtrsim5$--$10$
+  hoặc khi nhiễu thô. Với nhãn cực đại, cả năm mô hình đều cách sàn thông tin $70$--$150$ lần, và \logsigrnn{} chỉ tiến gần hơn khi chia rất mịn: nhãn kiểu cực trị là
+  điểm yếu chung của cả hai cách biểu diễn quỹ đạo.
+\item Mức hại của MNAR và của các phép điền xấu phụ thuộc vào chỗ thông tin của nhãn nằm trên quỹ đạo: nặng khi nhãn phụ thuộc đoạn cuối (OU, hệ hai nhiễu) hay mọi
+  giá trị lớn (nhãn trung bình: $50$--$96\times$), nhẹ khi nhãn được quyết định sớm (giếng đôi).
+\item Với hai nhiễu không giao hoán, sàn thông tin chỉ giảm theo $K^{-1}$ và mỗi khoảng trống làm mất thông tin ở bậc nhất. Đối chứng với hai nhiễu giao hoán (cùng
+  drift, cùng hệ số, cùng phương sai nhãn) cho lại $K^{-2}$, nên nguyên nhân là diện tích Lévy chứ không phải số nhiễu. Trong trường hợp này mô hình chuỗi thô hỏng, và
+  đặc trưng Signature trở thành cần thiết chứ không chỉ tiện lợi.
 \item Cấu hình mặc định của bài báo chỉ thích hợp với trí nhớ không quá ngắn so với chân trời: $N=4$ khi $\lambda T\lesssim10$, $K=50$ khi $\lambda T\lesssim\pi$. Ở
   $\lambda=30$ mọi mô hình với cấu hình này đều hỏng; với phương trình gốc, $(4,4)$ gây hại từ $T\approx5$, và mất hai đoạn cuối của nó là mất gần như toàn bộ
   thông tin về nhãn.
 \end{enumerate}
 
-Nói gọn: các kết luận về dữ liệu khuyết của Phần II -- III là tính chất của phương pháp; còn thứ hạng mô hình và cấu hình $(N,m)$ của bài báo chỉ đúng cho phương
-trình gốc ở $T=1$, và cần được đọc lại theo thang thời gian $\lambda T$ khi áp dụng cho một phương trình khác.
+Nói gọn: các kết luận về dữ liệu khuyết của Phần II -- III là tính chất của phương pháp, và các định luật định lượng đằng sau chúng vẫn đúng khi đổi nhãn hay độ thô
+của nhiễu, chỉ đổi tham số theo nguyên tắc ``độ nhạy nhân phần không dự báo được''. Còn thứ hạng mô hình và các cấu hình $(N,m)$, $K$ của bài báo chỉ đúng cho
+phương trình gốc ở $T=1$, và cần được đọc lại theo thang thời gian $\lambda T$, kiểu nhãn và độ thô của nhiễu khi áp dụng cho một bài toán khác. Hai giả thiết chung
+chưa được thử là nhiều thang thời gian và hệ số không trơn.

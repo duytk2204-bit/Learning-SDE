@@ -28,10 +28,13 @@ ode.py & nghiệm đóng và sơ đồ Heun cho các đường điều khiển t
 experiments\_train.py & danh sách các thí nghiệm huấn luyện và hàm tổng hợp kết quả \\
 experiments\_analytic.py & các thí nghiệm không cần huấn luyện mạng (tính chất Signature, sàn \sigolr{}, bậc cắt, phản ví dụ, nội suy) \\
 experiments\_extra.py & hình học của sai số điền và của các cơ chế khuyết; sàn thông tin (rủi ro Bayes) bằng Monte Carlo lồng nhau với cầu Brown \\
-equations.py & tám phương trình của chương mở rộng (OU, giếng đôi, hệ hai nhiễu, họ phương trình gốc), bộ giải Wong -- Zakai trên lưới mịn, hiệu chỉnh hệ
-  số $c$ \\
+equations.py & tám phương trình của chương mở rộng (OU, giếng đôi, hệ hai nhiễu, họ phương trình gốc) và năm phương trình của Mục~\ref{sec:ext-general},
+  bộ giải Wong -- Zakai trên lưới mịn, nhãn trung bình và cực đại, hiệu chỉnh hệ số $c$ \\
 experiments\_ext.py & các thí nghiệm của chương mở rộng; sàn thông tin của chín phương trình với cầu Brown nhiều chiều \\
 experiments\_horizon.py & hai câu hỏi bổ sung: mất đoạn cuối quỹ đạo và chân trời $T$ của cấu hình $(4,4)$ \\
+fbm.py & nhiễu Brown phân thứ: mô phỏng chính xác (Davies -- Harte), lấy mẫu có điều kiện (quy tắc Matheron), phép điền kriging \\
+experiments\_general.py & ba phép thử của Mục~\ref{sec:ext-general}: thí nghiệm huấn luyện, sàn thông tin với nhiễu Brown hoặc phân thứ, sai số khôi phục
+  quỹ đạo \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -50,6 +53,10 @@ python scripts/seminar.py train steps denoise imputation9 grid
 python scripts/seminar.py analytic ext_bayes tail_floor
 python scripts/seminar.py train ext_ou_1 ext_ou_pi ext_ou_10 ext_dw ext_mat \
        ext_paper_1 ext_paper_10 ext_paper_30 ext_long ext_tail ext_horizon
+# generality tests (section ext-general)
+python scripts/seminar.py analytic gen_floor gen_kriging
+python scripts/seminar.py train ext_paper_mean ext_paper_max \
+       ext_fbm_03 ext_fbm_07
 python scripts/seminar.py summarize
 python scripts/seminar.py collect            # -> results/seminar
 \end{verbatim}
@@ -95,6 +102,7 @@ Tổng Phần II -- III, không đếm trùng & $1.676$ & T4 ($961$), CPU ($701$
 \midrule
 Tám phương trình khác (Mục~\ref{sec:ext}) & $1.444$ & CPU Colab ($1.283$), T4 ($36$), máy cá nhân ($125$) \\
 Hai câu hỏi bổ sung (Mục~\ref{sec:ext-followup}) & $73$ & máy cá nhân \\
+Ba phép thử ngoài các giả thiết chung (Mục~\ref{sec:ext-general}) & $908$ & CPU Colab ($732$), máy cá nhân ($176$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -116,8 +124,15 @@ do quỹ đạo tối ưu nhạy với sai số làm tròn; mọi khác biệt n
 \paragraph{Chương mở rộng.} Chạy ngày 01/12/2026 trên tài khoản thứ hai: bốn máy CPU RAM cao, tổng cộng $5{,}9$ giờ (khoảng $1{,}5$ CU), và hai máy GPU T4 cho
 $36$ lần huấn luyện mô hình chuỗi thô với $K\in\{200,500\}$, tổng cộng $0{,}74$ giờ (khoảng $0{,}9$ CU). Máy T4 thứ nhất lại bị thu hồi sau $29$ phút: $19$ lần
 chạy được khôi phục từ nhật ký như trên, $17$ lần còn thiếu được chạy lại trên máy T4 thứ hai. Phương trình gốc với $\lambda=10$, hai câu hỏi bổ sung và mọi tính
-toán sàn thông tin (Monte Carlo lồng nhau) chạy trên CPU của máy cá nhân. Các gói kết quả nằm trong \texttt{outputs/colab\_ext}; tổng cộng toàn bộ báo cáo khoảng
-$17{,}5$ CU, trong ngân sách $25$ CU.
+toán sàn thông tin (Monte Carlo lồng nhau) chạy trên CPU của máy cá nhân. Các gói kết quả nằm trong \texttt{outputs/colab\_ext}.
+
+\paragraph{Ba phép thử ngoài các giả thiết chung.} Chạy ngày 05/12/2026 trên tài khoản thứ hai. Ba máy CPU RAM cao chạy trọn hai bộ nhiễu phân thứ và bộ nhãn trung
+bình ($732$ lần huấn luyện; tổng cộng $4{,}6$ giờ, khoảng $1{,}2$ CU). Bộ nhãn cực đại ($176$ lần) chạy trên máy cá nhân, sau khi một máy CPU thường $2$ lõi tỏ ra
+quá chậm và được dừng sau $16$ phút (kết quả không dùng). Để rút ngắn thời gian, các mô hình Signature của ba bộ trên Colab cũng được chạy trên máy cá nhân với cùng
+seed: trên $399$ lần chạy trùng, $388$ lần lệch nhau dưới $0{,}1\%$ và $4$ lần lệch trên $10\%$ (quỹ đạo tối ưu nhạy với sai số làm tròn); báo cáo dùng bản Colab.
+Sàn thông tin của năm phương trình và sai số khôi phục chạy trên CPU của máy cá nhân; trên máy Windows có CPU lai, số luồng của OpenBLAS phải được giới hạn
+(\texttt{OPENBLAS\_NUM\_THREADS}), nếu không các phép tính trên ma trận nhỏ chậm đi hàng chục lần. Các gói kết quả nằm trong \texttt{outputs/colab\_gen}. Tổng cộng
+toàn bộ báo cáo khoảng $18{,}7$ CU, trong ngân sách $25$ CU.
 
 \subsection{Bảng ký hiệu}
 

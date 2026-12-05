@@ -1,0 +1,305 @@
+\subsection{Ba phép thử ngoài các giả thiết chung}
+\label{sec:ext-general}
+
+Tám phương trình ở trên khác nhau về tuyến tính, kiểu nhiễu, số nhiễu và tốc độ quên, nhưng cùng chung bốn giả thiết: (G1) nhiễu là chuyển động
+Brown, nên các số gia độc lập; (G2) nhãn là giá trị cuối $Y_T$; (G3) chỉ có một thang thời gian; (G4) hệ số trơn. Kết luận ``nội suy tuyến tính là tối ưu''
+và ``khuyết bên trong vô hại'' dựa trên (G1); kết luận ``điểm cuối quyết định'' dựa trên (G2); quy tắc $\lambda\Delta u\lesssim2$ dựa trên (G3); chứng minh
+Mệnh đề~\ref{prop:ext-gap}(a) cần (G4). Ngoài ra mỗi cấu trúc mới chỉ có một đại diện, và kết luận ``sàn giảm theo $K^{-1}$ là do hai nhiễu không giao hoán''
+chưa có đối chứng. Mục này thêm năm phương trình (Bảng~\ref{tab:gen-equations}) để thử (G1), (G2) và đối chứng đó; (G3) và (G4) chưa được thử.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Năm phương trình của các phép thử. Mọi phương trình hiểu theo Stratonovich (nhiễu phân thứ: nghiệm theo từng quỹ đạo), $Y_0=0$, $T=1$;
+$A=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ như Bảng~\ref{tab:ext-equations}, nhưng ma trận thứ hai là ma trận đơn vị $I$ nên hai trường vector
+giao hoán. Phương sai nhãn tính trên $2.000$ quỹ đạo của bộ dữ liệu (hệ giao hoán: trên $1.000$ quỹ đạo ngoài của phép tính sàn).}
+\label{tab:gen-equations}
+\input{tables/gen_equations}
+\end{table}
+
+\paragraph{Dữ liệu.} Hệ hai nhiễu giao hoán chỉ dùng để tính sàn thông tin. Hai nhãn phụ thuộc cả quỹ đạo được tính trên đúng các quỹ đạo Brown của
+$D_{\text{main}}$ (tích phân hình thang và cực đại trên lưới mịn $50.000$ bước), nên đầu vào giữ nguyên và chỉ nhãn thay đổi. Nhiễu Brown phân thứ $B^H$ là quá
+trình Gauss quy tâm với $B^H_0=0$ và $\E B^H_sB^H_t=\tfrac12\big(s^{2H}+t^{2H}-|t-s|^{2H}\big)$; số gia của nó dừng nhưng tương quan âm khi $H<\tfrac12$, dương khi
+$H>\tfrac12$, và $H=\tfrac12$ là chuyển động Brown. Quỹ đạo được mô phỏng chính xác trên lưới mịn bằng phép nhúng ma trận tuần hoàn của Davies và
+Harte~\cite{davies1987}. Với một nhiễu, nghiệm Doss -- Sussmann $Y_t=\varphi(B_t,Z_t)$ xác định theo từng quỹ đạo, nên cùng bước Wong -- Zakai giải được phương trình
+mà không cần lý thuyết tích phân ngẫu nhiên theo $B^H$. Hệ số $c$ được chọn như trước để phương sai nhãn khoảng $0{,}0127$. Để tính sàn thông tin với nhiễu
+phân thứ, quỹ đạo có điều kiện được lấy bằng quy tắc Matheron thay cho cầu Brown: $\tilde B=B'+\Sigma_{FO}\Sigma_{OO}^{-1}(B_O-B'_O)$, với $B'$ là một bản sao độc
+lập, $O$ là tập điểm quan sát và $F$ là lưới mịn. Quy tắc này đúng vì phương sai có điều kiện của một vector Gauss không phụ thuộc giá trị quan sát. Mã nằm
+trong \texttt{seminar/fbm.py} và \texttt{seminar/experiments\_general.py}.
+
+\subsubsection{Ba mệnh đề}
+
+\begin{proposition}[Hai nhiễu giao hoán]\label{prop:gen-commute}
+Cho $\dd Y=b(t,Y)\dd t+\sigma_1(Y)\circ\dd W^1+\sigma_2(Y)\circ\dd W^2$ với hệ số trơn và hai trường vector giao hoán, $[\sigma_1,\sigma_2]=0$ (với trường
+tuyến tính $\sigma_1(y)=Ay$, $\sigma_2(y)=By$: $[A,B]=0$). Khi đó phần quỹ đạo bên trong một khoảng trống chỉ ảnh hưởng tới nghiệm qua các tích phân theo thời
+gian, và $R(K)=O(K^{-2})$ như với một nhiễu.
+\end{proposition}
+\begin{proof}
+Vì hai luồng $e^{w\sigma_1}$ và $e^{w\sigma_2}$ giao hoán, ánh xạ $\varphi(w^1,w^2,z)=e^{w^1\sigma_1}e^{w^2\sigma_2}z$ thỏa $\partial_{w^i}\varphi=\sigma_i(\varphi)$ với
+cả hai $i$. Quy tắc vi phân Stratonovich cho thấy $Y_t=\varphi(W^1_t,W^2_t,Z_t)$ là nghiệm, với $Z$ nghiệm của phương trình vi phân thường ngẫu nhiên
+$\dot Z_t=(\partial_z\varphi)^{-1}b\big(t,\varphi(W_t,Z_t)\big)$: đây là biểu diễn Doss -- Sussmann nhiều chiều, chỉ tồn tại khi các trường giao hoán. Như trong chứng minh
+Mệnh đề~\ref{prop:ext-gap}(a), khi biết $W$ tại hai đầu khoảng trống, đoạn bên trong chỉ đi vào nghiệm qua $\int g(t,W_t,Z_t)\dd t$, nên mỗi khoảng trống đóng góp
+bậc $\Delta^3$ và tổng là $O(K^{-2})$. Khi $[A,B]\ne0$, khai triển Magnus có thêm số hạng $\tfrac12[A,B]\mathcal A^{12}$, và biểu diễn trên không còn đúng.
+\end{proof}
+
+Với hệ giao hoán của Bảng~\ref{tab:gen-equations}, nghiệm viết tường minh được:
+\[
+  Y_1=c\int_0^1e^{-\pi(1-s)}\,e^{\frac12(W^2_1-W^2_s)}\,\mathcal R\big(\tfrac12(W^1_1-W^1_s)\big)\,e_1\sin(\pi s)\dd s,
+\]
+với $\mathcal R(\theta)$ là phép quay góc $\theta$. Nghiệm chỉ phụ thuộc giá trị của $W$ tại từng thời điểm, không phụ thuộc diện tích Lévy.
+
+\begin{proposition}[Nhãn phụ thuộc cả quỹ đạo]\label{prop:gen-path}
+Xét phương trình một nhiễu $\dd Y=b(t,Y)\dd t+\sigma(t,Y)\circ\dd W$ với hệ số trơn.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Nhãn trung bình} $\bar Y=\frac1T\int_0^TY_t\dd t$. Nếu đoạn cuối dài $h$ không được quan sát còn mọi điểm trước đó được quan sát, thì
+  \[
+    \Var\big(\bar Y\mid\mathcal F_{T-h}\big)=\frac{\sigma(T-h,Y_{T-h})^2}{T^2}\,\frac{h^3}{3}+o(h^3),
+  \]
+  tức chi phí mất điểm cuối có bậc ba theo $h$ thay vì bậc nhất. Với $K+1$ điểm cách đều, $R(K)=O(K^{-2})$.
+\item \emph{Nhãn cực đại} $M=\max_{t\le T}Y_t$. Sàn của lưới thưa chỉ giảm theo $K^{-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Chứng minh (phần (b) là phác thảo)]
+(a) Trên $[T-h,T]$ có $Y_t=Y_{T-h}+\sigma(T-h,Y_{T-h})(W_t-W_{T-h})+O(h)$ trong $L^2$ (cùng khai triển như Mệnh đề~\ref{prop:ext-endpoint}). Do đó
+$\int_{T-h}^TY_t\dd t=hY_{T-h}+\sigma\int_0^h\tilde W_u\dd u+O(h^2)$, với $\tilde W_u=W_{T-h+u}-W_{T-h}$ độc lập với $\mathcal F_{T-h}$ và
+$\Var\int_0^h\tilde W_u\dd u=h^3/3$; phần $\int_0^{T-h}Y_t\dd t$ đã biết. Với lưới thưa, $\bar Y$ phụ thuộc quỹ đạo trong khoảng trống qua tích phân theo thời gian
+nên lập luận của Mệnh đề~\ref{prop:ext-gap}(a) áp dụng nguyên vẹn.
+(b) Gọi $\tau$ là thời điểm đạt cực đại. Khi biết $W$ trên lưới bước $\Delta$, giá trị của $Y$ bên trong khoảng trống chứa $\tau$ lệch khỏi giá trị tại hai đầu
+một lượng cỡ $\sigma(\tau,Y_\tau)$ nhân với cực đại của một cầu Brown độ dài $\Delta$, đại lượng có độ lệch chuẩn tỷ lệ với $\sqrt\Delta$. Vì vậy
+$\Var(M\mid\text{lưới})\asymp\E\big[\sigma(\tau,Y_\tau)^2\big]\Delta$, trong khi các khoảng trống không chứa cực đại chỉ đóng góp qua các tích phân theo thời gian ở
+bậc cao hơn. Do đó $R(K)\asymp K^{-1}$. Khác với (a), cực đại đọc giá trị của quỹ đạo tại một điểm chứ không lấy trung bình theo thời gian.
+\end{proof}
+
+\begin{proposition}[Nhiễu Brown phân thứ]\label{prop:gen-fbm}
+Cho $\dd Y=b(t,Y)\dd t+\sigma(Y)\circ\dd B^H$ với $H\in(0,1)$, hệ số trơn, nghiệm hiểu theo từng quỹ đạo, nhãn $Y_T$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Mất điểm cuối.} Nếu đoạn cuối dài $h$ không được quan sát, thì
+  \[
+    \Var(Y_T\mid\cdot)=\sigma(Y_{T-h})^2\,v_H(h)\,\big(1+o(1)\big),\qquad v_H(h)=\Var\big(B^H_T\mid B^H_s,\,s\le T-h\big),
+  \]
+  với $v_H$ là phương sai dự báo của nhiễu. Khi quá khứ đủ dài so với $h$,
+  \[
+    v_H(h)=\kappa_H\,h^{2H},\qquad \kappa_H=\frac{\Gamma(\frac32-H)}{\Gamma(H+\frac12)\,\Gamma(2-2H)} .
+  \]
+  Vì vậy mất một bước cuối tốn $\E\sigma^2\,\kappa_H\delta^{2H}$, gấp $\kappa_H\delta^{2H-1}$ lần trường hợp Brown với cùng $\E\sigma^2$: với $\delta=10^{-3}$,
+  khoảng $14$ lần khi $H=0{,}3$ và chỉ khoảng $1/19$ khi $H=0{,}7$.
+\item \emph{Lưới thưa.} $R(K)=O\big(K^{-(2H+1)}\big)$; với $H=\tfrac12$ đây là $K^{-2}$ của Mệnh đề~\ref{prop:ext-gap}(a).
+\item \emph{Mất tính Markov.} Khi biết hai giá trị kề nhau, đoạn ở giữa vẫn phụ thuộc các giá trị xa hơn: nội suy tuyến tính không còn là kỳ vọng có điều kiện,
+  và phép điền tối ưu theo bình phương trung bình (kriging, $\E[B_M\mid B_O]$) dùng mọi điểm quan sát.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Với $Y_t=\varphi(B_t,Z_t)$, $Z$ khả vi theo $t$, ta có $Y_T=Y_{T-h}+\sigma(Y_{T-h})\Delta B+O(h+\Delta B^2)$ với $\Delta B=B_T-B_{T-h}$. Phương sai có
+điều kiện của số hạng chính là $\sigma^2\Var(\Delta B\mid\text{quá khứ})=\sigma^2v_H(h)$, cỡ $h^{2H}$; các số hạng còn lại nhỏ hơn vì $h^2\ll h^{2H}$ khi $H<1$.
+Với quá khứ vô hạn, dùng biểu diễn Mandelbrot -- Van Ness~\cite{mandelbrot1968}
+$B^H_t=c_H\int_{-\infty}^t\big[(t-s)^{H-1/2}-(-s)_+^{H-1/2}\big]\dd W_s$, với $c_H^2=2H\,\Gamma(\frac32-H)/\big(\Gamma(H+\frac12)\Gamma(2-2H)\big)$ để
+$\Var B^H_1=1$. Quá khứ của $B^H$ và quá khứ của số gia của $W$ sinh cùng một $\sigma$-đại số, nên phần không dự báo được của $B^H_{t+h}$ là
+$c_H\int_t^{t+h}(t+h-s)^{H-1/2}\dd W_s$, có phương sai $c_H^2h^{2H}/(2H)=\kappa_Hh^{2H}$. Với $H=\tfrac12$ thì $\kappa_H=1$.
+(b) Như trong chứng minh Mệnh đề~\ref{prop:ext-gap}(a), ở bậc nhất đoạn quỹ đạo trong khoảng trống đi vào nghiệm qua $\int\partial_wg\,(B_t-\E[B_t\mid\text{lưới}])\dd t$.
+Kỳ vọng có điều kiện là bộ dự báo tốt nhất, nên phương sai này không vượt quá phương sai khi thay nó bằng nội suy tuyến tính $L$. Do tự đồng dạng
+($B^H_{ct}\overset{d}{=}c^HB^H_t$), phần dư $B-L$ trên một khoảng trống dài $\Delta$ có độ lớn $\Delta^H$, nên mỗi khoảng trống đóng góp $\Delta^{2+2H}$.
+Hiệp phương sai giữa phần dư của hai khoảng trống cách nhau $j$ khoảng là một sai phân bậc hai theo cả hai biến của nhân $|t-s|^{2H}$, giảm như
+$\Delta^{2H}|j|^{2H-4}$; chuỗi này khả tổng. Cộng $K$ khoảng trống được $O(K\Delta^{2+2H})=O(\Delta^{2H+1})$, rồi thay $\Delta=T/K$.
+(c) Với $H\ne\tfrac12$, số gia không độc lập, nên $\E[B_t\mid B_a,B_b,\text{các giá trị khác}]$ phụ thuộc các giá trị khác.
+\end{proof}
+
+Ba mệnh đề cùng một nguyên tắc với Mệnh đề~\ref{prop:ext-endpoint} và~\ref{prop:ext-gap}: chi phí của một đoạn khuyết bằng độ nhạy của nhãn với đoạn đó nhân với
+phần của đoạn đó mà phần còn lại của quỹ đạo không dự báo được. Điểm cuối quan trọng với nhãn $Y_T$ vì nhãn nhạy bậc nhất với số gia cuối; nhãn trung bình
+gần như không nhạy với nó; với nhiễu phân thứ, phần không dự báo được của số gia cuối lớn hơn ($H<\tfrac12$) hay nhỏ hơn ($H>\tfrac12$) nhiều so với Brown.
+
+\subsubsection{Thực nghiệm}
+
+\begin{formexp}
+\baitoan{Kiểm chứng ba mệnh đề bằng sàn thông tin của năm phương trình mới: độ dốc của $R(K)$, chi phí mất đoạn cuối và chi phí khuyết bên trong.}
+\thietlap{Monte Carlo lồng nhau như Mục~\ref{sec:ext-experiments} ($1.000$ quỹ đạo ngoài, $16$ quỹ đạo trong, lưới mịn $10.000$ bước);
+$K\in\{10,25,50,100,250,1.000\}$; mất $g\in\{1,5,20,50,100,250\}$ bước cuối; khuyết MCAR $20\%$ và $50\%$ giữ điểm cuối (với nhiễu phân thứ chỉ $300$ quỹ đạo ngoài,
+vì mỗi mặt nạ ngẫu nhiên cần một hệ phương trình riêng). Quỹ đạo có điều kiện lấy bằng cầu Brown hoặc quy tắc Matheron; $v_H(h)$ tính đúng bằng điều kiện Gauss trên
+lưới 1k.}
+\ketqua{Bảng~\ref{tab:gen-bayes}, \ref{tab:gen-tail}, \ref{tab:gen-kappa} và Hình~\ref{fig:gen-bayes}.
+\emph{Hệ giao hoán}: độ dốc $-1{,}99$ ở cả hai đoạn $10\to100$ và $100\to1.000$, so với $-1{,}41$ và $-1{,}12$ của hệ không giao hoán. Ở $K=10$ hai hệ gần nhau ($67$
+và $88$), nhưng ở lưới 1k sàn của hệ giao hoán chỉ còn $0{,}007$, nhỏ hơn $38$ lần ($0{,}264$). Khuyết bên trong $20\%$ và $50\%$ chỉ thêm $0{,}013$ và $0{,}083$
+(hệ không giao hoán: $0{,}16$ và $0{,}63$); mọi con số này gần trùng phương trình gốc một nhiễu. Mất một bước cuối tốn $55{,}6$, khớp công thức
+$\E|\sigma(T,Y_T)|^2\delta=55{,}9$ của Mệnh đề~\ref{prop:ext-endpoint}.
+\emph{Nhãn phụ thuộc quỹ đạo}: nhãn trung bình có độ dốc $-1{,}98$ và $-2{,}01$, nhãn cực đại $-1{,}06$ và $-1{,}01$. Sàn của nhãn cực đại ở lưới 1k là $9{,}0$, gấp
+khoảng $1.300$ lần nhãn $Y_1$ ($0{,}0067$). Mất một bước cuối làm sàn của nhãn trung bình tăng $0{,}0001$ (công thức $\E[Y_1^2]h^3/3$: $0{,}00015$), so với $57$ của
+nhãn $Y_1$; từ $g=20$ trở đi sàn khớp công thức trong vài phần trăm ($1{,}25$ so với $1{,}17$; $18{,}7$ so với $18{,}3$; $152$ so với $146$). Với nhãn cực đại, mất một
+bước cuối chỉ thêm $0{,}2$, nhưng khuyết bên trong $20\%$ thêm $4{,}2$ và $50\%$ thêm $19$, gấp $250$--$330$ lần nhãn $Y_1$ ($0{,}013$ và $0{,}078$).
+\emph{Nhiễu phân thứ}: độ dốc $-1{,}54$ và $-1{,}63$ khi $H=0{,}3$ (dự báo $-1{,}6$), $-2{,}39$ ở cả hai đoạn khi $H=0{,}7$ (dự báo $-2{,}4$). Mất một bước cuối tốn
+$637$ khi $H=0{,}3$ (công thức $\E[Y_1^2]v_H(\delta)$: $646$) và $3{,}5$ khi $H=0{,}7$ (công thức $3{,}55$), so với $57$ của phương trình gốc; công thức bậc nhất đúng
+trong $6\%$ tới $g=20$ rồi đánh giá quá cao khi đoạn mất dài. Tỷ số $v_H(h)/h^{2H}$ tính trên lưới quan sát hội tụ về công thức đóng của $\kappa_H$ ($0{,}891$ so với
+$0{,}889$ và $0{,}854$ so với $0{,}851$ ở $g=50$). Khuyết bên trong $20\%$ thêm $0{,}20$ khi $H=0{,}3$ và $0{,}0006$ khi $H=0{,}7$.}
+\phantich{(1) Hai hệ hai nhiễu có cùng drift, cùng hệ số, cùng ma trận $A$ và cùng phương sai nhãn; chúng chỉ khác giao hoán tử. Độ dốc trở về $-2$ khi $[A,I]=0$,
+nên $K^{-1}$ của hệ không giao hoán đúng là do diện tích Lévy, không phải do có hai nhiễu. Kết luận ``khuyết bên trong gần như vô hại'' vì vậy đúng với mọi hệ có
+trường vector giao hoán, không chỉ với một nhiễu.
+(2) Cùng quỹ đạo đầu vào, đổi nhãn làm đổi hẳn chỗ thông tin nằm. Với nhãn trung bình, điểm cuối gần như không mang thông tin riêng (chi phí bậc $h^3$). Với nhãn cực
+đại, thông tin nằm rải rác ở mọi điểm có thể là cực đại, nên sàn của lưới 1k đã cỡ sai số của các mô hình tốt và khuyết bên trong trở thành nguồn mất thông tin chính.
+``Điểm cuối quyết định'' là tính chất của nhãn $Y_T$, không phải của phương pháp.
+(3) Với nhiễu phân thứ, cả hai định luật đổi số mũ đúng như tự đồng dạng dự báo. Chia cho $\E[Y_1^2]$, chi phí mất một bước cuối gấp $14$ lần phương trình gốc khi
+$H=0{,}3$ và chỉ bằng $1/19$ khi $H=0{,}7$, khớp $\kappa_H\delta^{2H-1}$ (Bảng~\ref{tab:gen-kappa}). Với nhiễu thô hơn Brown, điểm cuối còn quan trọng hơn; với nhiễu
+trơn hơn, số gia cuối gần như dự báo được từ quá khứ.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Sàn thông tin của các phép thử ($\times10^{-6}$), cạnh hai phương trình tham chiếu (hệ không giao hoán và phương trình gốc, từ Bảng~\ref{tab:ext-bayes}):
+theo số điểm quan sát $K$, độ dốc log -- log đo được và dự báo của các mệnh đề, mức tăng do khuyết bên trong so với lưới 1k đầy đủ.}
+\label{tab:gen-bayes}
+\input{tables/gen_bayes}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/gen_bayes.pdf}
+\caption{Sàn thông tin $R(K)$ theo số điểm quan sát (thang log -- log). Trái: hai hệ hai nhiễu và ba nhãn trên phương trình gốc; phải: phương trình gốc với nhiễu
+Brown và nhiễu phân thứ. Đường chấm: độ dốc dự báo.}
+\label{fig:gen-bayes}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mất $g$ bước cuối ($h=g\delta$, $\times10^{-6}$): sàn thông tin và, trong ngoặc, xấp xỉ bậc nhất của nhãn tương ứng (Mệnh đề~\ref{prop:endpoint},
+\ref{prop:gen-path}(a), \ref{prop:gen-fbm}(a)); nhãn cực đại không có công thức. Cột phương trình gốc lấy từ Bảng~\ref{tab:ext-tail}.}
+\label{tab:gen-tail}
+\input{tables/gen_tail}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Hệ số dự báo của nhiễu phân thứ: $v_H(h)/h^{2H}$ khi quan sát lưới 1k trên $[0,1-h]$, công thức đóng $\kappa_H$ của Mệnh đề~\ref{prop:gen-fbm}(a) và tỷ
+số chi phí mất một bước cuối so với nhiễu Brown, $\kappa_H\delta^{2H-1}$ ($\delta=10^{-3}$).}
+\label{tab:gen-kappa}
+\input{tables/gen_kappa}
+\end{table}
+
+\paragraph{Huấn luyện.} Bốn phương trình còn lại (hai nhãn phụ thuộc quỹ đạo và hai mức $H$) chạy bộ thí nghiệm rút gọn của Mục~\ref{sec:ext-experiments} với
+cùng giao thức: dữ liệu sạch kèm các tập kiểm tra đóng băng, MCAR $r\in\{20\%,50\%\}$ ở hai chế độ (a) và (b), bốn cơ chế khuyết, hai mô hình chuỗi thô với
+$K\in\{10,25,50,100\}$ và lưới $(N,m)$ của \logsigrnn{}; với nhiễu phân thứ có thêm bảy cách điền. Tổng cộng $908$ lần huấn luyện.
+
+\begin{formexp}
+\baitoan{Thứ hạng năm mô hình và định luật mất điểm cuối có còn đúng khi nhãn phụ thuộc cả quỹ đạo, hoặc khi nhiễu là phân thứ?}
+\thietlap{Dữ liệu sạch; MCAR $r\in\{20\%,50\%\}$ với nội suy tuyến tính, chế độ (a) giữ điểm cuối và (b) điểm cuối có thể mất, biến thể (c) cho mô hình \sigolr{}
+sạch đóng băng như Mục~\ref{sec:endpoint}. Ở chế độ (b), số điểm cuối bị mất có phân phối hình học, $\mathbb P(g)=(1-r)r^g$, nên công thức bậc nhất là
+$\sum_{g\ge1}(1-r)r^g\,C(g\delta)$, với $C(h)$ là chi phí mất đoạn cuối dài $h$: $\E|\sigma|^2h$ với nhãn $Y_1$ (cho lại $\E|\sigma|^2\delta\,r/(1-r)$), bậc $h^3$ (coi
+bằng $0$) với nhãn trung bình, $\E[Y_1^2]\,v_H(h)$ với nhiễu phân thứ; nhãn cực đại không có công thức.}
+\ketqua{Bảng~\ref{tab:gen-clean} và~\ref{tab:gen-rate}.
+\emph{Dữ liệu sạch}: với nhãn trung bình, thứ hạng như nhãn $Y_1$ (\sigrnn{} $5{,}4$, \logsigrnn{} $6{,}3$, \sigolr{} $11{,}8$, \lstmz{} $21$; \rnnz{} bất ổn,
+$1.834\pm1.788$). Với nhãn cực đại, mọi mô hình đều có sai số lớn: từ $661$ (\logsigrnn{}) tới $1.356$ (\rnnz{}), gấp $70$--$150$ lần sàn của lưới 1k ($9{,}0$);
+\lstmz{} ($830$) gấp $4{,}5$ lần sàn của $50$ điểm mà nó đọc ($185$). Với nhiễu phân thứ, \sigrnn{} và \logsigrnn{} giữ cùng mức ($6{,}7$--$16$, so với $6{,}8$ và $10{,}5$), nhưng khi
+$H=0{,}3$, \sigolr{} và \lstmz{} kém hẳn ($72$ và $97$, so với $7{,}1$ và $8{,}4$ với nhiễu Brown).
+\emph{Mất điểm cuối}: với nhãn trung bình, hiệu (b)$-$(a) của ba mô hình Signature nằm trong $\pm1{,}8$ ở cả hai tỷ lệ, đúng như công thức. Với nhãn cực đại, hiệu
+nằm trong khoảng $-21$ tới $+2$, không đáng kể so với sai số $650$--$990$. Khi $H=0{,}3$, hiệu lớn nhất trong mọi phương trình đã thử: $186$--$242$ ở $r=20\%$ và
+$770$--$786$ ở $r=50\%$ (công thức $136$ và $435$, tỷ số đo/công thức $1{,}4$--$1{,}8$); khi $H=0{,}7$, hiệu chỉ từ $-1{,}6$ tới $7{,}5$ (công thức $1{,}0$ và
+$5{,}3$). Với mô hình \sigolr{} đóng băng, điểm cuối giải thích $98$--$100\%$ mức suy giảm ở cả hai mức $H$.}
+\phantich{(1) Định luật mất điểm cuối là định luật về thông tin của nhãn, không phải về mô hình. Trên cùng các quỹ đạo đầu vào, chi phí bằng $0$ với nhãn trung bình;
+trên cùng một phương trình, chi phí ở $r=20\%$ đổi hơn $100$ lần giữa $H=0{,}3$ và $H=0{,}7$. Mọi trường hợp đều theo công thức của Mệnh đề~\ref{prop:gen-path}(a)
+và~\ref{prop:gen-fbm}(a), với tỷ số đo/công thức trong cùng khoảng $0{,}7$--$1{,}8$ như ở Bảng~\ref{tab:ext-rate}.
+(2) Nhãn cực đại là trường hợp đầu tiên mà mọi mô hình đều cách xa sàn thông tin, nên sai số đến từ việc học chứ không từ dữ liệu. Cực đại đọc giá trị của quỹ
+đạo tại một điểm (Mệnh đề~\ref{prop:gen-path}(b)), trong khi Signature bậc thấp của cả quỹ đạo hay của vài đoạn dài chỉ chứa các tích phân lặp, tức các đại lượng
+lấy trung bình theo thời gian. Sai số chỉ giảm khi chia quỹ đạo thành nhiều đoạn ngắn (Bảng~\ref{tab:gen-grid}). Đây là một giới hạn của phương pháp với nhãn
+kiểu cực trị, khác với các giới hạn về cấu hình hay về thông tin ở các mục trước.
+(3) Nhiễu thô làm hại hai mô hình theo hai cơ chế khác nhau. \lstmz{} đọc $50$ điểm, và sàn thông tin của $50$ điểm tăng $8{,}5$ lần ($23$ so với $2{,}7$,
+Bảng~\ref{tab:gen-bayes}), và sai số của nó tăng $11{,}5$ lần. \sigolr{} đọc đủ $1.000$ điểm (sàn $0{,}19$), nhưng sai số của nó là độ chệch của phép cắt bậc $5$
+(Mục~\ref{sec:yc3}): phần dư bậc cao của khai triển $e^{B_1-B_s}$ trong nghiệm tăng nhanh theo $\Var(B_1-B_s)=(1-s)^{2H}$, lớn hơn khi $H$ nhỏ. Hai mô hình phân
+đoạn trên Signature thích nghi với cả hai mức $H$.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\small
+\caption{Năm mô hình trên dữ liệu sạch (MSE kiểm tra $\times10^{-6}$; phương sai nhãn khoảng $13.500$--$15.500$). Hàng đầu: nhãn $Y_1$ của phương trình gốc
+(Bảng~\ref{tab:ext-clean}).}
+\label{tab:gen-clean}
+\input{tables/gen_clean}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mất điểm cuối ($\times10^{-6}$): MSE của \sigolr{} ở hai chế độ, hiệu (b)$-$(a) của ba mô hình Signature, công thức bậc nhất và tỷ trọng mức suy giảm
+(mô hình \sigolr{} đóng băng) giải thích được chỉ bằng điểm cuối; ``--'': không có công thức, hoặc mức suy giảm không dương. Hàng đầu từ Bảng~\ref{tab:ext-rate}.}
+\label{tab:gen-rate}
+\input{tables/gen_rate}
+\end{table}
+
+\begin{formexp}
+\baitoan{Hai quy tắc về dữ liệu khuyết --- MCAR và MAR vô hại, MNAR gây hại; nội suy tuyến tính an toàn, gán $0$ cho $(t,W)$ là thảm họa --- có còn đúng không?
+Với nhiễu phân thứ, nội suy tuyến tính không còn là kỳ vọng có điều kiện (Mệnh đề~\ref{prop:gen-fbm}(c)): phép điền tối ưu có lợi không?}
+\thietlap{$r=20\%$; bốn cơ chế với nội suy tuyến tính trên cả bốn phương trình; với nhiễu phân thứ, bảy cách điền với MCAR giữ điểm cuối: sáu cách của
+Mục~\ref{sec:yc1-impute} và kriging $\E[B_M\mid B_O]$, tính qua ma trận chính xác của $B^H$ trên lưới quan sát. Sai số khôi phục đo trên $500$ quỹ đạo (MCAR
+$20\%$ và khối $20$ điểm) cho ba cách: nội suy tuyến tính, kỳ vọng có điều kiện chỉ theo hai điểm kề, và kriging.}
+\ketqua{Bảng~\ref{tab:gen-mechanism}, \ref{tab:gen-fills} và~\ref{tab:gen-kriging}.
+\emph{Cơ chế}: MCAR và MAR không làm ba mô hình Signature suy giảm ở phương trình nào ($0{,}95$--$1{,}13\times$), trừ \logsigrnn{} với $H=0{,}3$ dưới MCAR
+($1{,}36\times$, không có ý nghĩa thống kê). Với ba mô hình này, khuyết theo khối thêm tối đa $1{,}6\times$ (\logsigrnn{}, $H=0{,}3$). MNAR gây hại ở mọi phương trình:
+$50$--$96\times$ với nhãn trung bình, $13$--$34\times$ khi $H=0{,}7$, $5$--$89\times$ khi $H=0{,}3$ (nhãn $Y_1$: $24$--$40\times$), và chỉ $2{,}2$--$4{,}5\times$ với nhãn
+cực đại --- nhưng về tuyệt đối đây là mức tăng lớn nhất ($1.200$ tới $2.300$).
+\emph{Cách điền}: với ba mô hình Signature, nội suy tuyến tính, LOCF và kriging cho tỷ số $0{,}95$--$1{,}5\times$ ở cả hai mức $H$, và kriging chênh tuyến tính không
+quá $0{,}06$ ở mọi ô. Gán $0$ cho $(t,W)$ vẫn là thảm họa ($108$--$328\times$ khi $H=0{,}3$, $4$--$22\times$ khi $H=0{,}7$); gán $0$ cho $W$, trung bình và trung vị gây
+hại vừa phải ($0{,}9$--$4{,}3\times$).
+\emph{Sai số khôi phục}: kriging tốt hơn nội suy tuyến tính $3{,}7\%$ ($H=0{,}3$) và $3{,}1\%$ ($H=0{,}7$) với MCAR, $6{,}7\%$ và $5{,}1\%$ với khối $20$ điểm; kỳ vọng
+có điều kiện chỉ theo hai điểm kề gần như trùng nội suy tuyến tính (lợi không quá $0{,}7\%$); với quỹ đạo Brown, ba cách trùng nhau.}
+\phantich{(1) Hai quy tắc giữ nguyên ở cả bốn phương trình, vì chúng đến từ hình học của phép điền và của cơ chế. MNAR luôn gây hại vì nó che có hệ thống các giá trị
+$|W|$ lớn, nơi nhãn nhạy nhất: với nhãn $Y_1$ là đoạn cuối; với nhãn trung bình là mọi đoạn có $|W|$ lớn, vì nghiệm chứa thừa số $e^{W}$; với nhãn cực đại là chính
+những điểm đạt cực đại. Tỷ số nhỏ của nhãn cực đại chỉ phản ánh sai số gốc đã lớn.
+(2) Mất tính Markov hầu như không có hệ quả thực tế. Phần mà các điểm xa dự báo thêm về một giá trị khuyết chỉ là vài phần trăm sai số khôi phục (căn quân phương
+giảm $1{,}6$--$3{,}4\%$), quá nhỏ để thấy trên mô hình. Với nhiễu phân thứ, nội suy tuyến tính vẫn là lựa chọn thực hành; kriging chỉ đáng dùng khi cần chính quỹ
+đạo khôi phục.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Tỷ số MSE so với dữ liệu sạch dưới bốn cơ chế khuyết ($r=20\%$, nội suy tuyến tính); $^{*}$: $p<0{,}05$. Hàng đầu từ Bảng~\ref{tab:ext-mechanism}. Tỷ
+số của \rnnz{} với nhãn trung bình không có ý nghĩa vì sai số sạch của nó dao động rất mạnh theo seed.}
+\label{tab:gen-mechanism}
+\input{tables/gen_mechanism}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Tỷ số MSE so với dữ liệu sạch dưới bảy cách điền (nhiễu phân thứ, MCAR $20\%$ giữ điểm cuối). Ký hiệu sao như Bảng~\ref{tab:imputation6-ratio}.}
+\label{tab:gen-fills}
+\input{tables/gen_fills}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Sai số khôi phục các giá trị khuyết ($\times10^{-6}$, trung bình bình phương trên $500$ quỹ đạo): nội suy tuyến tính, kỳ vọng có điều kiện chỉ theo hai điểm
+quan sát kề (cùng $B_0=0$) và kriging theo mọi điểm quan sát; ``lợi'': mức giảm của kriging so với nội suy tuyến tính. Hàng Brown dùng quỹ đạo của
+$D_{\text{main}}$.}
+\label{tab:gen-kriging}
+\input{tables/gen_kriging}
+\end{table}
+
+\begin{formexp}
+\baitoan{Hai quy tắc cấu hình của Mục~\ref{sec:ext-experiments} --- mô hình chuỗi thô cần $K\gtrsim16\lambda T$ bước, \logsigrnn{} cần $\lambda\Delta u\lesssim2$ ---
+có còn đúng khi nhãn hay độ thô của nhiễu thay đổi còn $\lambda=\pi$ giữ nguyên?}
+\thietlap{\rnnz{}, \lstmz{} với $K\in\{10,25,50,100\}$, $3$ seed; \logsigrnn{} với $N\in\{1,4,16,32\}$, $m\in\{2,3,4\}$, seed $\{0,1\}$. Hai quy tắc dự báo cùng một cấu
+hình cho cả năm hàng: $K\approx50$, và $N\ge2$ với $m=4$.}
+\ketqua{Bảng~\ref{tab:gen-steps} và~\ref{tab:gen-grid}. \emph{Số bước}: \lstmz{} tốt nhất ở $K^*=10$ khi $H=0{,}7$ ($11{,}7$, ngang sàn thông tin $R(10)=12{,}0$;
+sai số tăng đều tới $40$ ở $K=100$), ở $K^*=50$ khi $H=0{,}3$ ($97$; hỏng ở $K=100$: $632$), và ở $K^*=100$ với nhãn trung bình ($18$) và nhãn cực đại ($735$, vẫn
+giảm đều theo $K$). \rnnz{} có $K^*$ trong khoảng $10$--$50$ và kém đi ở $K=100$ trong mọi trường hợp.
+\emph{Lưới $(N,m)$}: nhãn trung bình giống nhãn $Y_1$ (mọi ô có $N\ge4$, $m\ge3$ đạt $4{,}9$--$10{,}6$). Khi $H=0{,}7$, một đoạn với $m=4$ đã đủ ($7{,}3$), và ô tốt nhất
+là $(16,2)$ ($4{,}4$). Khi $H=0{,}3$, chỉ $N=4$ với $m\ge3$ đạt mức tốt ($7{,}5$ và $8{,}2$); chia mịn hơn lại kém đi ($N=16$: $47$--$96$; $N=32$: $31$--$46$). Với nhãn
+cực đại, sai số giảm đều theo $N$ và thấp nhất ở $N=32$ ($550$--$601$), vẫn gấp $60$ lần sàn của lưới 1k.}
+\phantich{(1) Quy tắc $K\gtrsim16\lambda T$ chỉ đúng với nhãn $Y_1$ và nhiễu Brown: với cùng $\lambda$, $K^*$ đổi từ $10$ tới $100$ theo nhãn và độ thô của nhiễu. Cả
+năm hàng khớp với một cách đọc: $K^*$ cân bằng hai xu hướng ngược chiều. Sàn thông tin $R(K)$ giảm theo $K$ với tốc độ do nhãn và $H$ quyết định
+(Bảng~\ref{tab:gen-bayes}), còn việc học khó dần khi chuỗi dài ra, và khó nhanh hơn khi đầu vào thô. Khi $H=0{,}7$, $R(10)$ đã ngang sai số học nên chuỗi dài hơn chỉ
+làm việc học khó thêm; với nhãn cực đại, $R(K)$ chỉ giảm theo $K^{-1}$ ($185$ ở $K=50$) nên đọc thêm điểm vẫn có lợi; khi $H=0{,}3$, \lstmz{} không học được chuỗi
+thô dài $100$ bước.
+(2) Với \logsigrnn{}, điều kiện $\lambda\Delta u\lesssim2$ đủ cho nhãn $Y_1$ và nhãn trung bình nhưng không phải quy tắc chung. Nhãn cực đại cần đoạn ngắn hơn nhiều,
+vì cực đại phụ thuộc giá trị tại từng điểm. Với nhiễu thô, chia mịn lại có hại, và điều này không do thông tin: theo đẳng thức Chen, Signature cắt ở bậc $m$ của một
+đoạn ghép được xác định từ Signature cắt ở bậc $m$ của các đoạn con, nên đặc trưng của $16$ đoạn chứa mọi thông tin của $4$ đoạn. Đây là hiệu ứng của việc học:
+mạng phải đọc chuỗi dài hơn gồm Log-signature của những đoạn ngắn, có thể vì với nhiễu thô các số hạng bậc cao trên đoạn ngắn dao động mạnh so với phần mang
+thông tin về nhãn.}
+\end{formexp}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mô hình chuỗi thô theo số bước đọc $K$ (MSE kiểm tra $\times10^{-6}$, $3$ seed; hàng đầu từ Bảng~\ref{tab:ext-steps}). $K^*$: số bước có MSE trung bình nhỏ
+nhất trong các mức đã thử.}
+\label{tab:gen-steps}
+\input{tables/gen_steps}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\logsigrnn{} theo số đoạn $N$ và bậc $m$ (MSE kiểm tra $\times10^{-6}$, trung bình seed $0,1$; hàng đầu từ Bảng~\ref{tab:ext-grid}).}
+\label{tab:gen-grid}
+\input{tables/gen_grid}
+\end{table}

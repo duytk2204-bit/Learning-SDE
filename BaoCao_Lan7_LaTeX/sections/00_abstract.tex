@@ -4,7 +4,8 @@
 kèm chứng minh: nghiệm đóng và mô men của nghiệm, quan hệ Itô -- Stratonovich, các tính chất của Signature và Log-signature, hạng $2^m$ của ma trận
 đặc trưng, tương đương giữa bỏ điểm và nội suy tuyến tính, cơ chế xung nhọn, tính tối ưu của cầu Brown, công thức sai số do mất điểm cuối, cấu trúc
 đa thức theo mức nhiễu, hoán tử Lie trong phản ví dụ và điều kiện bậc $m\ge3$ cho quỹ đạo khứ hồi; chương mở rộng tổng quát hóa công thức mất điểm
-cuối và lượng thông tin mất trên một khoảng trống cho phương trình bất kỳ, với một và hai nhiễu. Mọi thí nghiệm được thiết lập lại từ đầu trên
+cuối và lượng thông tin mất trên một khoảng trống cho phương trình bất kỳ, với một và hai nhiễu, rồi cho nhiễu giao hoán, nhãn phụ thuộc cả quỹ đạo và nhiễu
+Brown phân thứ. Mọi thí nghiệm được thiết lập lại từ đầu trên
 một repo duy nhất và chạy trên Google Colab (GPU T4 và các máy chỉ có CPU), mỗi cấu hình mạng với $5$ seed ($3$ seed cho hai mô hình chuỗi
 thô trong bốn thí nghiệm phụ), trình bày theo khung Bài toán -- Thiết lập -- Kết quả -- Phân tích.
 
@@ -19,5 +20,8 @@ khoảng $20\%$. (vi) Số đoạn và bậc cắt phải chọn theo hằng s�
 lượng mù và làm trơn Kalman -- RTS khử được nhiễu bên trong quỹ đạo; phần sai số còn lại nằm ở điểm cuối và giảm mạnh khi đo lặp điểm cuối.
 (viii) Lặp lại bộ thí nghiệm trên tám phương trình khác ($1.444$ lần huấn luyện) cho thấy các kết luận về dữ liệu khuyết là tính chất chung của phương pháp
 (mất điểm cuối tốn $\E|\sigma(T,Y_T)|^2\delta\,r/(1-r)$ ở mọi phương trình), còn thứ hạng mô hình và cấu hình $(N,m)$ phải đọc theo thang thời gian
-$\lambda T$: cấu hình $(4,4)$ của bài báo gây hại từ $T\approx5$, và với hai nhiễu không giao hoán sàn thông tin chỉ giảm theo $K^{-1}$.
+$\lambda T$: cấu hình $(4,4)$ của bài báo gây hại từ $T\approx5$, và với hai nhiễu không giao hoán sàn thông tin chỉ giảm theo $K^{-1}$. (ix) Ba phép thử
+ngoài các giả thiết chung ($908$ lần huấn luyện): hai nhiễu giao hoán cho lại bậc $K^{-2}$, nên $K^{-1}$ là do diện tích Lévy; với nhãn trung bình theo thời gian,
+điểm cuối không còn mang thông tin; với nhãn cực đại, cả năm mô hình cách sàn thông tin $70$--$150$ lần; với nhiễu Brown phân thứ, chi phí mất điểm cuối đổi thành
+$\E[Y_T^2]\,\kappa_H\delta^{2H}$ (gấp $14$ lần khi $H=0{,}3$, chỉ bằng $1/19$ khi $H=0{,}7$) đúng như dự báo, còn nội suy tuyến tính vẫn đủ dù không còn tối ưu.
 \end{abstract}
