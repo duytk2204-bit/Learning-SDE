@@ -9,15 +9,17 @@ các thí nghiệm mở rộng cho seminar, cùng báo cáo và slide viết b�
 | Thư mục | Nội dung |
 |---|---|
 | [`Logsiq-RNN/`](Logsiq-RNN/) | Code PyTorch (log-signature, các mô hình, thí nghiệm), config, test và kết quả nhẹ (`results/`). Chi tiết ở [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md). |
-| [`BaoCao_KhoaHoc_LaTeX/`](BaoCao_KhoaHoc_LaTeX/) | Báo cáo khoa học (bản chính, bố cục theo chủ đề) — [`BaoCao_KhoaHoc.pdf`](BaoCao_KhoaHoc_LaTeX/BaoCao_KhoaHoc.pdf). |
-| [`BaoCao_KhoaHoc_Slides/`](BaoCao_KhoaHoc_Slides/) | Slide beamer dựng từ báo cáo khoa học — [`BaoCao_KhoaHoc_Slides.pdf`](BaoCao_KhoaHoc_Slides/BaoCao_KhoaHoc_Slides.pdf). |
-| [`BaoCao_Lan7_LaTeX/`](BaoCao_Lan7_LaTeX/) | Báo cáo seminar lần 7 (bố cục theo yêu cầu, có chương mở rộng sang 8 phương trình khác) — [`main.pdf`](BaoCao_Lan7_LaTeX/main.pdf). |
+| [`BaoCao_KhoaHoc_LaTeX/`](BaoCao_KhoaHoc_LaTeX/) | Báo cáo khoa học (bản chính, bố cục theo chủ đề, 109 trang, cập nhật 05/12/2026) — [`BaoCao_KhoaHoc.pdf`](BaoCao_KhoaHoc_LaTeX/BaoCao_KhoaHoc.pdf). Ghi chú kiểm chứng của lần cập nhật: [`kiem_tra_nguon_0512.md`](BaoCao_KhoaHoc_LaTeX/kiem_tra_nguon_0512.md). |
+| [`BaoCao_KhoaHoc_Slides/`](BaoCao_KhoaHoc_Slides/) | Slide beamer dựng từ báo cáo khoa học — [`BaoCao_KhoaHoc_Slides.pdf`](BaoCao_KhoaHoc_Slides/BaoCao_KhoaHoc_Slides.pdf). **Chưa cập nhật theo bản 05/12** của báo cáo: theo bản 30/11, nên số mục/bảng mà slide dẫn tới có thể lệch. |
+| [`BaoCao_Lan7_LaTeX/`](BaoCao_Lan7_LaTeX/) | Báo cáo seminar lần 7 (bố cục theo yêu cầu; phần mở rộng sang 8 phương trình khác và 3 phép thử tính tổng quát) — [`main.pdf`](BaoCao_Lan7_LaTeX/main.pdf). |
 
 Chỉ muốn đọc thì mở các file PDF ở trên, không cần cài gì.
 
 ## Cài đặt
 
-Cần Python ≥ 3.9. Để biên dịch báo cáo cần thêm một bản TeX có XeLaTeX (MiKTeX hoặc TeX Live).
+Cần Python ≥ 3.9 cho code và thí nghiệm, **Python ≥ 3.12 để dựng lại bảng của báo cáo** (các script trong
+`BaoCao_*/tools/` dùng cú pháp f-string của 3.12). Để biên dịch báo cáo cần thêm một bản TeX có XeLaTeX
+(MiKTeX hoặc TeX Live).
 
 ```bash
 git clone https://github.com/duytk2204-bit/Learning-SDE.git
@@ -53,7 +55,9 @@ python tools/build_figures_extra.py --seminar ../Logsiq-RNN/results/seminar --ba
 latexmk -xelatex main.tex            # hoặc chạy: xelatex main.tex  (ba lần)
 ```
 
-- `BaoCao_Lan7_LaTeX`: giống hệt, chỉ cần `tools/build_assets.py` (nó tự gọi `build_ext.py` cho chương mở rộng).
+- `build_assets.py` tự gọi `build_ext.py` (tám phương trình khác) và `build_gen.py` (ba phép thử tính tổng quát)
+  khi `results/seminar` có các file kết quả tương ứng.
+- `BaoCao_Lan7_LaTeX`: giống hệt, chỉ cần `tools/build_assets.py`.
 - `BaoCao_KhoaHoc_Slides`: chỉ cần `xelatex main.tex` hai lần. Bảng và hình đã chép sẵn từ báo cáo; chỉ chạy
   `tools/build_slides.py` khi báo cáo thay đổi (xem [`BaoCao_KhoaHoc_Slides/README.md`](BaoCao_KhoaHoc_Slides/README.md)).
 
@@ -66,6 +70,8 @@ python scripts/reproduce.py table2               # Section 5.1 của bài báo �
 python scripts/seminar.py analytic baselines     # thí nghiệm giải tích của seminar (nhanh)
 python scripts/seminar.py train clean --seeds 0  # một thí nghiệm train của seminar, một seed (lâu nếu chỉ có CPU)
 python scripts/seminar.py summarize              # bảng tóm tắt các lượt train đã chạy
+python scripts/seminar.py analytic gen_floor gen_kriging   # sàn thông tin của ba phép thử tính tổng quát
+python scripts/seminar.py train ext_paper_mean ext_paper_max ext_fbm_03 ext_fbm_07   # huấn luyện của ba phép thử (908 lượt, rất lâu)
 ```
 
 Danh sách đầy đủ các bảng, thí nghiệm và siêu tham số ở [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md)
