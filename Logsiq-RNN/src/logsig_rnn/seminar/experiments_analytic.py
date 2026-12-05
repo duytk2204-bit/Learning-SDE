@@ -571,3 +571,8 @@ ANALYTIC["ext_bayes"] = run_ext_bayes
 from .experiments_horizon import run_tail_floor  # noqa: E402
 
 ANALYTIC["tail_floor"] = run_tail_floor
+
+# generality tests: commuting noises, path-dependent labels, fractional noise
+from .experiments_general import run_gen_floor, run_gen_kriging  # noqa: E402
+
+ANALYTIC.update({"gen_floor": run_gen_floor, "gen_kriging": run_gen_kriging})

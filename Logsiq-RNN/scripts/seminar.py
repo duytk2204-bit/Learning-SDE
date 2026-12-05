@@ -19,6 +19,10 @@ import argparse
 import glob
 import json
 import os
+
+# one BLAS thread per process unless told otherwise: the training workers run in parallel, and with
+# the default thread count OpenBLAS is up to 1000x slower on small matrices on some hybrid CPUs
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import shutil
 import sys
 import time
@@ -30,11 +34,12 @@ import torch
 
 from logsig_rnn.seminar import experiments_analytic as ea
 from logsig_rnn.seminar import experiments_ext as ext
+from logsig_rnn.seminar import experiments_general as eg
 from logsig_rnn.seminar import experiments_horizon as eh
 from logsig_rnn.seminar import experiments_train as et
 from logsig_rnn.seminar.runner import ROOT, pending_seeds, run_jobs, seeds_of
 
-ALL_JOBS = {**et.JOBS, **ext.JOBS, **eh.JOBS}
+ALL_JOBS = {**et.JOBS, **ext.JOBS, **eh.JOBS, **eg.JOBS}
 
 
 def _key(j):
@@ -138,6 +143,7 @@ def cmd_summarize(args):
     result = et.write_summaries(args.root)
     extension = ext.write_ext_summary(args.root)
     eh.write_followup_summary(args.root)
+    eg.write_general_summary(args.root)
     if extension:
         print(f"extension summaries: {', '.join(sorted(extension))}")
     clean = result["main"]["clean"]

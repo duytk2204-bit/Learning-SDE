@@ -11,7 +11,9 @@ Methods (number of observed points used per missing point in brackets):
 ``zero_tw`` (0), ``zero_w`` (0), ``mean`` (all), ``median`` (all), ``locf`` (1), ``nearest`` (1),
 ``linear`` (2), ``poly2`` (3), ``poly3`` (4), ``pchip`` (4, monotone cubic Hermite),
 ``spline`` (all, cubic spline), ``endpoint_only`` (keeps every point but replaces ``W_T`` by the
-last observation before ``T``; used to isolate the role of the end point).
+last observation before ``T``; used to isolate the role of the end point), ``krig30`` / ``krig70``
+(all: conditional mean of a fractional Brownian motion with ``H = 0.3`` / ``0.7`` given every
+observed value, the optimal fill for the fractional equations of the extension).
 """
 from __future__ import annotations
 
@@ -203,6 +205,14 @@ def endpoint_only(times, paths, observed):
     return _broadcast_times(times, paths.shape), w_hat
 
 
+def _kriging(hurst: float) -> Callable:
+    def fill(times, paths, observed):
+        from .fbm import kriging_fill
+        return _broadcast_times(times, paths.shape), kriging_fill(times, paths, observed, hurst)
+    fill.__name__ = f"krig{int(round(hurst * 100)):02d}"
+    return fill
+
+
 METHODS: Dict[str, Callable] = {
     "zero_tw": zero_tw,
     "zero_w": zero_w,
@@ -216,10 +226,13 @@ METHODS: Dict[str, Callable] = {
     "pchip": pchip,
     "spline": spline,
     "endpoint_only": endpoint_only,
+    "krig30": _kriging(0.3),
+    "krig70": _kriging(0.7),
 }
 
 NEIGHBOURS = {"zero_tw": 0, "zero_w": 0, "mean": "all", "median": "all", "locf": 1, "nearest": 1,
-              "linear": 2, "poly2": 3, "poly3": 4, "pchip": 4, "spline": "all"}
+              "linear": 2, "poly2": 3, "poly3": 4, "pchip": 4, "spline": "all",
+              "krig30": "all", "krig70": "all"}
 
 
 def impute(method: str, times: Array, paths: Array, observed: Array) -> Tuple[Array, Array]:
