@@ -1,6 +1,8 @@
 # A Survey of Machine Learning Models for Stochastic Differential Equations
 
-Codebase and reproducible experimental pipeline for the Specialized Seminar Report: **A Survey of Machine Learning Models for Stochastic Differential Equations** (*Khảo sát các mô hình máy học cho phương trình vi phân ngẫu nhiên*).
+**Language:** English | [Tiếng Việt](README_VI.md)
+
+Codebase and reproducible experimental pipeline for the Seminar Report: **A Survey of Machine Learning Models for Stochastic Differential Equations** (*Khảo sát các mô hình máy học cho phương trình vi phân ngẫu nhiên*).
 
 ## Overview
 
