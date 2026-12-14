@@ -109,3 +109,10 @@ Danh mục đối chiếu từng bảng, hình và thiết lập thí nghiệm �
 - Kho mã tham chiếu của tác giả: [logsigRNN/learn\_sde](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FlogsigRNN%2Flearn_sde) (nhánh Pen-Digit kế thừa theo giấy phép Apache 2.0).
 - Kho mã nghiên cứu SDE của nhóm: [Learning-SDE](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fduytk2204-bit%2FLearning-SDE%2Ftree%2F5a97cf0).
 - Bộ dữ liệu chữ viết tay: *Pen-Based Recognition of Handwritten Digits* (E. Alpaydın & F. Alimoğlu, UCI Machine Learning Repository).
+
+## Liên hệ
+
+- **Trần Khánh Duy** — Khoa Toán - Tin học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM  
+  <23110078@student.hcmus.edu.vn>
+- **Đoàn Phú Quý** — Khoa Toán - Tin học, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM  
+  <23110112@student.hcmus.edu.vn>
