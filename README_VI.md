@@ -1,5 +1,7 @@
 # Khảo sát các mô hình máy học cho phương trình vi phân ngẫu nhiên
 
+**Language:** [English](README.md) | Tiếng Việt
+
 Kho mã nguồn và quy trình tái lập thực nghiệm cho báo cáo Seminar Chuyên ngành: **Khảo sát các mô hình máy học cho phương trình vi phân ngẫu nhiên**.
 
 ## Tóm tắt
