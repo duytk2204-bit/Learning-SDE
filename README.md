@@ -114,7 +114,7 @@ See [EXPERIMENTS.md](EXPERIMENTS.md) for the complete index of tables, figures, 
 
 ## Contact
 
-- **Trần Khánh Duy** — Faculty of Mathematics and Computer Science, University of Science, VNU-HCM  
+- **Tran Khanh Duy** — Faculty of Mathematics and Computer Science, University of Science, VNU-HCM  
   <23110078@student.hcmus.edu.vn>
-- **Đoàn Phú Quý** — Faculty of Mathematics and Computer Science, University of Science, VNU-HCM  
+- **Doan Phu Quy** — Faculty of Mathematics and Computer Science, University of Science, VNU-HCM  
   <23110112@student.hcmus.edu.vn>
