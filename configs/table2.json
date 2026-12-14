@@ -1,0 +1,66 @@
+{
+  "experiment": "sde_table2",
+  "data": {
+    "dir": "data/sde",
+    "n_samples": 2000,
+    "n_steps": 50000,
+    "horizon": 1.0,
+    "interpretation": "stratonovich",
+    "seed": 2019,
+    "train_fraction": 0.8
+  },
+  "regimes": {
+    "high_frequency": {
+      "enabled": true
+    },
+    "downsampling": {
+      "enabled": true,
+      "n_steps": 1000
+    },
+    "missing_data": {
+      "enabled": true,
+      "n_steps": 1000,
+      "drop_rate": 0.05,
+      "seed": 7
+    }
+  },
+  "methods": {
+    "rnn0": {
+      "type": "rnn",
+      "hidden": 64,
+      "rnn_type": "lstm",
+      "run_high_frequency": false
+    },
+    "sig_olr": {
+      "type": "sig_olr",
+      "depth": 5
+    },
+    "sig_rnn": {
+      "type": "sig_rnn",
+      "depth": 3,
+      "n_segments": 4,
+      "hidden": 64,
+      "rnn_type": "lstm"
+    },
+    "logsig_rnn": {
+      "type": "logsig_rnn",
+      "depth": 4,
+      "n_segments": 4,
+      "hidden": 64,
+      "rnn_type": "lstm"
+    }
+  },
+  "train": {
+    "max_iters": 25000,
+    "batch_size": 64,
+    "lr": 0.001,
+    "error_tol": 2e-06,
+    "stop_criterion": "batch",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "log_every": 5000
+  }
+}

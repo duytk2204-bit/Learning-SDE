@@ -1,0 +1,19 @@
+\small
+\begin{tabularx}{\linewidth}{@{}XrX@{}}\toprule
+Thí nghiệm & Số lần & Thiết bị và số lượt chạy\\\midrule
+Dữ liệu đầy đủ & 31 & NVIDIA T4\\
+Sáu phép điền khuyết & 252 & NVIDIA T4, chạy lại trên CPU với 7 seed\\
+Biên độ sai số điền khuyết & 187 & NVIDIA T4\\
+Tỷ lệ khuyết và điểm cuối & 238 & NVIDIA T4\\
+Cơ chế khuyết & 68 & NVIDIA T4\\
+Số bước thời gian $K$ & 190 & NVIDIA T4 (129), CPU (61)\\
+Khử nhiễu & 319 & NVIDIA T4 (174), CPU (145)\\
+Chín phép điền khuyết & 459 & NVIDIA T4 (153 dùng chung), CPU (306)\\
+Lưới $(N,m)$ & 196 & CPU (182), dùng lại 14 cấu hình\\
+\midrule
+Tổng nhóm đầu & 1.676 & NVIDIA T4 (961), CPU (701), dùng lại (14)\\
+\midrule
+Tám phương trình khác & 1.504 & CPU (1.409), NVIDIA T4 (95)\\
+Khoảng quan sát và mất đoạn cuối & 73 & CPU\\
+Ba phép thử mở rộng & 908 & CPU\\
+\bottomrule\end{tabularx}

@@ -1,5 +1,0 @@
-all training sessions (7661 gestures) / validation set (3362 gestures); 40 epochs
-RNN_0 of the project (whole output sequence -> dense): train acc 0.916, test acc 0.698 (best over epochs 0.711)
-last output -> dense, LSTM(128): train acc 0.772, test acc 0.643 (best over epochs 0.643)
-mean over time -> dense, LSTM(128): train acc 0.798, test acc 0.692 (best over epochs 0.696)
-last output -> dense, 2 x LSTM(256): train acc 0.876, test acc 0.755 (best over epochs 0.755)

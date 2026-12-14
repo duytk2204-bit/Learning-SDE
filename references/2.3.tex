@@ -1,0 +1,9 @@
+\small
+\begin{tabular}{lccc}\toprule
+Mô hình & Dạng đầu vào & Số tham số & Chi phí dự đoán\\\midrule
+Sig-OLR & $p_m$ & $p_m+1$ & $O(p_m)$\\
+RNN0 & $(K+1)\times d$ & $P_{\rm R}(d)$ & $O((K+1)P_{\rm R}(d))$\\
+LSTM0 & $(K+1)\times d$ & $P_{\rm L}(d)$ & $O((K+1)P_{\rm L}(d))$\\
+Sig-RNN & $N\times p_m$ & $P_{\rm L}(p_m)$ & $O(NP_{\rm L}(p_m))$\\
+Logsig-RNN & $N\times q_m$ & $P_{\rm L}(q_m)$ & $O(NP_{\rm L}(q_m))$\\
+\bottomrule\end{tabular}

@@ -1,6 +1,0 @@
-last third of the sessions held out; 40 epochs
-V0  as in the project: 20 joints, centred on the mean joint position, max-abs scaling: train acc 0.941, test acc 0.496 (best over epochs 0.496)
-V1  upper body only (12 joints), same centring and scaling: train acc 0.949, test acc 0.556 (best over epochs 0.556)
-V2  upper body, hip-centred in every frame, unit spine length: train acc 0.955, test acc 0.527 (best over epochs 0.532)
-V3  V2 + clips where the left hand moves more are mirrored (36% of the clips): train acc 0.968, test acc 0.588 (best over epochs 0.588)
-V4  20 joints, hip-centred in every frame, unit spine length: train acc 0.943, test acc 0.504 (best over epochs 0.506)

@@ -1,0 +1,16 @@
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Hạng mục & Bài báo (Mục 5.1) & Mã 2019 (\texttt{7b53bd2}) & Mã 2020 (nhánh chính)\\
+\midrule
+Nghĩa tích phân & Stratonovich & Milstein với số hạng $\frac12 Y(\Delta B^2-\Delta t)$, tức dạng Itô & Như bản 2019\\
+Khoảng quan sát, lưới & $T=10$, bước $T/50.000$ & $T=1$, 1.001 điểm & $T=10$, 50.001 điểm\\
+Số mẫu, cách chia & 2.000, $80\%/20\%$ & 2.200, dùng 200 mẫu cuối làm tập kiểm thử & Như bản 2019\\
+Mạng & “RNN”, không nêu số đơn vị ẩn & --- (chưa có tệp huấn luyện) & LSTM ($h=64$) $\to$ Dense(1)\\
+Đặc trưng Logsig & $(4,8)$: $N=4$, bậc 4 & --- & Log-signature mỗi đoạn cộng giá trị $W$ đầu đoạn (9 chiều ở bậc 4), mặc định $N=8$\\
+Điều kiện dừng & Mất mát $2\times10^{-6}$ trước 25.000 epoch & --- & MSE trên batch $<0{,}001/512$, tối đa $8\times10^6$ bước\\
+Dữ liệu khuyết & Bỏ ngẫu nhiên $5\%$ số điểm trên lưới 1k & Không có mã & Không có mã, RNN$_0$ đọc nguyên quỹ đạo\\
+Nhiễu điều khiển & Chuyển động Brown & Brown khi $\mathtt{hurst}=0{,}5$ & Mặc định $\mathtt{hurst}=0{,}25$ (fBM)\\
+\bottomrule
+\end{tabularx}

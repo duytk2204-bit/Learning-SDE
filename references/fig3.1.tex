@@ -1,0 +1,14 @@
+\centering
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[x=1bp,y=1bp,font=\small,
+  stage/.style={draw,rounded corners=4bp,align=center,fill=black!4,minimum height=28bp,inner sep=2bp}]
+\node[stage,minimum width=78bp] (pathin) at (39,0) {Quỹ đạo $(t,W_t)$\\1.001 điểm};
+\node[stage,minimum width=79bp] (splitpath) at (134,0) {Chia $N=4$\\đoạn bằng nhau};
+\node[stage,minimum width=98bp,fill=blue!8] (features) at (239,0) {Log-signature\\bậc $m=4$ (8 chiều)};
+\node[stage,minimum width=82bp,fill=orange!10] (network) at (346,0) {LSTM ($h=64$)\\(4 bước)};
+\node[stage,minimum width=40bp] (pred) at (424,0) {Dự báo\\$\widehat{Y}_T$};
+\draw[->] (pathin) -- (splitpath);
+\draw[->] (splitpath) -- (features);
+\draw[->] (features) -- (network);
+\draw[->] (network) -- (pred);
+\end{tikzpicture}}

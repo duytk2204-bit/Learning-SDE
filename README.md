@@ -1,82 +1,48 @@
-# Learning-SDE — Học phương trình vi phân ngẫu nhiên bằng Logsig-RNN
+# Learning SDE · Replication trên Colab T4
 
-Repo gồm mã nguồn tái lập bài báo *Learning stochastic differential equations using RNN with log
-signature features* (Liao, Lyons, Yang, Ni — [arXiv:1908.08286](https://arxiv.org/abs/1908.08286)),
-các thí nghiệm mở rộng cho seminar, cùng báo cáo và slide viết bằng LaTeX.
+Báo cáo 23110078_23110112_BaoCaoSeminar.pdf. Toàn bộ mô phỏng, huấn luyện và dựng báo cáo chạy trên Colab. Máy gọi lệnh chỉ điều phối CLI, gửi mã và tải kết quả. Cần Bash, Python 3.12+, google-colab-cli đã đăng nhập và quyền cấp GPU T4. Nếu CLI chưa có, cài bằng `python -m pip install google-colab-cli` rồi xác thực bằng `colab sessions`. Có thể đặt `COLAB_AUTH=adc` khi dùng Application Default Credentials có quyền Colab.
 
-## Cấu trúc
+```bash
+bash run_all.sh
+```
 
-| Thư mục | Nội dung |
+Lệnh cấp phiên T4, tải project, kiểm tra GPU và chạy toàn bộ pipeline. Dùng PyTorch, NumPy và SciPy có sẵn trong runtime Colab. Các phiên bản trong requirements.txt là cấu hình tham khảo cho Python 3.12–3.13. Nhánh Keras cài riêng bằng legacy/setup.sh. Tất cả mã thực nghiệm là Python, không cần Jupyter.
+
+- `bash run_all.sh --quick` kiểm tra GPU, tạo danh sách cấu hình và chạy 83 phép thử rút gọn qua năm mô hình, các biến thể dữ liệu, phương trình và Pen-Digit. Kiểm tra giá trị hữu hạn và kích thước dự báo. Không dùng MSE của bài thử để kết luận khoa học.
+- **`bash run_all.sh --validate`** chạy bộ thử nhanh, 5 mô hình trên dữ liệu đầy đủ với seed 0, các phép phân tích đại diện và kiểm tra bản dựng 70 bảng, 17 hình. Không cần huấn luyện toàn bộ. Xem `validation/comparison.csv`, `validation/analytic.csv`, `validation/summary.json` và `results-quick/`. Chỉ đọc thêm các lượt chạy sẵn có của Bảng 3.9, 3.50 và 4.2 nếu có checkpoint thật trong outputs/. Một lần chạy sạch luôn so sánh 5 mô hình của Bảng 3.11. Kết quả kiểm tra không thay thế số liệu báo cáo. Biến đổi thời gian, phiên bản và tính ngẫu nhiên có thể gây chênh lệch.
+  
+  Trong comparison.csv, MSE được nhân 10⁶ và độ chính xác Pen-Digit tính theo %. Cột same_rounded kiểm tra cùng giá trị hiển thị (1 chữ số cho 3.50, 2 cho các bảng khác). Cột close_1e-7 trong analytic.csv dùng sai số tương đối 10⁻⁷ và tuyệt đối 10⁻¹⁰ để phát hiện chênh lệch số học. Đây chỉ là chỉ báo kỹ thuật, không phải kiểm định thống kê. Bản dựng từ JSON lưu trữ luôn nằm riêng trong results-paper/.
+- `bash run_all.sh --paper` dựng bản lưu trữ ở results-paper/ từ JSON cũ. Chế độ này cũng chạy trên Colab.
+- `bash run_all.sh --render` dựng lại báo cáo khi đã có đủ outputs/.
+- `bash run_all.sh --train` tương đương lệnh mặc định.
+
+## Tiến độ và tài nguyên
+
+Có 1.349 cấu hình SDE trước khi tách các seed, chưa kể các phép phân tích và Pen-Digit. Có thể cần nhiều phiên và tiêu tốn hạn mức Colab. CLI tải tiến độ mỗi 5 phút khi huấn luyện. Khi có sẵn checkpoint-t4.zip, giải nén vào gốc project sao cho outputs/ nằm cạnh run_all.sh. Chỉ outputs/ được dùng để tiếp tục. Các tệp partial là kết quả kiểm tra tạm thời. Kết quả thô và checkpoint theo lượt hoàn thành lưu tại outputs/. Khi phiên kết thúc trước hạn, giữ nguyên outputs/ và chạy lại cùng lệnh. Một lượt đang dở có thể phải chạy lại. Giữ cửa sổ CLI hoạt động để đồng bộ. Phiên do launcher tạo sẽ được yêu cầu dừng khi launcher thoát. Nếu dùng SDE_SESSION để chỉ định một phiên riêng đã có, người dùng tự quản lý phiên đó. Không chạy hai launcher cùng phiên.
+
+## Đọc kết quả
+
+Mở results/index.html sau khi hoàn tất. results/tables/ chứa 70 bảng CSV và LaTeX, results/figures/ chứa 17 SVG. results/verification.csv so từng ô hiển thị với bản dựng từ dữ liệu lưu trữ, gồm cả tiêu đề, số đo và chuỗi ghép trung bình ± độ lệch chuẩn. Chênh lệch chỉ tính cho ô đơn số. Đây là so sánh với bản lưu, không phải trích xuất tự động từng ô PDF. Khác thời gian, phần cứng, phiên bản và tính ngẫu nhiên có thể làm số đo khác. Xem [EXPERIMENTS.md](EXPERIMENTS.md) để tra từng bảng và hình.
+
+## Phạm vi và nguồn
+
+Mã SDE cùng JSON lấy từ [Learning-SDE](https://github.com/duytk2204-bit/Learning-SDE/tree/5a97cf0), bản clone tại commit `5a97cf0`. Mã dựng bảng được điều chỉnh từ thư mục `BaoCao_KhoaHoc_LaTeX/tools`. Bố cục, cách chia bảng thành từng phần và hình SVG có thể khác PDF. Giữ quy ước hiển thị MSE theo đơn vị 10⁻⁶ khi báo cáo dùng đơn vị này. Các bảng có nhiều phần có thể lặp hàng đối chứng và tiêu đề. Dấu sao theo kiểm định của mã nguồn, hai sao tương ứng hiệu chỉnh Holm. Bản LaTeX là các đoạn bảng dùng booktabs, adjustbox, tabularx, amsmath, amssymb, cần trình biên dịch hỗ trợ tiếng Việt nếu muốn chèn vào tài liệu.
+
+| Mục | Cách dựng |
 |---|---|
-| [`Logsiq-RNN/`](Logsiq-RNN/) | Code PyTorch (log-signature, các mô hình, thí nghiệm), config, test và kết quả nhẹ (`results/`). Chi tiết ở [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md). |
-| [`BaoCao_KhoaHoc_LaTeX/`](BaoCao_KhoaHoc_LaTeX/) | Báo cáo khoa học (bản chính, bố cục theo chủ đề, 109 trang, cập nhật 05/12/2026) — [`BaoCao_KhoaHoc.pdf`](BaoCao_KhoaHoc_LaTeX/BaoCao_KhoaHoc.pdf). Ghi chú kiểm chứng của lần cập nhật: [`kiem_tra_nguon_0512.md`](BaoCao_KhoaHoc_LaTeX/kiem_tra_nguon_0512.md). |
-| [`BaoCao_KhoaHoc_Slides/`](BaoCao_KhoaHoc_Slides/) | Slide beamer dựng từ báo cáo khoa học (69 slide chính + phụ lục bảng số liệu, theo bản 05/12) — [`BaoCao_KhoaHoc_Slides.pdf`](BaoCao_KhoaHoc_Slides/BaoCao_KhoaHoc_Slides.pdf). |
-| [`BaoCao_Lan7_LaTeX/`](BaoCao_Lan7_LaTeX/) | Báo cáo seminar lần 7 (bố cục theo yêu cầu; phần mở rộng sang 8 phương trình khác và 3 phép thử tính tổng quát) — [`main.pdf`](BaoCao_Lan7_LaTeX/main.pdf). |
+| Chương 2, Hình 3.1 | Công thức và sơ đồ từ bản thảo cuối. Bảng 2.2 dùng kích thước đặc trưng trong properties.json. |
+| Bảng 3.1–3.23 | Mô phỏng SDE, kiểm tra nhãn và signature, đối chiếu huấn luyện, Sig-OLR, số bước, bậc cắt, số đoạn, khoảng quan sát. Bảng 3.4, 3.7, 3.10 ghi cấu hình và lịch sử chạy gốc. |
+| Bảng 3.24–3.44 | Điền khuyết, cơ chế khuyết, sai số điểm cuối, nhiễu, khử nhiễu và sai phân. Hình 3.7 dùng tọa độ đường minh họa seed 11 và mask khôi phục từ đồ thị vector của repo, rồi tính lại bốn cách điền. |
+| Bảng 3.45–3.52 | Chín phương trình. JSON gốc thiếu K = 200 và 500 cho paper_1, ou_1, ou_pi, dw và mat. 20 trung bình của hai mạng lấy từ Bảng 3.50, đánh dấu `source = PDF 3.50` trong ext.json. Hình 3.14 dùng cùng dữ liệu. Chế độ huấn luyện mở rộng ext_long để tính lại cả 20 ô. |
+| Bảng 3.53–3.63 | Nhiễu giao hoán, nhãn phụ thuộc đường, Brown phân thứ, nội suy và rủi ro Bayes. |
+| Bảng 4.2 | Chế độ --paper tính lại từ nhật ký Keras của nhóm trong `tai_lap_tac_gia/ket_qua/lan_chay_2/pen`. Gồm đối chứng LSTM thô trong văn bản. Chế độ mặc định dùng mã [logsigRNN/learn_sde](https://github.com/logsigRNN/learn_sde/tree/b21d28f5cfbaf9b045bad1607784d3f12b8ec330/Pen-digit_learning) trong legacy/ (Apache 2.0) và hai script của nhóm. Keras 2.2.4 và TensorFlow 1.14 chạy trên CPU của máy ảo Colab trong môi trường Python 3.7 tách riêng. |
+| Bảng 4.3 | Thí nghiệm BS23 của nhóm, bộ Pen-Digit gốc của E. Alpaydın và F. Alimoğlu (UCI, xem pendigits-orig.names). Dựng nhanh từ trung bình và độ lệch chuẩn lưu trong paired.json. Chế độ huấn luyện chạy lại 9 cấu hình × 3 seed với PyTorch. |
+| Bảng 3.8, 4.1, 4.4 | Số liệu tham chiếu của Liao và cộng sự, các bảng 2, 6, 5 trong [bài báo](https://arxiv.org/abs/1908.08286). Không chạy thí nghiệm ChaLearn. |
 
-Chỉ muốn đọc thì mở các file PDF ở trên, không cần cài gì.
+## Tổ chức mã
 
-## Cài đặt
-
-Cần Python ≥ 3.9 cho code và thí nghiệm, **Python ≥ 3.12 để dựng lại bảng của báo cáo** (các script trong
-`BaoCao_*/tools/` dùng cú pháp f-string của 3.12). Để biên dịch báo cáo cần thêm một bản TeX có XeLaTeX
-(MiKTeX hoặc TeX Live).
-
-```bash
-git clone https://github.com/duytk2204-bit/Learning-SDE.git
-cd Learning-SDE/Logsiq-RNN
-pip install -r requirements.txt      # torch, numpy, scipy, pyyaml, matplotlib, tqdm
-python -m unittest discover -s tests # kiểm tra cài đặt: 108 test, không cần dữ liệu hay mạng
-```
-
-Máy không có GPU vẫn chạy được test và các thí nghiệm nhỏ. Các thí nghiệm lớn đã chạy trên Google Colab
-(xem mục *Chạy trên Google Colab* trong [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md)).
-
-## Những gì KHÔNG có trong repo
-
-Để repo nhẹ, dữ liệu và kết quả thô không được đưa lên. Thiếu chúng vẫn chạy được mọi thứ dưới đây:
-
-| Thiếu | Ảnh hưởng | Cách lấy lại |
-|---|---|---|
-| `Logsiq-RNN/data/seminar*`, dữ liệu SDE của Table 2 | Không | Code tự mô phỏng lại khi chạy thí nghiệm (seed cố định 2019 → đúng dữ liệu cũ). |
-| `Logsiq-RNN/data/` — UCI Pen-Digit | Chỉ cần cho Table 6 | `python scripts/prepare_data.py pendigits` (tự tải ~3 MB). |
-| `Logsiq-RNN/data/chalearn2013*` | Chỉ cần cho Table 4, 5 | **Tự tải** từ Kaggle (cần tài khoản và chấp nhận điều khoản cuộc thi), xem mục *Dữ liệu* trong [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md). Không được phân phối lại trong repo. |
-| NTU RGB+D 120 | Chỉ cần cho Table 3 | **Tự tải** theo điều khoản của bộ dữ liệu, như trên. |
-| `Logsiq-RNN/outputs/` — bản ghi từng lượt train | Không cần để dựng lại báo cáo | Bản tóm tắt đã có trong `Logsiq-RNN/results/`. Bản ghi thô chỉ cần nếu muốn chạy lại `outputs/seminar_recovery/scripts/build_final*.py`; liên hệ tác giả repo. |
-
-## Dựng lại bảng, hình và PDF của báo cáo
-
-Mọi bảng và hình của báo cáo được sinh tự động từ `Logsiq-RNN/results/` (không gõ tay con số nào),
-nên không cần train lại. Ví dụ với báo cáo khoa học (chạy từ thư mục gốc của repo):
-
-```bash
-cd BaoCao_KhoaHoc_LaTeX
-python tools/build_assets.py        --seminar ../Logsiq-RNN/results/seminar --base ../Logsiq-RNN/results
-python tools/build_figures_extra.py --seminar ../Logsiq-RNN/results/seminar --base ../Logsiq-RNN/results
-latexmk -xelatex main.tex            # hoặc chạy: xelatex main.tex  (ba lần)
-```
-
-- `build_assets.py` tự gọi `build_ext.py` (tám phương trình khác) và `build_gen.py` (ba phép thử tính tổng quát)
-  khi `results/seminar` có các file kết quả tương ứng.
-- `BaoCao_Lan7_LaTeX`: giống hệt, chỉ cần `tools/build_assets.py`.
-- `BaoCao_KhoaHoc_Slides`: chỉ cần `xelatex main.tex` hai lần. Bảng và hình đã chép sẵn từ báo cáo; chỉ chạy
-  `tools/build_slides.py` khi báo cáo thay đổi; script cần `main.aux` của báo cáo, nên biên dịch báo cáo trước (xem [`BaoCao_KhoaHoc_Slides/README.md`](BaoCao_KhoaHoc_Slides/README.md)).
-
-## Chạy lại thí nghiệm
-
-Từ thư mục `Logsiq-RNN/`:
-
-```bash
-python scripts/reproduce.py table2               # Section 5.1 của bài báo — SDE tổng hợp
-python scripts/seminar.py analytic baselines     # thí nghiệm giải tích của seminar (nhanh)
-python scripts/seminar.py train clean --seeds 0  # một thí nghiệm train của seminar, một seed (lâu nếu chỉ có CPU)
-python scripts/seminar.py summarize              # bảng tóm tắt các lượt train đã chạy
-python scripts/seminar.py analytic gen_floor gen_kriging   # sàn thông tin của ba phép thử tính tổng quát
-python scripts/seminar.py train ext_paper_mean ext_paper_max ext_fbm_03 ext_fbm_07   # huấn luyện của ba phép thử (908 lượt, rất lâu)
-```
-
-Danh sách đầy đủ các bảng, thí nghiệm và siêu tham số ở [`Logsiq-RNN/README.md`](Logsiq-RNN/README.md)
-và trong docstring của `scripts/seminar.py`. Kết quả mới ghi vào `outputs/` (bị git bỏ qua).
-
-> **Lưu ý:** `python scripts/seminar.py collect` chép kết quả từ `outputs/seminar` **đè lên**
-> `results/seminar` — chính là số liệu của báo cáo. Đừng chạy lệnh này sau vài lượt train thử,
-> nếu không báo cáo dựng lại sẽ mang số liệu khác.
+- `src/logsig_rnn/` chứa mô phỏng, đặc trưng, mô hình, vòng huấn luyện và các thí nghiệm.
+- `configs/` chứa cấu hình tái lập ba seed và danh mục bảng, hình. Lưới thí nghiệm và seed cho từng nhóm nằm trong `src/logsig_rnn/seminar/experiments_*.py`.
+- `data/` chứa đầu vào Pen-Digit, JSON phân tích và thống kê đã lưu. `references/` chứa các bảng tĩnh và mã sơ đồ.
+- `scripts/train.py` chạy mô phỏng và huấn luyện. `scripts/report.py`, `build_*.py`, `metrics.py` và `charts.py` dựng báo cáo.
+- `tests/check.py` kiểm tra cú pháp Python, danh mục đầu ra, cấu trúc SVG, các cột K và một số giá trị đối chiếu. Chạy tự động ở cuối cả hai chế độ.

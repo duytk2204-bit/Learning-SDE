@@ -1,0 +1,10 @@
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}llXr@{}}\toprule
+Mô hình & Đầu vào & Cấu trúc & Tham số\\\midrule
+Sig-OLR & Vectơ 62 chiều & Hồi quy tuyến tính trên signature toàn cục bậc 5, có hệ số chặn. Nghiệm dạng đóng không phụ thuộc vào seed. & 63\\
+Sig-RNN & Chuỗi $(4,14)$ & LSTM với $h=64$ đọc signature bậc 3 của bốn đoạn. & 20.545\\
+Logsig-RNN & Chuỗi $(4,8)$ & LSTM với $h=64$ đọc log-signature bậc 4 của bốn đoạn. & 19.009\\
+RNN0 & Chuỗi $(K+1,2)$ & Mạng Elman dùng $\tanh$ với $h=64$, đọc $(t,W_t)$ tại $K+1$ mốc cách đều. Mặc định $K=50$. & 4.417\\
+LSTM0 & Chuỗi $(K+1,2)$ & LSTM ($h=64$), đầu vào như RNN0. & 17.473\\
+\bottomrule\end{tabularx}

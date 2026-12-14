@@ -1,8 +1,0 @@
-# Table 3 -- "LSTM (baseline)": LSTM on the raw 150-dimensional skeleton stream.
-_base_: pt_logsig_lstm.yaml
-
-model:
-  name: rnn
-  rnn_type: lstm
-  rnn_hidden: 256
-  rnn_dropout: 0.8

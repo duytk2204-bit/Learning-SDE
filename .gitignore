@@ -1,30 +1,19 @@
-# Archives (Logsiq-RNN.zip ~1.1 GB, vượt giới hạn 100 MB/file của GitHub)
-*.zip
-
-# LaTeX build artefacts
-*.aux
-*.log
-*.out
-*.toc
-*.lof
-*.lot
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.bbl
-*.blg
-*.nav
-*.snm
-*.vrb
-*.xdv
-
-# Python
 __pycache__/
-*.py[cod]
+*.pyc
+.venv/
+results/
+results-trained/
+outputs/
+data/sde/
+data/seminar_ext/
+data/seminar_general/
+data/seminar/*
+!data/seminar/analytic/
+!data/seminar/summary/
 
-# OS / editor
-.DS_Store
-Thumbs.db
-desktop.ini
-.vscode/
-.idea/
+.legacy/
+results-paper/
+results-quick/
+*.log
+legacy/*.h5
+legacy/*.txt

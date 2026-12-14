@@ -1,0 +1,15 @@
+\renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        Tọa độ & Biểu thức & Ý nghĩa trên đường $(t, W_t)$ \\
+        \midrule
+        $S^1$ & $T$ & Thời gian trôi qua (hằng số trên lưới cố định) \\
+        $S^2$ & $W_T - W_0$ & Số gia toàn phần của tín hiệu \\
+        $S^{12}$ & $\int_0^T t\,dW_t$ & Biến thiên có trọng số thời gian (lớn khi $W$ tăng về cuối) \\
+        $S^{21}$ & $\int_0^T (W_t - W_0)\,dt$ & Diện tích có dấu so với mức $W_0$, thỏa $S^{12} + S^{21} = T S^2$ \\
+        $A_{12}$ & $\frac{1}{2}(S^{12} - S^{21})$ & Diện tích Lévy (tọa độ bậc $2$ duy nhất của log-signature) \\
+        $S^{22}$ & $\frac{1}{2}(W_T - W_0)^2$ & Nửa bình phương độ dịch chuyển (dư thừa từ $S^2$) \\
+        $S^{112}, S^{121}, S^{211}$ & Bậc $3$ & Tích phân theo $dW_t$ với trọng số là đa thức bậc hai theo $t$ \\
+        $S^{122}, S^{212}, S^{221}$ & Bậc $3$ & Tương tác bậc hai của $W_t$ với thời gian \\
+        \bottomrule
+    \end{tabularx}

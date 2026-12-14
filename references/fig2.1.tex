@@ -1,0 +1,22 @@
+\centering
+    \begin{tikzpicture}[scale=1.15, >=stealth]
+        \def\a{4.2}
+        \def\b{2.5}
+        % Vùng tô màu hai tam giác
+        \fill[orange!18] (0,0) -- (0,\b) -- (\a,\b) -- cycle;
+        \fill[blue!15]   (0,0) -- (\a,0) -- (\a,\b) -- cycle;
+        % Dây cung nối đầu mút
+        \draw[dashed, thick, black!75] (0,0) -- (\a,\b);
+        % Hai đường gấp khúc
+        \draw[very thick, orange!80!black] (0,0) -- (0,\b) -- (\a,\b);
+        \draw[very thick, blue!75!black]   (0,0) -- (\a,0) -- (\a,\b);
+        % Hệ trục tọa độ
+        \draw[->, thick] (0,0) -- (\a+0.7,0) node[right] {kênh $1$ ($t$)};
+        \draw[->, thick] (0,0) -- (0,\b+0.6) node[above] {kênh $2$ ($W$)};
+        % Ký hiệu độ dài a, b
+        \node[below] at (\a/2, -0.05) {$a$};
+        \node[right] at (\a+0.05, \b/2) {$b$};
+        % Nhãn diện tích Lévy
+        \node[orange!70!black] at (0.33*\a, 0.72*\b) {$A_{12} = -\dfrac{1}{2}ab$};
+        \node[blue!70!black]   at (0.67*\a, 0.28*\b) {$A_{12} = +\dfrac{1}{2}ab$};
+    \end{tikzpicture}
