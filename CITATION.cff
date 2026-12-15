@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the Learning-SDE replication package."
+type: software
+title: "Learning-SDE: A Survey of Machine Learning Models for Stochastic Differential Equations"
+authors:
+  - family-names: "Trần"
+    given-names: "Khánh Duy"
+    affiliation: "University of Science, VNU-HCM"
+  - family-names: "Đoàn"
+    given-names: "Phú Quý"
+    affiliation: "University of Science, VNU-HCM"
+repository-code: "https://github.com/duytk2204-bit/Learning-SDE"
+license: Apache-2.0
+keywords:
+  - stochastic differential equations
+  - log-signatures
+  - recurrent neural networks
+  - reproducibility

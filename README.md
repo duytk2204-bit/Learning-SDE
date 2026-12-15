@@ -107,10 +107,16 @@ See [EXPERIMENTS.md](EXPERIMENTS.md) for the complete index of tables, figures, 
 
 ## References
 
-- Original paper: S. Liao, T. Lyons, W. Yang, H. Ni, *Learning Stochastic Differential Equations using RNN with Log Signature Features*, [arXiv:1908.08286](https://www.google.com/search?q=https%3A%2F%2Farxiv.org%2Fabs%2F1908.08286).
-- Authors' reference repository: [logsigRNN/learn\_sde](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FlogsigRNN%2Flearn_sde) (Pen-Digit branch adapted under the Apache 2.0 License).
-- Project SDE research repository: [Learning-SDE](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fduytk2204-bit%2FLearning-SDE%2Ftree%2F5a97cf0).
+- Original paper: S. Liao, T. Lyons, W. Yang, H. Ni, *Learning Stochastic Differential Equations using RNN with Log Signature Features*, [arXiv:1908.08286](https://arxiv.org/abs/1908.08286).
+- Authors' reference repository: [logsigRNN/learn\_sde](https://github.com/logsigRNN/learn_sde) (Pen-Digit branch adapted under the Apache 2.0 License).
+- Project SDE research repository: [Learning-SDE](https://github.com/duytk2204-bit/Learning-SDE/tree/5a97cf0).
 - Handwritten digits dataset: *Pen-Based Recognition of Handwritten Digits* (E. Alpaydın & F. Alimoğlu, UCI Machine Learning Repository).
+
+## License and citation
+
+The project software uses the [Apache License 2.0](LICENSE). The UCI Pen-Digit data and the authors’ own archived experimental results use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The authors retain copyright in the seminar PDF. See [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md) for attribution and scope.
+
+Use [CITATION.cff](CITATION.cff) to cite the software. Please cite the original paper and dataset separately when using them.
 
 ## Contact
 

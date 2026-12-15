@@ -107,10 +107,16 @@ Danh mục đối chiếu từng bảng, hình và thiết lập thí nghiệm �
 
 ## Nguồn tham khảo
 
-- Bài báo gốc: S. Liao, T. Lyons, W. Yang, H. Ni, *Learning Stochastic Differential Equations using RNN with Log Signature Features*, [arXiv:1908.08286](https://www.google.com/search?q=https%3A%2F%2Farxiv.org%2Fabs%2F1908.08286).
-- Kho mã tham chiếu của tác giả: [logsigRNN/learn\_sde](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FlogsigRNN%2Flearn_sde) (nhánh Pen-Digit kế thừa theo giấy phép Apache 2.0).
-- Kho mã nghiên cứu SDE của nhóm: [Learning-SDE](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fduytk2204-bit%2FLearning-SDE%2Ftree%2F5a97cf0).
+- Bài báo gốc: S. Liao, T. Lyons, W. Yang, H. Ni, *Learning Stochastic Differential Equations using RNN with Log Signature Features*, [arXiv:1908.08286](https://arxiv.org/abs/1908.08286).
+- Kho mã tham chiếu của tác giả: [logsigRNN/learn\_sde](https://github.com/logsigRNN/learn_sde) (nhánh Pen-Digit kế thừa theo giấy phép Apache 2.0).
+- Kho mã nghiên cứu SDE của nhóm: [Learning-SDE](https://github.com/duytk2204-bit/Learning-SDE/tree/5a97cf0).
 - Bộ dữ liệu chữ viết tay: *Pen-Based Recognition of Handwritten Digits* (E. Alpaydın & F. Alimoğlu, UCI Machine Learning Repository).
+
+## Giấy phép và trích dẫn
+
+Mã nguồn của nhóm sử dụng [Apache License 2.0](LICENSE). Dữ liệu UCI Pen-Digit và kết quả thực nghiệm do nhóm tạo và lưu trong kho sử dụng [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nhóm giữ bản quyền báo cáo PDF. Xem [NOTICE](NOTICE) và [THIRD_PARTY.md](THIRD_PARTY.md) để biết nguồn và phạm vi áp dụng.
+
+Dùng [CITATION.cff](CITATION.cff) để trích dẫn phần mềm. Khi sử dụng bài báo gốc hoặc bộ dữ liệu, vui lòng trích dẫn riêng từng nguồn.
 
 ## Liên hệ
 

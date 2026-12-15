@@ -1,0 +1,14 @@
+Learning-SDE
+A Survey of Machine Learning Models for Stochastic Differential Equations
+Copyright 2026 Trần Khánh Duy and Đoàn Phú Quý
+
+This distribution includes Pen-Digit software from logsigRNN/learn_sde,
+distributed under the Apache License, Version 2.0.
+https://github.com/logsigRNN/learn_sde/tree/b21d28f5cfbaf9b045bad1607784d3f12b8ec330/Pen-digit_learning
+
+The original Pen-Digit data are by E. Alpaydin and F. Alimoglu (1996),
+UCI Machine Learning Repository, https://doi.org/10.24432/C5MG6K.
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+See THIRD_PARTY.md for file-level attribution and licensing details.
